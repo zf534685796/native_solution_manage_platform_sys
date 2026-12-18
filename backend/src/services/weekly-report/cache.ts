@@ -9,9 +9,11 @@ export class WeeklyReportCache {
   private refreshing: Promise<void> | null = null;
   private readonly refreshMs: number;
   private readonly dataSourceDir: string;
+  private readonly excelPath: string;
 
-  constructor(dataSourceDir: string, refreshMs: number) {
+  constructor(dataSourceDir: string, excelPath: string, refreshMs: number) {
     this.dataSourceDir = dataSourceDir;
+    this.excelPath = excelPath;
     this.refreshMs = refreshMs;
   }
 
@@ -60,7 +62,7 @@ export class WeeklyReportCache {
 
   private async doRefresh(): Promise<void> {
     try {
-      const result = await aggregateWeeklyReport(this.dataSourceDir);
+      const result = await aggregateWeeklyReport(this.dataSourceDir, this.excelPath);
       this.cache = {
         weekRange: result.weekRange,
         items: result.items,

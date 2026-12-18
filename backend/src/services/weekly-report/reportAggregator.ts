@@ -6,14 +6,19 @@ import { resolve } from 'node:path';
 import type { WeeklyReportItem } from '../../types';
 import { getWeekRange } from './cache';
 import { cleanProjectName } from '../OpportunityService';
+import { readExcel } from '../../readers/ExcelReader';
+import { buildListTableMatcher } from './listTableMatcher';
 
 export interface AggregatedReport {
   weekRange: { start: string; end: string };
   items: WeeklyReportItem[];
 }
 
-export async function aggregateWeeklyReport(dataSourceDir: string): Promise<AggregatedReport> {
+export async function aggregateWeeklyReport(dataSourceDir: string, excelPath: string): Promise<AggregatedReport> {
   const { start, end } = getWeekRange(new Date());
+
+  // 读取名单表并构建匹配器（名单表不可读时抛错，由缓存保留上次成功数据）
+  const matchListTable = buildListTableMatcher(await readExcel(excelPath));
 
   // 扫描项目子目录
   let entries: string[] = [];
@@ -42,14 +47,15 @@ export async function aggregateWeeklyReport(dataSourceDir: string): Promise<Aggr
   for (const folderName of entries) {
     const projectName = cleanProjectName(folderName);
     const progress = parseProjectProgress(resolve(dataSourceDir, folderName));
+    const listMatch = matchListTable(projectName);
 
     items.push({
       seq: seq++,
       projectName,
-      organization: '未匹配',
+      organization: listMatch?.organization ?? '未匹配',
       includesLingeeAI: detectLingeeAI(projectName, progress) ? '是' : '否',
-      salesPerson: '未匹配',
-      fdeConsultants: '未配置',
+      salesPerson: listMatch?.salesPerson ?? '未匹配',
+      fdeConsultants: listMatch?.fdeConsultants ?? '未配置',
       weeklyProgress: progress.weeklyProgress || '本周未提交进展',
       riskFocus: progress.riskFocus || '未提及',
       nextWeekPlan: progress.nextWeekPlan || '下周暂无明确计划',

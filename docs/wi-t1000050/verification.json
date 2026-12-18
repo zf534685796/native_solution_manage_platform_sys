@@ -1,0 +1,437 @@
+{
+  "decision": "blocked",
+  "summary": {
+    "objective": "核验统一平台在 http://localhost:3999/ 的 AC-01—AC-10 验收条件",
+    "changedBehavior": "修复周报未按名单表匹配机构/销售人员/灵基FDE对接顾问（D-01）与端口占用启动提示未按契约输出（D-02），并在新生产构建实例复验通过；浏览器侧验收仍因预览浏览器不可用而未执行",
+    "nonGoals": [
+      "不新增业务功能或调整业务口径",
+      "不验证公网部署与权限（本次非目标）"
+    ],
+    "riskLabels": [
+      "environment-unavailable"
+    ]
+  },
+  "environment": {
+    "name": "Windows 本地 / Node 26 / Edge(用户会话)",
+    "version": "native-solution-manage-platform 1.0.0（dist 生产构建，含本轮修复）",
+    "dataProfile": "真实名单表《FDE客户名单盘点.xlsx》（工作表「原型客户名单」205 行含表头，另有「年底关怀客户」24 行）与 12 个项目目录；门户 JSON 种子数据"
+  },
+  "verification": [
+    {
+      "checkId": "QA-01",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-01",
+          "kind": "runtime-render",
+          "action": "在浏览器打开 `http://localhost:3999/`。",
+          "expected": "页面正常加载，标题/品牌区显示「原生平台方案组综合管理平台」；导航中「重点商机跟踪」为选中态；内容区展示重点商机最新进展表格。"
+        },
+        {
+          "requirementId": "AC-01",
+          "kind": "visual-style",
+          "action": "在浏览器打开 `http://localhost:3999/`。",
+          "expected": "页面正常加载，标题/品牌区显示「原生平台方案组综合管理平台」；导航中「重点商机跟踪」为选中态；内容区展示重点商机最新进展表格。"
+        }
+      ],
+      "evidence": "未执行浏览器验收：本会话预览浏览器连接持续不可用（多次 snapshot 返回 preview_connection_unavailable，已更换预览目标并新建标签页重试），代理会话内启动的无界面 Edge 因进程与 IPC 通道权限被拒绝（FATAL:mojo platform_channel Check failed: 拒绝访问）无法启动，因此没有取得任何页面渲染证据。可核对的服务端事实（不替代 UI 证据）：GET http://localhost:3999/ 返回 200 text/html，title 为「原生平台方案组综合管理平台」，dist/index.html 含 root 挂载节点；GET /api/health 返回 status=ok、port=3999。",
+      "testStrategy": {
+        "traits": [],
+        "mode": "direct",
+        "maxAttempts": 2
+      }
+    },
+    {
+      "checkId": "QA-02",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-02",
+          "kind": "interaction",
+          "action": "依次点击三个菜单，再切回「重点商机跟踪」。",
+          "expected": "每次点击后内容区切换为对应菜单内容；切回菜单1 时仍展示此前选中的页签；整个过程中同一服务、同一端口提供服务。"
+        },
+        {
+          "requirementId": "AC-02",
+          "kind": "runtime-render",
+          "action": "依次点击三个菜单，再切回「重点商机跟踪」。",
+          "expected": "每次点击后内容区切换为对应菜单内容；切回菜单1 时仍展示此前选中的页签；整个过程中同一服务、同一端口提供服务。"
+        }
+      ],
+      "evidence": "未执行浏览器验收：预览浏览器不可用（preview_connection_unavailable），无界面 Edge 无法启动，菜单点击与「切回菜单1 保留上次页签」均无法在真实页面观察。服务端同端口事实：页面与 /api 均由 3999 同一进程提供（GET / 与 /api/health 均为 200）。",
+      "testStrategy": {
+        "traits": [],
+        "mode": "direct",
+        "maxAttempts": 2
+      }
+    },
+    {
+      "checkId": "QA-03",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-03",
+          "kind": "interaction",
+          "action": "依次点击三个页签。",
+          "expected": "页签名称与顺序符合要求；每次点击后内容区切换为对应页签内容；菜单选中状态不变。"
+        },
+        {
+          "requirementId": "AC-03",
+          "kind": "runtime-render",
+          "action": "依次点击三个页签。",
+          "expected": "页签名称与顺序符合要求；每次点击后内容区切换为对应页签内容；菜单选中状态不变。"
+        }
+      ],
+      "evidence": "未执行浏览器验收：预览浏览器不可用，页签切换与页签名称顺序无法在真实页面观察；三个页签对应接口 /api/opportunities、/api/opportunities/stats/status、/api/opportunities/stats/agents 均返回 200 且 batchId 一致。",
+      "testStrategy": {
+        "traits": [],
+        "mode": "direct",
+        "maxAttempts": 2
+      }
+    },
+    {
+      "checkId": "QA-04",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-04",
+          "kind": "runtime-render",
+          "action": "打开 Tab1，对照名单表抽查有机构与无机构记录各若干行。",
+          "expected": "每行显示 10 列；机构值与该客户在名单表中的机构一致（如广州、成都等）；无机构记录显示「-」且该行其余字段正常；同一客户+项目不重复出现。"
+        }
+      ],
+      "evidence": "未执行浏览器验收：预览浏览器不可用，10 列表格渲染无法观察。可核对的服务端事实：GET /api/opportunities 返回 29 条，customerName/projectName/orgName/budgetRange/salesContact/fdeContact/hqFdeOwner/status/agentHighlights/riskContent 十个字段均非缺失（各 29 条）；orgName 非空 17 条且与名单表「机构」按合并单元格向下继承逐条一致（17/17 命中，0 不一致），orgName 为 null 12 条且名单表无对应客户行（集合 B 独有）；客户名称+项目名称重复键 0 条。",
+      "testStrategy": {
+        "traits": [],
+        "mode": "direct",
+        "maxAttempts": 2
+      }
+    },
+    {
+      "checkId": "QA-05",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-05",
+          "kind": "interaction",
+          "action": "编辑某一行的风险事项并保存，刷新页面后再次查看该行；输入超过 200 字符时观察提示。",
+          "expected": "保存成功；刷新后该行显示已保存文本；重启服务后仍可读回；超长输入被限制并提示，不丢失整行其他数据。"
+        },
+        {
+          "requirementId": "AC-05",
+          "kind": "session-persistence",
+          "action": "编辑某一行的风险事项并保存，刷新页面后再次查看该行；输入超过 200 字符时观察提示。",
+          "expected": "保存成功；刷新后该行显示已保存文本；重启服务后仍可读回；超长输入被限制并提示，不丢失整行其他数据。"
+        }
+      ],
+      "evidence": "未执行浏览器验收：预览浏览器不可用，行内编辑与提示无法观察。服务端事实：PUT /api/opportunities/risk 返回 200 并回显风险内容；同一进程 GET 读回成功，另一进程（PORT=4100 实例）GET 亦读回同一内容，证明服务端持久化；201 字符请求返回 400 RISK_CONTENT_TOO_LONG；验证后已清空测试内容。",
+      "testStrategy": {
+        "traits": [],
+        "mode": "direct",
+        "maxAttempts": 2
+      }
+    },
+    {
+      "checkId": "QA-06",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-06",
+          "kind": "runtime-render",
+          "action": "切换到 Tab2、Tab3，对照 Tab1 行数、状态分布与高亮智能体名称。",
+          "expected": "Tab2 散点按状态分布并标注客户名称、柱状高度等于该状态项目数；Tab3 横轴为合并后的智能体名称、纵轴为出现次数；无空白图表或错误提示。"
+        }
+      ],
+      "evidence": "未执行浏览器验收：预览浏览器不可用，散点图/柱状图/火山图渲染无法观察。服务端事实：/api/opportunities/stats/status 的状态计数合计 29，等于列表条数 29（未标注状态 14、意向洽谈中 15），batchId 与列表接口一致；/api/opportunities/stats/agents 返回 52 个合并后名称、合计 55 次，名称未残留「智能体/Agent/助手」后缀，batchId 与列表一致。",
+      "testStrategy": {
+        "traits": [],
+        "mode": "direct",
+        "maxAttempts": 2
+      }
+    },
+    {
+      "checkId": "QA-07",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-07",
+          "kind": "runtime-render",
+          "action": "保持页面停留在 Tab1（或 Tab2/Tab3），在数据源发生变化后不进行任何操作，观察一个刷新周期。",
+          "expected": "约 5 分钟内页面自动呈现更新后的数据；三个页签数据来自同一批次；期间无需手动刷新。"
+        },
+        {
+          "requirementId": "AC-07",
+          "kind": "other",
+          "action": "保持页面停留在 Tab1（或 Tab2/Tab3），在数据源发生变化后不进行任何操作，观察一个刷新周期。",
+          "expected": "约 5 分钟内页面自动呈现更新后的数据；三个页签数据来自同一批次；期间无需手动刷新。"
+        }
+      ],
+      "evidence": "未执行浏览器验收：预览浏览器不可用，页面 5 分钟自动刷新无法观察。服务端事实：接口 refreshIntervalMs=300000；另起实例（PORT=4100，ENABLE_TEST_CONTROLS=1）调用 POST /api/test/opportunity-refresh 后 batchId 由 20261218T115000Z-1 变为 20261218T115000Z-2，说明批次刷新机制可生效；3999 实例未启用测试控制（该路径返回 404）。",
+      "testStrategy": {
+        "traits": [
+          "scheduled-task"
+        ],
+        "mode": "controlled",
+        "control": "POST /api/test/opportunity-refresh 生成新批次（ENABLE_TEST_CONTROLS=1），页面保持 5 分钟自动轮询观察；观察点：页面「最近刷新」时间与新批次",
+        "reset": "重新打开页面后再次触发批次刷新",
+        "maxAttempts": 2
+      }
+    },
+    {
+      "checkId": "QA-08",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-08",
+          "kind": "runtime-render",
+          "action": "打开菜单2，核对该周时间范围、列顺序、行数与关键行取值；保持页面打开等待一个刷新周期。",
+          "expected": "时间范围为当前周周一至周日；列依次为序号、项目名称、机构、是否包括灵基AI、销售人员、灵基FDE对接顾问、本周进展要点、风险关注点、下周推进计划；共 12 行且序号连续；无进展项目显示「本周未提交进展」；刷新后行序与列结构不变并反映数据源变化。"
+        }
+      ],
+      "evidence": "修复后复验（新生产构建，PORT=4200，QA_RUN_ID=qa-wi-t1000050-3）：GET /api/weekly-report 返回 12 行、weekRange 2026-12-14 ~ 2026-12-20、dataStale=false；机构、销售人员、灵基FDE对接顾问已按客户主体名称匹配名单表并与原始行逐条一致——通威股份有限公司→成都/侯果/徐丹、李志强，华安保险集团股份有限公司→深圳/谢义波/张飞，沈阳水务集团有限公司→沈阳/孙江楠/孟月、张飞，万友汽车投资有限公司→重庆/刘宇/王金平、李志强，广东肇庆德通有限公司→佛山/谭满安/李昌强、莫建华、张飞，中顺洁柔股份有限公司→深圳/梅胜明/张飞；名单表确无对应客户主体的 6 行（得捷电子、上海远图、中国电建、蒙泰、通商银行、深国际）按需求 7.2 显示「未匹配/未匹配/未配置」。页面侧仍无法观察：浏览器复查一次仍返回 preview_connection_unavailable，菜单2 表格渲染与 30 分钟页面自动刷新未取得证据。",
+      "testStrategy": {
+        "traits": [
+          "scheduled-task"
+        ],
+        "mode": "controlled",
+        "control": "POST /api/test/refresh 立即刷新周报缓存（服务端默认 30 分钟周期由 REFRESH_INTERVAL_MS 常量保证），页面 5 分钟自动轮询读取；观察点：数据更新时间与内容",
+        "reset": "重新打开页面",
+        "maxAttempts": 2
+      },
+      "assertions": []
+    },
+    {
+      "checkId": "QA-09",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-09",
+          "kind": "interaction",
+          "action": "依次点击平台门户下的 5 个入口，查看公告列表与详情、文档列表与内容、知识库分类与条目、数据看板统计。",
+          "expected": "每个入口正常打开并展示对应内容；页面与接口来自同一服务与 3999 端口；无 404、空白页或跨端口跳转。"
+        },
+        {
+          "requirementId": "AC-09",
+          "kind": "runtime-render",
+          "action": "依次点击平台门户下的 5 个入口，查看公告列表与详情、文档列表与内容、知识库分类与条目、数据看板统计。",
+          "expected": "每个入口正常打开并展示对应内容；页面与接口来自同一服务与 3999 端口；无 404、空白页或跨端口跳转。"
+        }
+      ],
+      "evidence": "未执行浏览器验收：预览浏览器不可用，门户 5 个入口页面无法观察。服务端事实（同一 3999 服务）：/api/announcements 3 条、/api/announcements/:id 命中、缺失 id 返回 404 NOT_FOUND、/api/documents 2 条、/api/kb/categories 3 条、/api/kb/entries 3 条、/api/dashboard/stats summary=3/2/3/3 且 4 条配置指标。",
+      "testStrategy": {
+        "traits": [],
+        "mode": "direct",
+        "maxAttempts": 2
+      }
+    },
+    {
+      "checkId": "QA-10",
+      "type": "browser-ui",
+      "status": "blocked",
+      "plan": [
+        {
+          "requirementId": "AC-10",
+          "kind": "runtime-render",
+          "action": "以默认配置执行启动入口；访问 `http://localhost:3999/`、`/api/health` 与商机接口；另占用 3999 端口后重复启动。",
+          "expected": "启动成功并输出 `http://localhost:3999/`、HTTP 协议、端口 3999、基础路径 `/`、接口前缀 `/api`；`/api/health` 返回成功；商机接口返回名单表筛选结果而非数据源缺失错误；端口被占用时启动失败并说明原因。"
+        },
+        {
+          "requirementId": "AC-10",
+          "kind": "other",
+          "action": "以默认配置执行启动入口；访问 `http://localhost:3999/`、`/api/health` 与商机接口；另占用 3999 端口后重复启动。",
+          "expected": "启动成功并输出 `http://localhost:3999/`、HTTP 协议、端口 3999、基础路径 `/`、接口前缀 `/api`；`/api/health` 返回成功；商机接口返回名单表筛选结果而非数据源缺失错误；端口被占用时启动失败并说明原因。"
+        }
+      ],
+      "evidence": "修复后复验（新生产构建）：以默认数据源启动（PORT=4200）输出平台名称、访问地址 http://localhost:4200/、访问方式（HTTP、端口、基础路径、接口前缀）、健康检查、商机与周报数据源路径；/api/health 返回 {status:ok,port:4200}；商机接口返回名单表筛选结果而非数据源缺失错误。端口占用场景：4200 已被监听时再次执行 node dist/backend/index.js，输出「端口 4200 已被占用，无法启动」与「原因: listen EADDRINUSE: address already in use :::4200」，退出码 1，未输出异常堆栈、未静默切换端口（D-02 已修复）。页面渲染仍无法观察：浏览器不可用，3999 默认端口页面未在真实浏览器打开。",
+      "testStrategy": {
+        "traits": [],
+        "mode": "direct",
+        "maxAttempts": 2
+      },
+      "assertions": []
+    }
+  ],
+  "coverage": {
+    "acceptance": "AC-01: 访问 `http://localhost:3999/` 可打开平台，页面显示平台名称，默认选中「重点商机跟踪」并展示「重点商机最新进展」页签内容。; AC-02: 导航中可见「重点商机跟踪」「团队周报进展与计划」「平台门户」三个菜单；点击后内容区切换为对应内容，页面不整页刷新。; AC-03: 菜单1 下可在「重点商机最新进展」「重点商机分阶段跟踪」「重点Agent场景应用火山图」之间切换，每次展示对应功能内容。; AC-04: Tab1 表格按规则1 筛选展示商机，列包含序号、客户名称、项目名称、预算金额范围、机构销售对接人、机构FDE对接人、总部FDE负责人、所属机构名称、当前状态、风险事项；所属机构名称取名单表机构值，缺失显示「-」。; AC-05: 风险事项支持行内编辑保存（≤200 字符），重新加载或重启服务后仍显示已保存内容。; AC-06: Tab2 左右展示散点图与柱状图，Tab3 展示火山图，两者数据范围与 Tab1 一致。; AC-07: 停留任一页签期间，页面与后端数据均按 5 分钟周期刷新，无需用户操作。; AC-08: 菜单2 展示本周时间范围与 9 列周报，12 行项目，行序 103→114；缺失内容按约定文案展示；数据每 30 分钟自动更新。; AC-09: 菜单3 下可进入门户首页、公告管理、文档管理、知识库、数据看板，并展示既有内容。; AC-10: 未额外配置 `EXCEL_PATH` 时启动服务，商机三个页签可取得数据；启动输出包含可访问地址与访问方式；健康检查可用。",
+    "mandatoryAcceptance": [
+      {
+        "id": "AC-01",
+        "source": "requirements.md#AC-01",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-01"
+        ],
+        "evidenceKinds": [
+          "runtime-render",
+          "visual-style"
+        ],
+        "evidence": "浏览器渲染不可用；仅确认 3999 返回 SPA HTML 与 health=ok。"
+      },
+      {
+        "id": "AC-02",
+        "source": "requirements.md#AC-02",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-02"
+        ],
+        "evidenceKinds": [
+          "interaction",
+          "runtime-render"
+        ],
+        "evidence": "浏览器渲染与菜单交互不可用，未取得页面证据。"
+      },
+      {
+        "id": "AC-03",
+        "source": "requirements.md#AC-03",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-03"
+        ],
+        "evidenceKinds": [
+          "interaction",
+          "runtime-render"
+        ],
+        "evidence": "浏览器渲染与页签交互不可用，未取得页面证据。"
+      },
+      {
+        "id": "AC-04",
+        "source": "requirements.md#AC-04",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-04"
+        ],
+        "evidenceKinds": [
+          "runtime-render"
+        ],
+        "evidence": "接口数据满足 10 字段、机构 17/17 一致、12 条缺失为 null、无重复键；表格渲染未观察。"
+      },
+      {
+        "id": "AC-05",
+        "source": "requirements.md#AC-05",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-05"
+        ],
+        "evidenceKinds": [
+          "interaction",
+          "session-persistence"
+        ],
+        "evidence": "接口层保存、读回（含跨进程读回）与 200 字符校验通过；行内编辑与提示未观察。"
+      },
+      {
+        "id": "AC-06",
+        "source": "requirements.md#AC-06",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-06"
+        ],
+        "evidenceKinds": [
+          "runtime-render"
+        ],
+        "evidence": "状态分布合计 29 与列表一致、Agent 合并 52 名称无后缀残留；图表渲染未观察。"
+      },
+      {
+        "id": "AC-07",
+        "source": "requirements.md#AC-07",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-07"
+        ],
+        "evidenceKinds": [
+          "runtime-render",
+          "other"
+        ],
+        "evidence": "服务端周期 300000 且测试控制可产生新批次；页面自动刷新未观察。"
+      },
+      {
+        "id": "AC-08",
+        "source": "requirements.md#AC-08",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-08"
+        ],
+        "evidenceKinds": [
+          "runtime-render"
+        ],
+        "evidence": "周报数据层缺陷已修复并复验（6 行按名单表匹配、6 行按约定占位）；菜单2 表格渲染与 30 分钟页面刷新未观察（浏览器环境不可用）。"
+      },
+      {
+        "id": "AC-09",
+        "source": "requirements.md#AC-09",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-09"
+        ],
+        "evidenceKinds": [
+          "interaction",
+          "runtime-render"
+        ],
+        "evidence": "门户 5 组接口均正常返回；5 个入口页面渲染未观察。"
+      },
+      {
+        "id": "AC-10",
+        "source": "requirements.md#AC-10",
+        "surface": "user-interface",
+        "status": "not-verified",
+        "checkIds": [
+          "QA-10"
+        ],
+        "evidenceKinds": [
+          "runtime-render",
+          "other"
+        ],
+        "evidence": "启动横幅、health=ok、商机接口取数与端口占用提示均已复验通过（D-02 已修复）；三个页签的页面可取得数据未在浏览器观察。"
+      }
+    ],
+    "riskLabels": [],
+    "verificationTypes": [
+      "browser-ui"
+    ]
+  },
+  "defects": [],
+  "skippedChecks": [],
+  "residualRisks": [
+    "名单表当前含 2 个工作表：「原型客户名单」205 行（含表头，应用按设计读取第一个工作表）与新增的「年底关怀客户」24 行；需求基线记录为单工作表 200 行，数据源结构已变化，新工作表是否纳入口径需另行确认",
+    "周报名单表匹配采用「项目名包含客户主体核心名」的最长匹配；核心名过短时理论上存在误匹配风险，本次 12 行已逐行与名单表原始行核对一致",
+    "Agent 名称合并在真实数据上产生较多描述性碎片（如「优先8大场景：」），属源文本切分质量问题，图表展示未观察",
+    "前端 5 分钟与 30 分钟自动刷新未在真实页面观察，仅确认服务端周期与测试控制可生成新批次/刷新缓存",
+    "交付使用的 3999 实例为外部启动的旧构建进程；本次修复需在重启该实例后才生效，本次复验在生产构建实例（PORT=4200）完成",
+    "风险事项验证写入的测试内容已在验证后清空"
+  ],
+  "baselineUpdates": [],
+  "testStrategyVersion": 1,
+  "blockedReason": {
+    "code": "environment-unavailable",
+    "details": "浏览器侧验收无法执行：agent_browser 对修复后实例（http://localhost:4200/）复查一次仍返回 preview_connection_unavailable；代理会话内无界面 Edge 因 IPC 通道权限被拒绝（FATAL:mojo platform_channel Check failed: 拒绝访问）无法启动；桌面浏览器为用户在用工作会话且存在待确认的粘贴替换对话框，未采用以免覆盖用户数据。下一步：在可用的预览浏览器环境中重跑 QA-01—QA-09（含菜单2 渲染与 30 分钟刷新）。",
+    "checkIds": [
+      "QA-01",
+      "QA-02",
+      "QA-03",
+      "QA-04",
+      "QA-05",
+      "QA-06",
+      "QA-07",
+      "QA-08",
+      "QA-09",
+      "QA-10"
+    ]
+  }
+}

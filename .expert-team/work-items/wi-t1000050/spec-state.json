@@ -2,18 +2,30 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "implementation_ready",
-  "revision": 3,
+  "state": "completed",
+  "revision": 7,
   "completedActions": [
     "requirements",
     "design",
-    "implementation"
+    "implementation",
+    "verification"
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "blockerId": "semantic:verification:7",
+      "code": "QA_ENVIRONMENT_BLOCKED",
+      "category": "semantic",
+      "message": "浏览器侧验收无法执行：agent_browser 对修复后实例（http://localhost:4200/）复查一次仍返回 preview_connection_unavailable；代理会话内无界面 Edge 因 IPC 通道权限被拒绝（FATAL:mojo platform_channel Check failed: 拒绝访问）无法启动；桌面浏览器为用户在用工作会话且存在待确认的粘贴替换对话框，未采用以免覆盖用户数据。下一步：在可用的预览浏览器环境中重跑 QA-01—QA-09（含菜单2 渲染与 30 分钟刷新）。",
+      "nextAction": "Restore the unavailable environment, then formally reopen QA. 恢复环境后正式重开 QA。",
+      "retryable": false,
+      "sourceReceiptId": "verification:6",
+      "sourceArtifactSha256": "sha256:6f04d7df8856e2a8cf75abbd4787a22c7c6b37b5b334b7b1c99628de0e9755da"
+    }
+  ],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T11:35:16.257Z",
+  "updatedAt": "2026-12-18T11:59:52.446Z",
   "applicationProfile": {
     "schemaVersion": 1,
     "applicationType": "fullstack-complex",

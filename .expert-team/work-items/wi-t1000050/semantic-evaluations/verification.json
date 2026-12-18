@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "actionId": "verification",
+  "status": "unknown",
+  "code": "QA_ENVIRONMENT_BLOCKED",
+  "blockedReason": {
+    "code": "environment-unavailable",
+    "details": "浏览器侧验收无法执行：agent_browser 对修复后实例（http://localhost:4200/）复查一次仍返回 preview_connection_unavailable；代理会话内无界面 Edge 因 IPC 通道权限被拒绝（FATAL:mojo platform_channel Check failed: 拒绝访问）无法启动；桌面浏览器为用户在用工作会话且存在待确认的粘贴替换对话框，未采用以免覆盖用户数据。下一步：在可用的预览浏览器环境中重跑 QA-01—QA-09（含菜单2 渲染与 30 分钟刷新）。",
+    "checkIds": [
+      "QA-01",
+      "QA-02",
+      "QA-03",
+      "QA-04",
+      "QA-05",
+      "QA-06",
+      "QA-07",
+      "QA-08",
+      "QA-09",
+      "QA-10"
+    ]
+  },
+  "evaluatorId": "quality.verification",
+  "evaluatorVersion": 1,
+  "sourceReceiptId": "verification:6",
+  "sourceArtifactSha256": "sha256:6f04d7df8856e2a8cf75abbd4787a22c7c6b37b5b334b7b1c99628de0e9755da",
+  "validator": "tools/quality-report-validator.mjs",
+  "evaluatedAt": "2026-12-18T11:59:52.439Z"
+}

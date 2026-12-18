@@ -5,6 +5,15 @@ import { serve } from '@hono/node-server';
 import { existsSync } from 'node:fs';
 import { createApp } from './app';
 
+// 启动监听并等待 listening/error：端口占用等监听失败不会走同步异常
+async function listen(fetch: Parameters<typeof serve>[0]['fetch'], port: number): Promise<void> {
+  const server = serve({ fetch, port });
+  await new Promise<void>((resolve, reject) => {
+    server.once('listening', () => resolve());
+    server.once('error', (err: Error) => reject(err));
+  });
+}
+
 async function main() {
   const { app, context } = createApp();
   const { config, warnings } = context;
@@ -17,11 +26,9 @@ async function main() {
   // 输出启动信息
   const port = config.port;
 
+  // 监听失败（如端口占用）通过 server 的 error 事件异步报告，需显式等待 listening/error
   try {
-    await serve({
-      fetch: app.fetch,
-      port,
-    });
+    await listen(app.fetch, port);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     if (message.includes('EADDRINUSE') || message.includes('already in use') || message.includes('listen')) {

@@ -1,0 +1,442 @@
+{
+  "collectedAt": "2026-12-18T11:50:00.053Z",
+  "checks": {
+    "entry": {
+      "rootStatus": 200,
+      "rootContentType": "text/html; charset=utf-8",
+      "rootTitle": "原生平台方案组综合管理平台",
+      "rootHasRootDiv": false,
+      "servedAssetsExist": [
+        "index-CbyJsXNR.css",
+        "index-EF-vvl3s.js"
+      ],
+      "health": {
+        "status": "ok",
+        "uptimeMs": 890180,
+        "port": 3999
+      }
+    },
+    "opportunities": {
+      "status": 200,
+      "count": 29,
+      "batchId": "20261218T114545Z-3",
+      "refreshedAt": "2026-12-18T11:45:45.803Z",
+      "refreshIntervalMs": 300000,
+      "stale": false,
+      "fieldCoverage": {
+        "customerName": 29,
+        "projectName": 29,
+        "orgName": 29,
+        "budgetRange": 29,
+        "salesContact": 29,
+        "fdeContact": 29,
+        "hqFdeOwner": 29,
+        "status": 29,
+        "agentHighlights": 29,
+        "riskContent": 29
+      },
+      "duplicateKeyCount": 0,
+      "orgNullCount": 12,
+      "orgNonEmptyCount": 17,
+      "orgMatched": 17,
+      "orgMismatched": 0,
+      "orgMissingInExcel": 12,
+      "orgMismatchSamples": [],
+      "excelTotalRows": 202,
+      "excelHeaderColumns": 15,
+      "sampleRows": [
+        {
+          "customerName": "深圳市国际控股集团股份有限公司",
+          "projectName": "深圳市国际控股集团股份有限公司",
+          "orgName": "深圳",
+          "status": "意向洽谈中",
+          "budgetRange": "30-100"
+        },
+        {
+          "customerName": "华安保险集团股份有限公司",
+          "projectName": "华安保险集团股份有限公司",
+          "orgName": "深圳",
+          "status": "",
+          "budgetRange": "100以上"
+        },
+        {
+          "customerName": "北控水务（中国）投资有限公司",
+          "projectName": "北控水务（中国）投资有限公司",
+          "orgName": "北京",
+          "status": "意向洽谈中",
+          "budgetRange": "0-30"
+        }
+      ]
+    },
+    "statusStats": {
+      "status": 200,
+      "batchId": "20261218T114545Z-3",
+      "sameBatchAsList": true,
+      "statusCount": 2,
+      "sumCounts": 29,
+      "listCount": 29,
+      "distributions": [
+        {
+          "status": "未标注状态",
+          "count": 14,
+          "projects": 14
+        },
+        {
+          "status": "意向洽谈中",
+          "count": 15,
+          "projects": 15
+        }
+      ]
+    },
+    "agentStats": {
+      "status": 200,
+      "batchId": "20261218T114545Z-3",
+      "sameBatchAsList": true,
+      "count": 52,
+      "sumCounts": 55,
+      "itemsWithAgentHighlights": 17,
+      "suffixLeaks": [],
+      "agents": [
+        {
+          "agentName": "费用报销",
+          "count": 3
+        },
+        {
+          "agentName": "灵基build商机",
+          "count": 2
+        },
+        {
+          "agentName": "5个业务域财务",
+          "count": 1
+        },
+        {
+          "agentName": "报价模型",
+          "count": 1
+        },
+        {
+          "agentName": "财务共享审批",
+          "count": 1
+        },
+        {
+          "agentName": "财务数据分析AI",
+          "count": 1
+        },
+        {
+          "agentName": "采购",
+          "count": 1
+        },
+        {
+          "agentName": "对账",
+          "count": 1
+        },
+        {
+          "agentName": "费报",
+          "count": 1
+        },
+        {
+          "agentName": "费用审核",
+          "count": 1
+        },
+        {
+          "agentName": "风控预警-逾期",
+          "count": 1
+        },
+        {
+          "agentName": "辅助成本管理",
+          "count": 1
+        },
+        {
+          "agentName": "辅助会议管理",
+          "count": 1
+        },
+        {
+          "agentName": "辅助客户管理",
+          "count": 1
+        },
+        {
+          "agentName": "辅助人力资源管理",
+          "count": 1
+        },
+        {
+          "agentName": "辅助设计",
+          "count": 1
+        },
+        {
+          "agentName": "辅助统计",
+          "count": 1
+        },
+        {
+          "agentName": "合同审查",
+          "count": 1
+        },
+        {
+          "agentName": "会员AI管理",
+          "count": 1
+        },
+        {
+          "agentName": "集团规划全域AI应用",
+          "count": 1
+        },
+        {
+          "agentName": "金蝶切入点在于使用金蝶系统的领域：财务域经营分析",
+          "count": 1
+        },
+        {
+          "agentName": "金融合规",
+          "count": 1
+        },
+        {
+          "agentName": "经营分析",
+          "count": 1
+        },
+        {
+          "agentName": "配合ERP替换升级",
+          "count": 1
+        },
+        {
+          "agentName": "企业分析",
+          "count": 1
+        },
+        {
+          "agentName": "人才洞察等",
+          "count": 1
+        },
+        {
+          "agentName": "人力端到端的",
+          "count": 1
+        },
+        {
+          "agentName": "生产",
+          "count": 1
+        },
+        {
+          "agentName": "市场策划与推广",
+          "count": 1
+        },
+        {
+          "agentName": "市场情报收集",
+          "count": 1
+        },
+        {
+          "agentName": "市属国企",
+          "count": 1
+        },
+        {
+          "agentName": "首个FDE项目",
+          "count": 1
+        },
+        {
+          "agentName": "五期迭代项目：灵基+场景落地",
+          "count": 1
+        },
+        {
+          "agentName": "销售履约",
+          "count": 1
+        },
+        {
+          "agentName": "业务场景优化",
+          "count": 1
+        },
+        {
+          "agentName": "营销",
+          "count": 1
+        },
+        {
+          "agentName": "优先8大场景：",
+          "count": 1
+        },
+        {
+          "agentName": "月结",
+          "count": 1
+        },
+        {
+          "agentName": "再按分子公司需求逐步推广",
+          "count": 1
+        },
+        {
+          "agentName": "招标智能体+风控",
+          "count": 1
+        },
+        {
+          "agentName": "智能对账",
+          "count": 1
+        },
+        {
+          "agentName": "智能问数",
+          "count": 1
+        },
+        {
+          "agentName": "珠海战略客户",
+          "count": 1
+        },
+        {
+          "agentName": "资金预测分析",
+          "count": 1
+        },
+        {
+          "agentName": "AI",
+          "count": 1
+        },
+        {
+          "agentName": "AI产品内容推送",
+          "count": 1
+        },
+        {
+          "agentName": "AI企业运营助手等",
+          "count": 1
+        },
+        {
+          "agentName": "AI商品标签追溯",
+          "count": 1
+        },
+        {
+          "agentName": "AI原生转型",
+          "count": 1
+        },
+        {
+          "agentName": "Build专题",
+          "count": 1
+        },
+        {
+          "agentName": "HR域相关AI",
+          "count": 1
+        },
+        {
+          "agentName": "Manage",
+          "count": 1
+        }
+      ]
+    },
+    "weekly": {
+      "status": 200,
+      "weekRange": {
+        "start": "2026-12-14",
+        "end": "2026-12-20"
+      },
+      "lastUpdated": "2026-12-18T11:41:02.491Z",
+      "dataStale": false,
+      "count": 12,
+      "seqs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "fieldCoverage": {
+        "seq": 12,
+        "projectName": 12,
+        "organization": 12,
+        "includesLingeeAI": 12,
+        "salesPerson": 12,
+        "fdeConsultants": 12,
+        "weeklyProgress": 12,
+        "riskFocus": 12,
+        "nextWeekPlan": 12
+      },
+      "placeholders": {
+        "noProgress": 3,
+        "noRisk": 10,
+        "noPlan": 3,
+        "orgUnmatched": 12,
+        "fdeUnconfigured": 12
+      },
+      "firstTwo": [
+        {
+          "seq": 1,
+          "projectName": "得捷电子项目灵基",
+          "organization": "未匹配",
+          "includesLingeeAI": "是",
+          "salesPerson": "未匹配",
+          "fdeConsultants": "未配置",
+          "weeklyProgress": "本周未提交进展",
+          "riskFocus": "未提及",
+          "nextWeekPlan": "下周暂无明确计划"
+        },
+        {
+          "seq": 2,
+          "projectName": "沈阳水务EAS升级到AI苍穹+灵基项目",
+          "organization": "未匹配",
+          "includesLingeeAI": "是",
+          "salesPerson": "未匹配",
+          "fdeConsultants": "未配置",
+          "weeklyProgress": "本周未提交进展",
+          "riskFocus": "未提及",
+          "nextWeekPlan": "下周暂无明确计划"
+        }
+      ]
+    },
+    "portal": {
+      "announcements": {
+        "status": 200,
+        "count": 3
+      },
+      "announcementDetail": {
+        "status": 200,
+        "title": "原生平台方案组综合管理平台上线公告"
+      },
+      "missingDetail": {
+        "status": 404,
+        "code": "NOT_FOUND"
+      },
+      "documents": {
+        "status": 200,
+        "count": 2
+      },
+      "kbCategories": {
+        "status": 200,
+        "count": 3
+      },
+      "kbEntries": {
+        "status": 200,
+        "count": 3
+      },
+      "dashboard": {
+        "status": 200,
+        "summary": {
+          "announcement_count": 3,
+          "document_count": 2,
+          "kb_entry_count": 3,
+          "kb_category_count": 3
+        },
+        "metrics": 4
+      }
+    },
+    "risk": {
+      "saveStatus": 200,
+      "saveEcho": true,
+      "readBackInSameProcess": true,
+      "readBackInOtherProcess": true,
+      "otherProcessBatchId": "20261218T115000Z-1",
+      "tooLongStatus": 400,
+      "tooLongCode": "RISK_CONTENT_TOO_LONG",
+      "marker": "QA验证风险-1797594600341",
+      "clearStatus": 200,
+      "cleared": true
+    },
+    "testControls": {
+      "altHealth": {
+        "status": "ok",
+        "uptimeMs": 77151,
+        "port": 4100
+      },
+      "beforeBatch": "20261218T115000Z-1",
+      "triggerStatus": 200,
+      "newBatch": "20261218T115000Z-2",
+      "afterBatch": "20261218T115000Z-2",
+      "batchChanged": true,
+      "weeklyBefore": "2026-12-18T11:50:00.656Z",
+      "weeklyRefreshStatus": 200,
+      "weeklyAfter": "2026-12-18T11:50:00.668Z",
+      "weeklyChanged": true
+    }
+  },
+  "errors": []
+}

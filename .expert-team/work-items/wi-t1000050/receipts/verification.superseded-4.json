@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "verification:4",
+  "receiptType": "verification-report",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "verification",
+  "inputRevision": 3,
+  "stateVersion": 4,
+  "outcome": "passed",
+  "contentHash": "sha256:e05e8cfba3c51f26a97f3a4cb7dd20d22d300c6f2e90dd09f59ee29c8f6baebf",
+  "createdAt": "2026-12-18T11:53:06.256Z",
+  "timing": {
+    "startedAt": "2026-12-18T11:37:25.501Z",
+    "completedAt": "2026-12-18T11:53:06.256Z",
+    "durationMs": 940755
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000050/verification.md",
+      "bytes": 32801,
+      "sha256": "sha256:975467c4a8c0a62f048fd8c04f36e6d1817e26343b2ee941d45b83c827f6bee2",
+      "title": "验证报告"
+    }
+  ],
+  "url": "http://localhost:3999/",
+  "verification": [
+    {
+      "checkId": "verification:completion",
+      "status": "passed"
+    },
+    {
+      "checkId": "verification:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "inline-qa",
+        "sha256": "sha256:52147bb6346565f727ef13864c2de4c413232452258ad37fcd484bd9387d70e0",
+        "path": ".expert-team\\work-items\\wi-t1000050\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}

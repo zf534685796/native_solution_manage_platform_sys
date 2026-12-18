@@ -35,7 +35,7 @@ export function createApp(config?: AppConfig): { app: Hono; context: AppContext 
   const memberResolver = new WorkspaceMemberResolver(cfg.workspaceMemberSource, cfg.workspaceMemberConfig);
   const riskService = new RiskItemService();
   const snapshot = new OpportunitySnapshot(cfg.excelPath, cfg.projectFolderPath, cfg.opportunityRefreshMs, memberResolver, riskService);
-  const weeklyCache = new WeeklyReportCache(cfg.dataSourceDir, cfg.refreshIntervalMs);
+  const weeklyCache = new WeeklyReportCache(cfg.dataSourceDir, cfg.excelPath, cfg.refreshIntervalMs);
   const portalStore = new PortalStore(cfg.portalDataDir);
 
   // 加载门户数据
