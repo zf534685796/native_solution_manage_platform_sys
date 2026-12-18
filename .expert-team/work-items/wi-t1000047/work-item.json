@@ -9,8 +9,15 @@
   "title": "任务5：启动系统服务，并返回可访问的地址、方式\n\n启动系统服务，并返回可访问的地址、方式\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39270090444664832\",\"issueCode\":\"T1000047\",\"issueTaskId\":\"39270090478219264\",\"roundKey\":\"39270090465636352\",\"issueRevision\":3,\"title\":\"任务5：启动系统服务，并返回可访问的地址、方式\",\"description\":\"启动系统服务，并返回可访问的地址、方式\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
   "request": "任务5：启动系统服务，并返回可访问的地址、方式\n\n启动系统服务，并返回可访问的地址、方式\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39270090444664832\",\"issueCode\":\"T1000047\",\"issueTaskId\":\"39270090478219264\",\"roundKey\":\"39270090465636352\",\"issueRevision\":3,\"title\":\"任务5：启动系统服务，并返回可访问的地址、方式\",\"description\":\"启动系统服务，并返回可访问的地址、方式\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
   "issueId": "39270090444664832",
-  "status": "active",
+  "status": "completed",
   "specId": "general-application-development-spec",
-  "revision": 0,
-  "createdAt": "2026-12-18T08:45:52.355Z"
+  "revision": 1,
+  "createdAt": "2026-12-18T08:45:52.355Z",
+  "completedAt": "2026-12-18T09:12:37.921Z",
+  "completion": {
+    "applicationRevision": 1,
+    "snapshotHash": "sha256:4cdc4f2c47a408287362256faf04d2051805e66938d454e0ccac398eb7150e78",
+    "completedAt": "2026-12-18T09:12:37.921Z"
+  },
+  "updatedAt": "2026-12-18T09:12:37.921Z"
 }

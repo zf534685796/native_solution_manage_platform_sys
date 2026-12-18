@@ -18,6 +18,12 @@
       "executionStageIds": [
         "implementation"
       ]
+    },
+    "ses_d7798099cffeY1aRgnwIVDi6Pk": {
+      "sessionId": "ses_d7798099cffeY1aRgnwIVDi6Pk",
+      "executionStageIds": [
+        "verification"
+      ]
     }
   }
 }
