@@ -1,0 +1,50 @@
+[
+  {
+    "id": "f107a317-699e-4ff7-917f-36070fb3451c",
+    "category_id": "157270c2-ead5-4efc-9a78-9dddbd9c29ac",
+    "title": "JavaScript 编码规范",
+    "content": "# JavaScript 编码规范\n\n- 使用 ESLint 进行代码检查\n- 使用 Prettier 格式化代码\n- 函数命名使用小驼峰\n- 常量命名使用全大写下划线",
+    "created_at": "2026-12-18T02:43:51.176Z",
+    "updated_at": "2026-12-18T02:43:51.176Z"
+  },
+  {
+    "id": "c5681bbd-0583-4ef9-8818-aa24d9afd31e",
+    "category_id": "157270c2-ead5-4efc-9a78-9dddbd9c29ac",
+    "title": "API 设计规范",
+    "content": "# API 设计规范\n\n- RESTful 风格\n- 统一错误响应格式\n- 使用 UUID 作为资源标识\n- GET 接口保持幂等",
+    "created_at": "2026-12-17T02:43:51.177Z",
+    "updated_at": "2026-12-17T02:43:51.177Z"
+  },
+  {
+    "id": "be5fa522-486d-49e3-b2e6-203786aafed2",
+    "category_id": "2548d69d-c41b-47ac-84b5-eef2ebe05da5",
+    "title": "Node.js 开发环境搭建",
+    "content": "# Node.js 开发环境搭建\n\n1. 安装 Node.js 18+\n2. 安装 npm 依赖\n3. 启动开发服务器\n\n```bash\nnpm install\nnpm run dev\n```",
+    "created_at": "2026-12-18T02:43:51.176Z",
+    "updated_at": "2026-12-18T02:43:51.176Z"
+  },
+  {
+    "id": "656c0d15-f4e7-45ac-a2c4-515236b45d4c",
+    "category_id": "2548d69d-c41b-47ac-84b5-eef2ebe05da5",
+    "title": "Hono 框架使用指南",
+    "content": "# Hono 框架使用指南\n\nHono 是轻量级 HTTP 框架，支持多种运行时。\n\n## 创建路由\n\n```javascript\nimport { Hono } from \"hono\";\nconst app = new Hono();\napp.get(\"/\", (c) => c.json({ hello: \"world\" }));\n```",
+    "created_at": "2026-12-17T02:43:51.177Z",
+    "updated_at": "2026-12-17T02:43:51.177Z"
+  },
+  {
+    "id": "7bf6f62d-5918-455d-b0c3-dabe2c54d7ba",
+    "category_id": "e434d37e-63d6-4ba5-8530-070691cd733b",
+    "title": "生产环境部署清单",
+    "content": "# 生产环境部署清单\n\n- [ ] 配置 HTTPS 证书\n- [ ] 设置环境变量\n- [ ] 构建前端资源\n- [ ] 启动 Hono 服务\n- [ ] 验证 API 响应",
+    "created_at": "2026-12-18T02:43:51.176Z",
+    "updated_at": "2026-12-18T02:43:51.176Z"
+  },
+  {
+    "id": "1e993141-9be8-4c65-bb8a-debe7576f65f",
+    "category_id": "828aeda6-cb08-4652-8e9e-73662cba705c",
+    "title": "Git 工作流最佳实践",
+    "content": "# Git 工作流最佳实践\n\n- 使用 feature 分支开发\n- 提交前进行代码审查\n- 保持提交历史清晰\n- 使用语义化提交消息",
+    "created_at": "2026-12-17T02:43:51.177Z",
+    "updated_at": "2026-12-17T02:43:51.177Z"
+  }
+]

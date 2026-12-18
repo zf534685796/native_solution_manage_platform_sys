@@ -1,0 +1,30 @@
+[
+  {
+    "id": "a02fee84-3e9f-4480-931e-689402ae50b8",
+    "metric_key": "project_count",
+    "metric_value": "12",
+    "metric_label": "进行中项目",
+    "updated_at": "2026-12-18T02:44:06.243Z"
+  },
+  {
+    "id": "08c5ec21-9de0-41df-b679-2424a9924aa5",
+    "metric_key": "task_count",
+    "metric_value": "47",
+    "metric_label": "待办任务",
+    "updated_at": "2026-12-18T02:44:06.243Z"
+  },
+  {
+    "id": "d56ef871-a5b2-4eb3-9c11-23e67e163fc8",
+    "metric_key": "completed_task_count",
+    "metric_value": "128",
+    "metric_label": "已完成任务",
+    "updated_at": "2026-12-18T02:44:06.243Z"
+  },
+  {
+    "id": "a3081699-a919-4428-8ebc-8096c6ba2ebe",
+    "metric_key": "team_member_count",
+    "metric_value": "25",
+    "metric_label": "团队成员",
+    "updated_at": "2026-12-18T02:44:06.243Z"
+  }
+]

@@ -12,6 +12,12 @@
       "executionStageIds": [
         "design"
       ]
+    },
+    "ses_d78fe34c4ffecIRxS07mRf4cw6": {
+      "sessionId": "ses_d78fe34c4ffecIRxS07mRf4cw6",
+      "executionStageIds": [
+        "implementation"
+      ]
     }
   }
 }

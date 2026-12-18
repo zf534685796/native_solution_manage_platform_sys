@@ -1,0 +1,23 @@
+[
+  {
+    "id": "177cde2a-3dc7-4273-be7c-ba46d06d1462",
+    "title": "平台使用指南",
+    "content": "# 平台使用指南\n\n本指南介绍平台各模块的使用方法。\n\n## 公告管理\n\n查看最新公告和详情。\n\n## 文档管理\n\n浏览技术文档和规范。\n\n## 知识库\n\n按分类浏览知识条目。\n\n## 数据看板\n\n查看项目统计信息。",
+    "created_at": "2026-12-18T02:43:51.176Z",
+    "updated_at": "2026-12-18T02:43:51.176Z"
+  },
+  {
+    "id": "a7a13a97-6568-4ae4-80cc-45377bba1f74",
+    "title": "API 接口文档",
+    "content": "# API 接口文档\n\n平台提供以下 REST API 接口：\n\n- `GET /api/announcements` — 公告列表\n- `GET /api/documents` — 文档列表\n- `GET /api/kb/categories` — 知识库分类\n- `GET /api/kb/entries` — 知识条目\n- `GET /api/dashboard/stats` — 看板统计",
+    "created_at": "2026-12-17T02:43:51.177Z",
+    "updated_at": "2026-12-17T02:43:51.177Z"
+  },
+  {
+    "id": "25be8e83-d355-4a51-8430-6539888a5c03",
+    "title": "部署运维手册",
+    "content": "# 部署运维手册\n\n## 本地启动\n\n```bash\nnpm start\n```\n\n## HTTPS 配置\n\n设置 `HTTPS_CERT` 和 `HTTPS_KEY` 环境变量启用 HTTPS。",
+    "created_at": "2026-12-16T02:43:51.177Z",
+    "updated_at": "2026-12-16T02:43:51.177Z"
+  }
+]

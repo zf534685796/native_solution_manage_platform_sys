@@ -1,0 +1,26 @@
+[
+  {
+    "id": "db84cbc4-b4e8-455d-830b-6c5e0498b900",
+    "name": "技术规范",
+    "description": "编码规范、架构约定、代码审查标准",
+    "created_at": "2026-12-18T02:41:10.039Z"
+  },
+  {
+    "id": "f92ae5e7-279a-4506-a609-dce88afa5a80",
+    "name": "开发指南",
+    "description": "开发环境搭建、工具使用、常见问题解答",
+    "created_at": "2026-12-18T02:41:10.039Z"
+  },
+  {
+    "id": "5fdc5ef0-7a2e-4473-aed9-8c8be91ab0ff",
+    "name": "运维手册",
+    "description": "部署流程、监控告警、故障排查",
+    "created_at": "2026-12-18T02:41:10.039Z"
+  },
+  {
+    "id": "bcee0dfa-d770-419c-b0bf-00c3fe7d2fc0",
+    "name": "最佳实践",
+    "description": "团队沉淀的经验和模式",
+    "created_at": "2026-12-18T02:41:10.039Z"
+  }
+]

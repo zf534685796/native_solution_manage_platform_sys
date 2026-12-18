@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "implementation:3",
+  "receiptType": "implementation-report",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "implementation",
+  "inputRevision": 2,
+  "stateVersion": 3,
+  "outcome": "passed",
+  "contentHash": "sha256:fcf154e17a59330f6c8c88b38a24b61162d3843e4aa81e85688c5f08d98d80ab",
+  "createdAt": "2026-12-18T02:46:34.871Z",
+  "timing": {
+    "startedAt": "2026-12-18T02:36:13.825Z",
+    "completedAt": "2026-12-18T02:46:34.871Z",
+    "durationMs": 621046
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000039/implementation-report.md",
+      "bytes": 8024,
+      "sha256": "sha256:4acd2e9f2c081b73e72005553abd24a7fa6fcf93538dc86f3b622d0a5feeb3c6",
+      "title": "开发实现报告"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "T01:tsc-typecheck",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01:vite-build",
+      "status": "passed"
+    },
+    {
+      "checkId": "T02:api-endpoints-in-process",
+      "status": "passed"
+    },
+    {
+      "checkId": "T02:npm-start-listen",
+      "status": "passed"
+    },
+    {
+      "checkId": "implementation:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "plan",
+        "sha256": "sha256:12b7d0f5596aa4ea1f4deb84c834ed7e4a65cd5409a998fa74b08ea2f075e5fb",
+        "path": ".expert-team\\work-items\\wi-t1000039\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}
