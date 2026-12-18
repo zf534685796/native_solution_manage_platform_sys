@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "checkId": "QA-01",
+      "status": "blocked",
+      "evidence": "本轮复验（执行 39208286116913152）再次复现同一对阻断：1) 交付启动链不可用——`npm run build` 仍报 Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'autoprefixer' imported from vite.config.js，`npm run dev` 使用同一配置同样失败；2) 本机防火墙 'Node.js JavaScript Runtime' 入站 Block 规则继续阻断 Node 服务——改用只移除 autoprefixer 引用的 QA 夹具配置后 Vite 在 127.0.0.1:5173 就绪、后端 0.0.0.0:3000 就绪，但 curl 访问两个地址均返回 http_code=000，agent_browser 打开返回 status=error。页面始终未渲染，无运行时渲染与视觉证据。",
+      "testStrategy": { "traits": [], "mode": "direct", "maxAttempts": 2 }
+    },
+    {
+      "checkId": "QA-02",
+      "status": "blocked",
+      "evidence": "本轮复验无法执行：前端 5173 与后端 3000 均在监听但连接被丢弃（curl http_code=000，agent_browser status=error），公告、文档、知识库、数据看板四个导航入口均未实际打开；交付的 `npm run dev` 仍因缺少 autoprefixer 无法启动。",
+      "testStrategy": { "traits": [], "mode": "direct", "maxAttempts": 2 }
+    },
+    {
+      "checkId": "QA-03",
+      "status": "blocked",
+      "evidence": "本轮复验无法执行：通过 localhost/127.0.0.1 访问 5173 与 3000 均连接失败（http_code=000），各模块浏览与刷新后的状态持久化未观察到；后端仅在进程内调用可用。",
+      "testStrategy": { "traits": [], "mode": "direct", "maxAttempts": 2 }
+    },
+    {
+      "checkId": "QA-04",
+      "status": "blocked",
+      "evidence": "本轮复验无法执行：用户仍无域名、公网入口与正式证书，不存在可访问的对外 HTTPS 地址；本机 HTTPS（HTTPS_CERT/HTTPS_KEY + 自签名证书）也因页面不可达无法在浏览器中观察。",
+      "testStrategy": { "traits": [], "mode": "direct", "maxAttempts": 2 }
+    },
+    {
+      "checkId": "QA-05",
+      "status": "passed",
+      "evidence": "本轮复核文档与配置未变化（requirements.md sha256 c6d750f8…）：需求第 4.3 节给出本地自签名证书、注册域名、Let's Encrypt 或 Nginx 反向代理终止 SSL、开放 443 端口与用户确认事项；README 提供 `npm run generate-cert` 与 `HTTPS_CERT=./config/cert.pem HTTPS_KEY=./config/key.pem npm start` 命令及对外四步；src/server.js 实现证书加载与回退，scripts/generate-cert.js 生成 cert.pem/key.pem。",
+      "results": [
+        {
+          "planIndex": 0,
+          "actual": "requirements.md 第 4.3 节（第 78-91 行）含两条路径与用户确认说明；README HTTPS 章节含本地自签名与对外 Nginx/Let's Encrypt 步骤；src/server.js 第 37-48 行实现 HTTPS_CERT/HTTPS_KEY 加载与失败回退 HTTP；scripts/generate-cert.js 支持 --output/--days。",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "AC-01",
+      "status": "not-verified",
+      "evidence": "QA-01 本轮复验仍受阻：交付启动命令因缺少 autoprefixer 失败，且本机防火墙阻断回环连接，门户首页未渲染。"
+    },
+    {
+      "id": "AC-02",
+      "status": "not-verified",
+      "evidence": "QA-02 本轮复验仍受阻：页面不可达，四个导航入口的跳转与模块内容未观察。"
+    },
+    {
+      "id": "AC-03",
+      "status": "not-verified",
+      "evidence": "QA-03 本轮复验仍受阻：localhost 与 127.0.0.1 均无法建立连接，完整功能浏览与刷新持久化未验证。"
+    },
+    {
+      "id": "AC-04",
+      "status": "not-verified",
+      "evidence": "QA-04 本轮复验仍受阻：无域名/公网入口/正式证书，且本机页面不可达，无法观察 HTTPS 访问。"
+    },
+    {
+      "id": "AC-05",
+      "status": "met",
+      "evidence": "QA-05 通过：需求 4.3 节、README HTTPS 章节、server.js 证书开关与 generate-cert.js 构成含用户确认事项的可执行方案。"
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-01",
+      "taskId": "T02",
+      "severity": "blocking",
+      "environment": "Windows 本地环境，Node v26.3.1，npm 11.16.0，node_modules 由 package-lock.json 安装",
+      "steps": [
+        "确认 node_modules 与 package-lock.json 中均不存在 autoprefixer",
+        "在项目根目录执行 npm run build",
+        "在项目根目录执行 npm run dev:web -- --host 127.0.0.1 --port 5173"
+      ],
+      "expected": "vite build 成功产出 dist/，npm run dev 同时启动 Hono API 与 Vite 前端，平台可在浏览器打开",
+      "actual": "两条命令均立即失败：Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'autoprefixer' imported from vite.config.js（2026-12-18 三轮复验均复现）；dist/ 未生成，npm start 因此只提供 API、不提供前端页面",
+      "problem": "vite.config.js 导入并在 PostCSS 插件链中使用 autoprefixer，但 package.json 与 package-lock.json 都没有声明该依赖，前端构建与开发启动链断裂",
+      "requiredChange": "在 package.json 的 devDependencies 中声明 autoprefixer 并更新 package-lock.json（或在 vite.config.js 中去掉 autoprefixer 引用）",
+      "acceptanceEvidence": "待修复后复验：npm run build 产出 dist/，npm run dev 启动后用浏览器加载门户首页并逐模块复验 AC-01~AC-03"
+    },
+    {
+      "id": "DEF-02",
+      "taskId": "T02",
+      "severity": "minor",
+      "environment": "Windows 本地环境，README.md 当前版本",
+      "steps": [
+        "打开 README.md 的“目录结构”代码块",
+        "与工作区实际目录比对"
+      ],
+      "expected": "目录结构与实际交付一致，包含前端 client/ 目录",
+      "actual": "目录结构只列出 src/、scripts/、config/、docs/、package.json、README.md，未列出实现中存在的 client/（含 src/pages、src/components、src/api）",
+      "problem": "README 目录结构与实际交付不一致，使用者无法从文档获知前端代码位置与启动方式对应关系",
+      "requiredChange": "在 README 目录结构中补充 client/ 前端目录及其子目录说明",
+      "acceptanceEvidence": "待修复后复验：README 目录结构与实际目录一致"
+    }
+  ],
+  "blockedReason": {
+    "code": "environment-unavailable",
+    "details": "本机 Windows 防火墙存在名为 'Node.js JavaScript Runtime' 的入站 Block 规则（Domain/Private 启用 Block，LocalIP 与 LocalPort 均为 Any），阻止一切指向 Node 进程的连接。本轮复验确认后端 0.0.0.0:3000 与 Vite 127.0.0.1:5173 均处于 LISTENING，但 curl 访问 http://127.0.0.1:3000/api/health、http://127.0.0.1:5173/ 返回 http_code=000，agent_browser 打开返回 status=error。当前会话无管理员权限，未修改防火墙配置。下一步：在允许本地回环访问的环境（或由管理员开放该规则）重新执行浏览器验收；同时先修复 DEF-01，否则交付的 npm run dev / npm run build 仍无法启动前端。",
+    "checkIds": ["QA-01", "QA-02", "QA-03", "QA-04"]
+  },
+  "residualRisks": [
+    "后端接口仅通过进程内 app.request 验证（announcements/documents/kb/categories/kb/entries/dashboard.stats 均返回 200，种子数据为 3 公告 / 3 文档 / 6 条目 / 4 分类 / 4 指标），未经过跨进程 HTTP 或浏览器请求验证",
+    "页面渲染、导航交互与视觉样式完全缺少运行证据，不能排除页面层还有未发现的缺陷",
+    "对外 HTTPS 依赖用户提供域名、公网服务器与证书，本轮仅有文档化方案，无实际外网验证",
+    "首页与看板统计卡片使用 emoji（📢📄📚🗂️）作为图标，与专业产品界面统一图标规范不一致，属外观改进项"
+  ],
+  "summary": {
+    "objective": "独立验证原生平台方案组综合管理平台是否满足 AC-01~AC-05：浏览器访问门户、模块导航、localhost 完整访问、对外 HTTPS 访问与 HTTPS 方案完整性（本轮为执行 39208286116913152 的复验）",
+    "changedBehavior": "新增 B/S 综合信息门户：React + Vite SPA 五个模块页面、Hono REST API、服务端 JSON 文件存储、HTTPS_CERT/HTTPS_KEY 启用 HTTPS 与自签名证书脚本",
+    "nonGoals": [
+      "不验证需求未涉及的登录、权限、审计、文件上传等能力",
+      "不评估发布权限，只给出质量结论"
+    ],
+    "riskLabels": ["build-broken", "browser-unverified", "https-external-unverified"]
+  },
+  "environment": {
+    "name": "Windows 本地开发环境（Windows 11，PowerShell，Node v26.3.1，npm 11.16.0）",
+    "version": "native-solution-portal 1.0.0",
+    "dataProfile": "隔离数据目录 .temp/qa-wi-t1000039-data，首次启动写入种子数据（3 公告 / 3 文档 / 4 分类 / 6 条目 / 4 指标）",
+    "configuration": "后端 PORT=3000，前端 127.0.0.1:5173（QA 夹具配置），QA_RUN_ID=qa-wi-t1000039-r3；浏览器验收受本机防火墙入站 Block 规则阻断"
+  }
+}

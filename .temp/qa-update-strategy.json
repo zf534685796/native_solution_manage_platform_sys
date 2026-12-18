@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "checkId": "QA-01",
+      "status": "not-run",
+      "evidence": "测试策略已设定，尚未执行浏览器验收",
+      "testStrategy": { "traits": [], "mode": "direct", "maxAttempts": 2 }
+    },
+    {
+      "checkId": "QA-02",
+      "status": "not-run",
+      "evidence": "测试策略已设定，尚未执行浏览器验收",
+      "testStrategy": { "traits": [], "mode": "direct", "maxAttempts": 2 }
+    },
+    {
+      "checkId": "QA-03",
+      "status": "not-run",
+      "evidence": "测试策略已设定，尚未执行浏览器验收",
+      "testStrategy": { "traits": [], "mode": "direct", "maxAttempts": 2 }
+    },
+    {
+      "checkId": "QA-04",
+      "status": "not-run",
+      "evidence": "测试策略已设定，尚未执行浏览器验收",
+      "testStrategy": { "traits": [], "mode": "direct", "maxAttempts": 2 }
+    }
+  ]
+}

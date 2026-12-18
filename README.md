@@ -16,7 +16,8 @@ B/S 架构的综合信息门户，为方案组提供公告、文档、知识库�
 
 ```
 ├── src/                      # Hono 后端源码
-│   ├── server.js             # 服务入口
+│   ├── server.js             # 服务入口（HTTP/HTTPS 切换）
+│   ├── app.js                # Hono 应用组装（路由 + 静态托管）
 │   ├── routes/               # API 路由
 │   │   ├── announcements.js
 │   │   ├── documents.js
@@ -28,11 +29,22 @@ B/S 架构的综合信息门户，为方案组提供公告、文档、知识库�
 │   └── lib/                  # 工具模块
 │       ├── errors.js
 │       └── validate.js
+├── client/src/               # React 前端源码
+│   ├── api/                  # API 客户端
+│   ├── components/           # 布局与 UI 组件
+│   ├── pages/                # 门户首页、公告、文档、知识库、数据看板页面
+│   ├── hooks/                # 数据获取 Hook
+│   ├── utils/                # 格式化与 Markdown 工具
+│   ├── App.tsx               # 路由配置
+│   └── main.tsx              # 前端入口
 ├── scripts/                  # 辅助脚本
 │   ├── seed-data.js          # 种子数据生成
 │   └── generate-cert.js      # 自签名证书生成
 ├── config/                   # HTTPS 证书配置
 ├── docs/                     # 项目文档
+├── index.html                # Vite 入口 HTML
+├── vite.config.js            # Vite 构建配置 + 开发代理
+├── tsconfig.json             # TypeScript 配置
 ├── package.json
 └── README.md
 ```

@@ -2,18 +2,30 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "implementation_ready",
-  "revision": 3,
+  "state": "completed",
+  "revision": 11,
   "completedActions": [
     "requirements",
     "design",
-    "implementation"
+    "implementation",
+    "verification"
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "blockerId": "semantic:verification:11",
+      "code": "QA_ENVIRONMENT_BLOCKED",
+      "category": "semantic",
+      "message": "构建链问题已修复（见已关闭的 DEF-01），应用现在可以构建并启动；剩余阻断来自环境：本机 Windows 防火墙存在名为 'Node.js JavaScript Runtime' 的入站 Block 规则（LocalIP 与 LocalPort 均为 Any），阻止一切指向 Node 进程的连接。本轮复验确认 Vite 已在 http://localhost:5173 就绪、生产服务已在 0.0.0.0:3100 监听，但 curl 访问 http://127.0.0.1:5173/ 与 http://localhost:5173/ 返回 http_code=000，agent_browser 打开返回 preview_connection_unavailable。此外验证 `npm run dev` 时 3000 端口被本机其他进程占用（dev:api 报 EADDRINUSE），属环境端口冲突，不影响已确认的构建与前端启动结果。当前会话无管理员权限，未修改防火墙配置。下一步：在允许本地回环访问的环境（或由管理员开放该规则并释放 3000 端口）重新执行浏览器验收。",
+      "nextAction": "Restore the unavailable environment, then formally reopen QA. 恢复环境后正式重开 QA。",
+      "retryable": false,
+      "sourceReceiptId": "verification:10",
+      "sourceArtifactSha256": "sha256:c85588c7d63e946e2c8e1bfb71086c24a60345a51f5cd6c0cec7311c2c36c1e7"
+    }
+  ],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T02:46:34.871Z",
+  "updatedAt": "2026-12-18T04:49:40.480Z",
   "applicationProfile": {
     "schemaVersion": 1,
     "applicationType": "fullstack-complex",
