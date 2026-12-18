@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "revision": 6,
+  "attempts": [
+    {
+      "attempt": 1,
+      "planId": "plan:8039e0a0-a9a7-49dc-b295-b19d6283175e",
+      "taskId": "T01",
+      "status": "terminal",
+      "requestId": "cli:prepare:T01:5b0e6529-61af-4475-b7c4-8f878573e447",
+      "createdAt": "2026-12-18T09:59:17.150Z",
+      "executionId": "ses_d7768777cffePoKVuIcgXLRKFT",
+      "outcome": "completed"
+    },
+    {
+      "attempt": 1,
+      "planId": "plan:8039e0a0-a9a7-49dc-b295-b19d6283175e",
+      "taskId": "T02",
+      "status": "terminal",
+      "requestId": "cli:prepare:T02:ddd5e0db-2226-46c1-88d1-30d284cd52c9",
+      "createdAt": "2026-12-18T09:59:17.412Z",
+      "executionId": "ses_d77687231ffesmjlTsAwxmotqX",
+      "outcome": "completed"
+    }
+  ],
+  "receipts": [
+    {
+      "planId": "plan:8039e0a0-a9a7-49dc-b295-b19d6283175e",
+      "taskId": "T01",
+      "attempt": 1,
+      "executionId": "ses_d7768777cffePoKVuIcgXLRKFT",
+      "outcome": "completed",
+      "result": {
+        "status": "completed",
+        "artifacts": [
+          {
+            "path": "backend/src/",
+            "bytes": 59472,
+            "sha256": "sha256:ae2c833f13318f810347f34a0cee9749c36b0d361ca571435f045c45a025f50e"
+          }
+        ],
+        "verification": [
+          {
+            "checkId": "tsc-typecheck",
+            "status": "passed",
+            "command": "npx tsc -p tsconfig.json --noEmit",
+            "exitCode": 0
+          },
+          {
+            "checkId": "api-health",
+            "status": "passed",
+            "command": "Invoke-WebRequest http://localhost:3999/api/health",
+            "exitCode": 0
+          },
+          {
+            "checkId": "api-opportunities",
+            "status": "passed",
+            "command": "Invoke-WebRequest http://localhost:3999/api/opportunities",
+            "exitCode": 0
+          },
+          {
+            "checkId": "api-opportunities-stats-status",
+            "status": "passed",
+            "command": "Invoke-WebRequest http://localhost:3999/api/opportunities/stats/status",
+            "exitCode": 0
+          },
+          {
+            "checkId": "api-opportunities-stats-agents",
+            "status": "passed",
+            "command": "Invoke-WebRequest http://localhost:3999/api/opportunities/stats/agents",
+            "exitCode": 0
+          },
+          {
+            "checkId": "api-weekly-report",
+            "status": "passed",
+            "command": "Invoke-WebRequest http://localhost:3999/api/weekly-report",
+            "exitCode": 0
+          }
+        ]
+      },
+      "createdAt": "2026-12-18T10:08:52.173Z"
+    },
+    {
+      "planId": "plan:8039e0a0-a9a7-49dc-b295-b19d6283175e",
+      "taskId": "T02",
+      "attempt": 1,
+      "executionId": "ses_d77687231ffesmjlTsAwxmotqX",
+      "outcome": "completed",
+      "result": {
+        "artifacts": [
+          {
+            "path": "frontend/",
+            "bytes": 151747,
+            "sha256": "sha256:f363503ce4e79e5635cbf74d123fb77c519eaff67ffde87c1fc03e8f6303a746"
+          }
+        ],
+        "status": "completed",
+        "verification": [
+          {
+            "checkId": "tsc-typecheck",
+            "command": "npx tsc -p tsconfig.json --noEmit",
+            "exitCode": 0,
+            "status": "passed"
+          },
+          {
+            "checkId": "vite-build",
+            "command": "node frontend/node_modules/vite/bin/vite.js build",
+            "exitCode": 0,
+            "status": "passed"
+          }
+        ]
+      },
+      "createdAt": "2026-12-18T10:09:37.243Z"
+    }
+  ],
+  "repairs": [],
+  "blockers": [],
+  "operations": [
+    {
+      "requestId": "cli:prepare:T01:5b0e6529-61af-4475-b7c4-8f878573e447",
+      "actorId": "expert-team-coordinator",
+      "operation": "prepare",
+      "taskId": "T01",
+      "result": {
+        "applied": true,
+        "envelope": {
+          "schemaVersion": 1,
+          "workItemId": "wi-t1000049",
+          "planId": "plan:8039e0a0-a9a7-49dc-b295-b19d6283175e",
+          "taskId": "T01",
+          "attempt": 1,
+          "summary": "统一 Hono 后端：合并商机与周报 API 路由，迁移服务模块，托管前端静态文件",
+          "objective": "## 目标\n\n实现统一 Hono 服务端，将 wi-t1000040 的商机模块和 wi-t1000042 的周报模块迁移合并到 `backend/src/` 下，创建统一入口承载所有 API 和前端静态文件托管。\n\n## 范围\n\n### 迁移商机模块（来源：wi-t1000040）\n- `OpportunityService`、`RiskItemService`、`StatsService` → `backend/src/services/`\n- `ExcelReader`、`FolderScanner`、`WorkspaceMemberResolver` → `backend/src/readers/`\n- `db/database.ts`（SQLite 初始化与迁移）→ `backend/src/db/`\n- `routes/opportunities.ts`（商机 API 路由）→ `backend/src/routes/`\n- `migrations/` 目录（数据库迁移文件）\n\n### 迁移周报模块（来源：wi-t1000042）\n- `cache`、`reportAggregator`、`projectScanner`、`progressParser`、`aiDetector`、`customerListParser`、`projectMatcher` → `backend/src/services/weekly-report/`\n- 将 wi-t1000042 的原生 http 服务逻辑迁移为 Hono 路由 → `backend/src/routes/weekly-report.ts`\n\n### 新建统一入口\n- `backend/src/index.ts`：Hono app 装配，挂载 `/api/opportunities/*`、`/api/weekly-report`、`/api/health` 路由，配置 `serveStatic` 托管 `dist/` 目录，监听 PORT 3000\n- `backend/src/config.ts`：统一配置，合并商机模块（PORT、DB_PATH、EXCEL_PATH、PROJECT_FOLDER_PATH）和周报模块（DATA_SOURCE_DIR、REFRESH_INTERVAL_MS）的配置项\n- `backend/src/types.ts`：共享类型定义\n\n### 共享项目文件（T01 负责初始化）\n- `package.json`：统一依赖（Hono 4、@hono/node-server、better-sqlite3、React 19、Vite 6、Ant Design 5、ECharts 5、echarts-for-react、TypeScript 5、tsx、concurrently），统一脚本（dev/build/start）\n- `tsconfig.json`：覆盖 backend + frontend 的 TypeScript 配置\n\n## 数据来源\n\n- 商机主数据：Excel 文件 + 项目文件夹扫描（只读）\n- 商机风险事项：SQLite（`data/key-opportunity.db`）\n- 周报数据：文件系统目录扫描 + 内存缓存（定时刷新，默认 30 分钟）\n\n## 验证\n\n- `tsc` 编译通过（无类型错误）\n- `npm run dev` 启动后 `GET /api/health` 返回 200\n- 商机 API 端点可响应（`/api/opportunities`、`/api/opportunities/stats/status`、`/api/opportunities/stats/agents`）\n- 周报 API 端点可响应（`/api/weekly-report`）\n\n## AC 贡献\n\n- AC-01：后端托管 SPA 静态文件，使统一访问地址可用\n- AC-02：提供 Tab1/Tab2/Tab3 所需的商机 API\n- AC-03：提供菜单2 所需的周报 API\n\n## 依赖\n\n- 无前端依赖，可与 T02 并行执行\n- 最终 E2E 集成验证由后续 QA 阶段负责",
+          "requirementIds": [
+            "AC-01",
+            "AC-02",
+            "AC-03"
+          ],
+          "capabilityId": "engineering.implementation",
+          "expertId": "general-app-development-expert",
+          "executionMode": "spawn_task",
+          "taskKind": "implement",
+          "agentName": "general",
+          "expertDisplayName": {
+            "en": "General Application Dev Agent",
+            "zh": "通用应用开发智能体",
+            "zht": "通用應用程式開發智能體"
+          },
+          "inputArtifacts": [
+            {
+              "path": "docs/wi-t1000049/architecture-baseline.md",
+              "sha256": "sha256:465113165984852674ae2ca77f73e84babeedb0ad81f1896b343ad973ec4dce1"
+            },
+            {
+              "path": "docs/wi-t1000049/requirements.md",
+              "sha256": "sha256:c1c29e9767b7524263cb2c8a9d1fedefda9c24f97d54fee7210a21749f299922"
+            }
+          ],
+          "writableScopes": [
+            "backend/src/",
+            "package.json",
+            "package-lock.json",
+            "tsconfig.json",
+            "migrations/"
+          ],
+          "resourceKeys": [],
+          "artifactPaths": [
+            "backend/src/"
+          ],
+          "expectedOutput": {
+            "artifactPaths": [
+              "backend/src/"
+            ]
+          },
+          "failurePolicy": "block",
+          "blockerCodes": []
+        }
+      },
+      "createdAt": "2026-12-18T09:59:17.150Z"
+    },
+    {
+      "requestId": "cli:prepare:T02:ddd5e0db-2226-46c1-88d1-30d284cd52c9",
+      "actorId": "expert-team-coordinator",
+      "operation": "prepare",
+      "taskId": "T02",
+      "result": {
+        "applied": true,
+        "envelope": {
+          "schemaVersion": 1,
+          "workItemId": "wi-t1000049",
+          "planId": "plan:8039e0a0-a9a7-49dc-b295-b19d6283175e",
+          "taskId": "T02",
+          "attempt": 1,
+          "summary": "统一 React 前端：平台外壳导航 + 迁移四个功能页面组件",
+          "objective": "## 目标\n\n实现统一 React SPA 前端，创建平台外壳提供两级导航（菜单 → Tab），迁移四个已有功能页面组件，使所有功能在 `http://localhost:3000/` 下统一展示。\n\n## 范围\n\n### 新建平台外壳\n- `frontend/App.tsx`：统一外壳，包含顶部标题栏（显示\"原生平台方案组综合管理平台\"）+ 水平菜单导航（2 个菜单项）\n- 菜单1\"重点商机跟踪\"：使用 Ant Design `Tabs` 组件包含 3 个 Tab 页，切换不触发整页刷新\n  - Tab1：重点商机最新进展\n  - Tab2：重点商机分阶段跟踪\n  - Tab3：重点Agent场景应用火山图\n- 菜单2\"团队周报进展与计划\"：展示周报页面\n- 默认选中菜单1的第一个 Tab\n- `frontend/main.tsx`：React 入口，配置 `ConfigProvider`（zhCN locale）\n- `frontend/config.ts`：前端配置（API 基址等）\n\n### 迁移商机前端组件（来源：wi-t1000040）\n- `Tab1OpportunityTable.tsx` + `RiskEditableCell.tsx` → `frontend/pages/` + `frontend/components/`\n- `Tab2StageTracking.tsx` + `StatusBarChart.tsx` + `StatusScatterChart.tsx` → `frontend/pages/` + `frontend/components/`\n- `Tab3AgentVolcano.tsx` + `AgentVolcanoChart.tsx` → `frontend/pages/` + `frontend/components/`\n- `StateContainer.tsx` → `frontend/components/`\n- `frontend/api/`、`frontend/hooks/`、`frontend/types/`：迁移 API 调用、自定义 Hook 和类型定义\n\n### 迁移周报前端组件（来源：wi-t1000042）\n- `WeeklyReportPage.tsx` 及其子组件 → `frontend/pages/`\n- 相关 API 调用和类型定义迁移到 `frontend/api/`、`frontend/types/`\n\n### 前端项目文件\n- `index.html`：Vite 入口 HTML\n- `vite.config.ts`：Vite 配置（开发代理 `/api` → `http://localhost:3000`，构建输出 `dist/`）\n\n## 全局状态\n\n- 加载中：Ant Design `Spin`\n- 空数据：Ant Design `Empty`\n- 错误：Ant Design `message` + 错误边界\n- 成功：Ant Design `message.success`\n\n## 验证\n\n- `tsc` 编译通过（无类型错误）\n- `vite build` 构建成功，输出 `dist/` 目录\n- 页面渲染导航结构：2 个菜单项 + 菜单1 下 3 个 Tab\n- Tab 切换和菜单切换功能正常（不触发整页刷新）\n\n## AC 贡献\n\n- AC-01：渲染统一导航结构（2 个菜单 + 默认选中菜单1）\n- AC-02：实现菜单1 下 3 个 Tab 页切换\n- AC-03：实现切换到菜单2 展示周报内容\n\n## 依赖\n\n- 无后端依赖，可与 T01 并行执行\n- 前端使用契约定义的 API 类型，不自行发明 API 行为\n- 最终 E2E 集成验证由后续 QA 阶段负责",
+          "requirementIds": [
+            "AC-01",
+            "AC-02",
+            "AC-03"
+          ],
+          "capabilityId": "engineering.implementation",
+          "expertId": "general-app-development-expert",
+          "executionMode": "spawn_task",
+          "taskKind": "implement",
+          "agentName": "general",
+          "expertDisplayName": {
+            "en": "General Application Dev Agent",
+            "zh": "通用应用开发智能体",
+            "zht": "通用應用程式開發智能體"
+          },
+          "inputArtifacts": [
+            {
+              "path": "docs/wi-t1000049/architecture-baseline.md",
+              "sha256": "sha256:465113165984852674ae2ca77f73e84babeedb0ad81f1896b343ad973ec4dce1"
+            },
+            {
+              "path": "docs/wi-t1000049/requirements.md",
+              "sha256": "sha256:c1c29e9767b7524263cb2c8a9d1fedefda9c24f97d54fee7210a21749f299922"
+            }
+          ],
+          "writableScopes": [
+            "frontend/",
+            "index.html",
+            "vite.config.ts"
+          ],
+          "resourceKeys": [],
+          "artifactPaths": [
+            "frontend/"
+          ],
+          "expectedOutput": {
+            "artifactPaths": [
+              "frontend/"
+            ]
+          },
+          "failurePolicy": "block",
+          "blockerCodes": []
+        }
+      },
+      "createdAt": "2026-12-18T09:59:17.412Z"
+    },
+    {
+      "requestId": "cli:submit:T01:a92b9ead-84a8-4262-8984-3d8cfdd39390",
+      "actorId": "expert-team-coordinator",
+      "operation": "submit",
+      "taskId": "T01",
+      "result": {
+        "applied": true,
+        "state": "running"
+      },
+      "createdAt": "2026-12-18T09:59:26.585Z"
+    },
+    {
+      "requestId": "cli:submit:T02:798b3f35-29e4-48fb-80ac-b3b299e080d7",
+      "actorId": "expert-team-coordinator",
+      "operation": "submit",
+      "taskId": "T02",
+      "result": {
+        "applied": true,
+        "state": "running"
+      },
+      "createdAt": "2026-12-18T09:59:26.843Z"
+    },
+    {
+      "requestId": "cli:complete:T01:d49caf65-fa28-4b26-af87-212dbc18a90a",
+      "actorId": "expert-team-coordinator",
+      "operation": "complete",
+      "taskId": "T01",
+      "result": {
+        "applied": true,
+        "state": "running",
+        "result": {
+          "status": "completed",
+          "artifacts": [
+            {
+              "path": "backend/src/",
+              "bytes": 59472,
+              "sha256": "sha256:ae2c833f13318f810347f34a0cee9749c36b0d361ca571435f045c45a025f50e"
+            }
+          ],
+          "verification": [
+            {
+              "checkId": "tsc-typecheck",
+              "status": "passed",
+              "command": "npx tsc -p tsconfig.json --noEmit",
+              "exitCode": 0
+            },
+            {
+              "checkId": "api-health",
+              "status": "passed",
+              "command": "Invoke-WebRequest http://localhost:3999/api/health",
+              "exitCode": 0
+            },
+            {
+              "checkId": "api-opportunities",
+              "status": "passed",
+              "command": "Invoke-WebRequest http://localhost:3999/api/opportunities",
+              "exitCode": 0
+            },
+            {
+              "checkId": "api-opportunities-stats-status",
+              "status": "passed",
+              "command": "Invoke-WebRequest http://localhost:3999/api/opportunities/stats/status",
+              "exitCode": 0
+            },
+            {
+              "checkId": "api-opportunities-stats-agents",
+              "status": "passed",
+              "command": "Invoke-WebRequest http://localhost:3999/api/opportunities/stats/agents",
+              "exitCode": 0
+            },
+            {
+              "checkId": "api-weekly-report",
+              "status": "passed",
+              "command": "Invoke-WebRequest http://localhost:3999/api/weekly-report",
+              "exitCode": 0
+            }
+          ]
+        }
+      },
+      "createdAt": "2026-12-18T10:08:52.173Z"
+    },
+    {
+      "requestId": "cli:complete:T02:a13b5f99-3156-4a61-ac1f-9073f30b065e",
+      "actorId": "expert-team-coordinator",
+      "operation": "complete",
+      "taskId": "T02",
+      "result": {
+        "applied": true,
+        "state": "running",
+        "result": {
+          "artifacts": [
+            {
+              "path": "frontend/",
+              "bytes": 151747,
+              "sha256": "sha256:f363503ce4e79e5635cbf74d123fb77c519eaff67ffde87c1fc03e8f6303a746"
+            }
+          ],
+          "status": "completed",
+          "verification": [
+            {
+              "checkId": "tsc-typecheck",
+              "command": "npx tsc -p tsconfig.json --noEmit",
+              "exitCode": 0,
+              "status": "passed"
+            },
+            {
+              "checkId": "vite-build",
+              "command": "node frontend/node_modules/vite/bin/vite.js build",
+              "exitCode": 0,
+              "status": "passed"
+            }
+          ]
+        }
+      },
+      "createdAt": "2026-12-18T10:09:37.243Z"
+    }
+  ]
+}

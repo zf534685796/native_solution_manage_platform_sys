@@ -10,6 +10,11 @@
       "startedAt": "2026-12-18T09:51:25.885Z",
       "completedAt": "2026-12-18T09:56:19.355Z",
       "durationMs": 293470
+    },
+    "implementation": {
+      "startedAt": "2026-12-18T09:57:50.443Z",
+      "completedAt": "2026-12-18T10:10:57.705Z",
+      "durationMs": 787262
     }
   }
 }

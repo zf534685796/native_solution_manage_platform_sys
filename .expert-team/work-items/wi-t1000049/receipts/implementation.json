@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "implementation:3",
+  "receiptType": "implementation-report",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "implementation",
+  "inputRevision": 2,
+  "stateVersion": 3,
+  "outcome": "passed",
+  "contentHash": "sha256:1472ee7126cf6f192c368a325fb8bd476334e330728c71b24856afd626c28ce6",
+  "createdAt": "2026-12-18T10:10:57.705Z",
+  "timing": {
+    "startedAt": "2026-12-18T09:57:50.443Z",
+    "completedAt": "2026-12-18T10:10:57.705Z",
+    "durationMs": 787262
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000049/implementation-report.md",
+      "bytes": 5744,
+      "sha256": "sha256:c4b7b4dd93cd04d6b8e3390b265d3f588e998582edf98a673f9245c8ac05dabe",
+      "title": "实现报告：任务7 — 整合到统一的页面上"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "T01-tsc-typecheck",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-api-health",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-api-opportunities",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-api-opportunities-stats-status",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-api-opportunities-stats-agents",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-api-weekly-report",
+      "status": "passed"
+    },
+    {
+      "checkId": "T02-tsc-typecheck",
+      "status": "passed"
+    },
+    {
+      "checkId": "T02-vite-build",
+      "status": "passed"
+    },
+    {
+      "checkId": "implementation:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "plan",
+        "sha256": "sha256:02284c624ba93772f21f8615e71a11a822867f1be8699cad4df0b3ac865d72f9",
+        "path": ".expert-team\\work-items\\wi-t1000049\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}
