@@ -1,5 +1,8 @@
 // 统一应用入口 — Hono 后端服务
-// 合并商机模块（wi-t1000040）与周报模块（wi-t1000042）的 API 路由，托管前端静态文件
+// 合并商机模块与周报模块的 API 路由，统一在 http://localhost:3000/ 下提供服务。
+//
+// 开发模式：后端集成 Vite 中间件，同时提供 API 与前端 HMR，统一端口 3000。
+// 生产模式：后端托管 dist/ 静态文件 + API 路由，统一端口 3000。
 
 import { Hono } from 'hono';
 import { serve } from '@hono/node-server';
@@ -35,9 +38,21 @@ async function main() {
   // 健康检查
   app.get('/api/health', (c) => c.json({ status: 'ok' }));
 
-  // 托管前端静态文件（生产模式）
-  // 优先匹配具体文件，回退到 index.html（SPA 路由）
-  if (fs.existsSync(FRONTEND_DIST_DIR)) {
+  // 判断运行模式：开发模式优先检测 NODE_ENV，无 dist 产物时也回退到开发模式
+  const isDev = process.env.NODE_ENV !== 'production' && !fs.existsSync(FRONTEND_DIST_DIR);
+
+  if (isDev) {
+    // 开发模式：集成 Vite 中间件，前端 HMR 与 API 同端口
+    const { getViteServer, createViteMiddleware } = await import('./vite-dev.js');
+    const vite = await getViteServer();
+    app.use('/*', createViteMiddleware(vite));
+
+    serve({ fetch: app.fetch, port: config.port }, (info) => {
+      console.log(`[开发模式] 原生平台方案组综合管理平台服务已启动: http://localhost:${info.port}`);
+    });
+  } else {
+    // 生产模式：托管前端静态文件
+    // 优先匹配具体文件，回退到 index.html（SPA 路由）
     app.use('/*', serveStatic({ root: './dist' }));
     // SPA 回退：非 /api 路径且无匹配文件时返回 index.html
     app.get('/*', (c) => {
@@ -48,15 +63,11 @@ async function main() {
       }
       return c.text('Not Found', 404);
     });
-  }
 
-  // 启动服务
-  serve({
-    fetch: app.fetch,
-    port: config.port,
-  }, (info) => {
-    console.log(`原生平台方案组综合管理平台服务已启动: http://localhost:${info.port}`);
-  });
+    serve({ fetch: app.fetch, port: config.port }, (info) => {
+      console.log(`原生平台方案组综合管理平台服务已启动: http://localhost:${info.port}`);
+    });
+  }
 }
 
 main().catch((err) => {
