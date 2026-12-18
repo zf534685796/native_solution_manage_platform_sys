@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "requirements-baseline",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:b84a58838366371985f991b5c8cf517a48195ac0eb6b3a5ed19d68ad8916c0b1",
+  "createdAt": "2026-12-18T10:42:24.262Z",
+  "timing": {
+    "startedAt": "2026-12-18T10:38:31.824Z",
+    "completedAt": "2026-12-18T10:42:24.262Z",
+    "durationMs": 232438
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000050/requirements.md",
+      "bytes": 12064,
+      "sha256": "sha256:190a79e7764257ffbde6038acc52e448a87b4fdeabc49e1662f1bb2342bd7fe0",
+      "title": "原生平台方案组综合管理平台 · 统一页面整合 — 需求基线"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "requirements:artifact-written",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:format-check",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:datasource-existence",
+      "status": "passed"
+    },
+    {
+      "checkId": "ac:AC-01",
+      "status": "not-run"
+    },
+    {
+      "checkId": "ac:AC-02",
+      "status": "not-run"
+    },
+    {
+      "checkId": "ac:AC-03",
+      "status": "not-run"
+    },
+    {
+      "checkId": "ac:AC-04",
+      "status": "not-run"
+    },
+    {
+      "checkId": "ac:AC-05",
+      "status": "not-run"
+    }
+  ]
+}
