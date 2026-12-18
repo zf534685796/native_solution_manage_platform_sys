@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "requirements-baseline",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:94898023ccf78bdb366177ad52604c809dd90b729509df0279bdd36d44dfd885",
+  "createdAt": "2026-12-18T02:36:31.007Z",
+  "timing": {
+    "startedAt": "2026-12-18T02:35:37.098Z",
+    "completedAt": "2026-12-18T02:36:31.006Z",
+    "durationMs": 53908
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000041/requirements.md",
+      "bytes": 4795,
+      "sha256": "sha256:d982f01b013bdcdb91ae54561958ae4af82130e5c2d2b7b742b67e8a474c622c",
+      "title": "任务3：功能2：重点商机跟踪补充"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "requirements:user-goal-coverage",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:scope-boundary",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:acceptance-structure",
+      "status": "passed"
+    }
+  ]
+}

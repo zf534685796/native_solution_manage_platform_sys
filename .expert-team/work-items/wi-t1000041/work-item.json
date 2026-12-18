@@ -1,0 +1,16 @@
+{
+  "workItemId": "wi-t1000041",
+  "applicationId": "application",
+  "applicationBaseline": {
+    "revision": 0,
+    "snapshotHash": null
+  },
+  "workItemType": "initial-build",
+  "title": "任务3：功能2：重点商机跟踪补充\n\n1、Tab重点商机最新进展 ：前端加一个字段：所属机构名称\n2、Tab重点商机最新进展、重点商机分阶段跟踪、重点Agent场景应用火山图  前后端数据刷新频率：每5分钟一次\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39176993379463168\",\"issueCode\":\"T1000041\",\"issueTaskId\":\"39176993459154944\",\"roundKey\":\"39176993433989120\",\"issueRevision\":3,\"title\":\"任务3：功能2：重点商机跟踪补充\",\"description\":\"1、Tab重点商机最新进展 ：前端加一个字段：所属机构名称\\n2、Tab重点商机最新进展、重点商机分阶段跟踪、重点Agent场景应用火山图  前后端数据刷新频率：每5分钟一次\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "request": "任务3：功能2：重点商机跟踪补充\n\n1、Tab重点商机最新进展 ：前端加一个字段：所属机构名称\n2、Tab重点商机最新进展、重点商机分阶段跟踪、重点Agent场景应用火山图  前后端数据刷新频率：每5分钟一次\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39176993379463168\",\"issueCode\":\"T1000041\",\"issueTaskId\":\"39176993459154944\",\"roundKey\":\"39176993433989120\",\"issueRevision\":3,\"title\":\"任务3：功能2：重点商机跟踪补充\",\"description\":\"1、Tab重点商机最新进展 ：前端加一个字段：所属机构名称\\n2、Tab重点商机最新进展、重点商机分阶段跟踪、重点Agent场景应用火山图  前后端数据刷新频率：每5分钟一次\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "issueId": "39176993379463168",
+  "status": "active",
+  "specId": "general-application-development-spec",
+  "revision": 0,
+  "createdAt": "2026-12-18T02:35:36.467Z"
+}
