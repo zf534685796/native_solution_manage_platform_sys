@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "specId": "general-application-development-spec",
+  "specRevision": 16,
+  "state": "implementation_ready",
+  "revision": 1,
+  "completedActions": [
+    "implementation"
+  ],
+  "blockers": [],
+  "scenarioId": "bug_fix",
+  "graphRevision": 2,
+  "graphHash": "sha256:9289f2e4888c71a4c9dbfc0d1609d01fd206379cf5c9a97e21025a821a241f2a",
+  "updatedAt": "2026-12-18T09:36:11.019Z"
+}

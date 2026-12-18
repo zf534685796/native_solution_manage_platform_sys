@@ -1,0 +1,50 @@
+# === 依赖 ===
+node_modules/
+.npm-cache/
+.pnp/
+.pnp.js
+
+# === 构建产物 ===
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# === 环境与配置 ===
+.env
+.env.local
+.env.*.local
+config/cert.pem
+config/key.pem
+
+# === 数据文件（运行时生成，不入库） ===
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite
+data/*.sqlite3
+
+# === 临时文件与缓存 ===
+.temp/
+.tmp/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# === 编辑器与操作系统 ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === 测试覆盖率 ===
+coverage/
+.nyc_output/
+
+# === Vite 缓存 ===
+.vite/
