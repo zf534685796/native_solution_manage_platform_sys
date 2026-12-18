@@ -1,0 +1,30 @@
+[
+  {
+    "id": "m1-metrics-0001",
+    "metric_key": "ongoing_projects",
+    "metric_value": "12",
+    "metric_label": "进行中项目",
+    "updated_at": "2026-12-15T08:00:00.000Z"
+  },
+  {
+    "id": "m1-metrics-0002",
+    "metric_key": "delivery_projects",
+    "metric_value": "5",
+    "metric_label": "交付中项目",
+    "updated_at": "2026-12-15T08:00:00.000Z"
+  },
+  {
+    "id": "m1-metrics-0003",
+    "metric_key": "poc_projects",
+    "metric_value": "3",
+    "metric_label": "POC验证中项目",
+    "updated_at": "2026-12-15T08:00:00.000Z"
+  },
+  {
+    "id": "m1-metrics-0004",
+    "metric_key": "team_members",
+    "metric_value": "28",
+    "metric_label": "方案组成员",
+    "updated_at": "2026-12-15T08:00:00.000Z"
+  }
+]

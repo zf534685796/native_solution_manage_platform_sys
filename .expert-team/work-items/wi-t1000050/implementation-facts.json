@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "revision": 6,
+  "attempts": [
+    {
+      "attempt": 1,
+      "planId": "plan:6e95e613-ae26-47fe-b938-be151608971e",
+      "taskId": "T01",
+      "status": "terminal",
+      "requestId": "cli:prepare:T01:e584d452-15ec-4c0a-a802-50801907aa22",
+      "createdAt": "2026-12-18T11:00:20.418Z",
+      "executionId": "ses_d77309207ffe4Nr84vJ8DcJbNm",
+      "outcome": "completed"
+    },
+    {
+      "attempt": 1,
+      "planId": "plan:6e95e613-ae26-47fe-b938-be151608971e",
+      "taskId": "T02",
+      "status": "terminal",
+      "requestId": "cli:prepare:T02:5384ca9a-abdf-483d-b778-f424f1422d1e",
+      "createdAt": "2026-12-18T11:17:38.681Z",
+      "executionId": "ses_d7720bf3effeeHS4IvefSGso0r",
+      "outcome": "completed"
+    }
+  ],
+  "receipts": [
+    {
+      "planId": "plan:6e95e613-ae26-47fe-b938-be151608971e",
+      "taskId": "T01",
+      "attempt": 1,
+      "executionId": "ses_d77309207ffe4Nr84vJ8DcJbNm",
+      "outcome": "completed",
+      "result": {
+        "status": "completed",
+        "artifacts": [
+          {
+            "path": "backend/src/",
+            "bytes": 56394,
+            "sha256": "sha256:691433be4b73be2ad763b999028fae71db59d4ae182e4e4e9543c4ee24034554"
+          },
+          {
+            "path": "backend/src/types.ts",
+            "bytes": 3136,
+            "sha256": "sha256:8e22b694726c59ff03607461a6c62f4e70f49b0610e2aaf29d6a5071927f4b7a"
+          },
+          {
+            "path": "migrations/",
+            "bytes": 279,
+            "sha256": "sha256:6d20e10853d1dfa0ea162a57509a6fa96ed836cc80f5f24a1d42cfface551f92"
+          },
+          {
+            "path": "tests/",
+            "bytes": 16794,
+            "sha256": "sha256:0f45c00c0e3aab83b21a62c2bc4fd68ddf8ccf28e4beb14c1e0fa372e32343f4"
+          },
+          {
+            "path": "data/portal/",
+            "bytes": 5055,
+            "sha256": "sha256:a7baa9e1a4048bc0782b222f91ed454dfc188fd0234cf6f4121ae932be0a0acb"
+          }
+        ],
+        "verification": [
+          {
+            "checkId": "typecheck",
+            "status": "passed",
+            "command": "npx tsc --noEmit",
+            "exitCode": 0,
+            "evidence": "全项目 TypeScript 类型检查通过，无错误输出"
+          },
+          {
+            "checkId": "backend-compile",
+            "status": "passed",
+            "command": "npx tsc --project tsconfig.backend.json --noEmit",
+            "exitCode": 0,
+            "evidence": "后端 TypeScript 编译通过，无错误输出"
+          },
+          {
+            "checkId": "vitest",
+            "status": "passed",
+            "command": "npx vitest run",
+            "exitCode": 0,
+            "evidence": "4 个测试文件全部通过，共 29 个测试用例（健康检查1、商机接口13、门户接口11、周报接口4）"
+          },
+          {
+            "checkId": "server-smoke-health",
+            "status": "passed",
+            "command": "npx tsx backend/src/index.ts + Invoke-RestMethod http://localhost:3999/api/health",
+            "exitCode": 0,
+            "evidence": "服务在端口3999启动成功，/api/health 返回 status=ok, port=3999, uptimeMs>0"
+          },
+          {
+            "checkId": "server-smoke-opportunities",
+            "status": "passed",
+            "command": "Invoke-RestMethod http://localhost:3999/api/opportunities",
+            "exitCode": 0,
+            "evidence": "商机接口返回真实Excel筛选结果，含 orgName(string|null)、batchId、refreshedAt、refreshIntervalMs=300000、stale=false；集合B独有项目 customerName 为空、orgName 为 null、其余字段为空字符串"
+          },
+          {
+            "checkId": "server-smoke-portal",
+            "status": "passed",
+            "command": "Invoke-RestMethod http://localhost:3999/api/announcements + /api/dashboard/stats",
+            "exitCode": 0,
+            "evidence": "门户公告列表返回3条种子数据，看板统计返回 summary(announcement_count=3,document_count=2,kb_entry_count=3,kb_category_count=3) 与4条配置指标"
+          },
+          {
+            "checkId": "server-smoke-weekly-report",
+            "status": "passed",
+            "command": "Invoke-RestMethod http://localhost:3999/api/weekly-report",
+            "exitCode": 0,
+            "evidence": "周报返回12条项目行，weekRange=2026-12-14~2026-12-20（当前周），dataStale=false"
+          },
+          {
+            "checkId": "server-smoke-risk-save",
+            "status": "passed",
+            "command": "Invoke-RestMethod -Method PUT http://localhost:3999/api/opportunities/risk",
+            "exitCode": 0,
+            "evidence": "风险事项保存成功，返回 riskContent 与 updatedAt(ISO 8601)"
+          }
+        ]
+      },
+      "createdAt": "2026-12-18T11:17:38.459Z"
+    },
+    {
+      "planId": "plan:6e95e613-ae26-47fe-b938-be151608971e",
+      "taskId": "T02",
+      "attempt": 1,
+      "executionId": "ses_d7720bf3effeeHS4IvefSGso0r",
+      "outcome": "completed",
+      "result": {
+        "artifacts": [
+          {
+            "path": "frontend/",
+            "bytes": 65197,
+            "sha256": "sha256:f776a632e382d8dd6db4a4739642d036ae13b3af2a4d69683e5835395063d7c4"
+          }
+        ],
+        "status": "completed",
+        "verification": [
+          {
+            "checkId": "typecheck",
+            "command": "npx tsc --noEmit -p tsconfig.json",
+            "evidence": "TypeScript 类型检查通过，零错误。工作目录：仓库根目录。覆盖 frontend/ 全部 18 个源文件。",
+            "exitCode": 0,
+            "status": "passed"
+          },
+          {
+            "checkId": "build",
+            "command": "npx vite build",
+            "evidence": "Vite 构建成功，3619 模块转换完成，输出 dist/index.html + dist/assets/index-*.js + dist/assets/index-*.css。工作目录：仓库根目录。",
+            "exitCode": 0,
+            "status": "passed"
+          }
+        ]
+      },
+      "createdAt": "2026-12-18T11:23:16.348Z"
+    }
+  ],
+  "repairs": [],
+  "blockers": [],
+  "operations": [
+    {
+      "requestId": "cli:prepare:T01:e584d452-15ec-4c0a-a802-50801907aa22",
+      "actorId": "expert-team-coordinator",
+      "operation": "prepare",
+      "taskId": "T01",
+      "result": {
+        "applied": true,
+        "envelope": {
+          "schemaVersion": 1,
+          "workItemId": "wi-t1000050",
+          "planId": "plan:6e95e613-ae26-47fe-b938-be151608971e",
+          "taskId": "T01",
+          "attempt": 1,
+          "summary": "建立统一全栈工程骨架与后端服务：3999 单端口、商机数据管道、风险事项持久化、周报聚合、门户只读接口",
+          "objective": "## 目标\n\n在空白工作区建立「原生平台方案组综合管理平台」的工程骨架与后端服务，使统一服务在默认配置下即可按 `docs/wi-t1000050/technical-contract.md` 提供全部 `/api` 接口与前端静态托管入口。\n\n## 范围\n\n- 工程骨架：`package.json`（含 react/react-dom/antd/echarts 等前端依赖与 hono/@hono/node-server/exceljs 等后端依赖、dev/build/start/test 脚本）、`tsconfig.json`、`vite.config.ts`、根 `index.html`（挂载 `frontend/main.tsx`）、`README.md`。前端页面文件由 T02 编写，本任务只需保证构建配置能指向 `frontend/`。\n- 后端：`backend/src/config.ts` 统一配置与默认值（`PORT=3999`、`EXCEL_PATH`=需求 R-06 路径、`PROJECT_FOLDER_PATH`、`DATA_SOURCE_DIR` 同目录、`DB_PATH`、`PORTAL_DATA_DIR`、刷新周期、`ENABLE_TEST_CONTROLS`）；`backend/src/index.ts` 启动入口（端口占用检测与退出码、启动信息输出、健康检查路由注册、SPA 静态托管）。\n- 商机模块：Excel 列映射（含「机构」精确匹配仅取 orgName）、项目文件夹扫描、工作空间成员解析、规则 1 并集去重、规则 2 字段映射、5 分钟批次快照（`batchId`/`refreshedAt`/`refreshIntervalMs`/`stale`、互斥刷新、失败保留旧批次）、状态分布与 Agent 名称合并统计。\n- 风险事项：`node:sqlite` + `migrations/001_init_risk_items.sql`，UPSERT 保存、≤200 字符校验、响应时实时关联读回。\n- 周报模块：项目目录扫描、进展解析、客户名单匹配、要点提炼、30 分钟缓存与 `dataStale` 降级。\n- 门户模块：`data/portal/` 下 5 个 JSON 集合（公告、文档、知识库分类、知识条目、看板指标）的随附种子内容与启动加载、列表/详情/看板只读接口（路径与字段严格按契约 §1.7）。\n- 测试控制接口：`/api/test/opportunity-refresh`、`/api/test/refresh`，仅当 `ENABLE_TEST_CONTROLS=1` 注册，未启用时返回 404。\n- `tests/` 下的后端接口测试：健康检查、商机列表字段（含 orgName 与集合 B 空字段）、风险保存与读回、统计接口批次一致性、周报接口降级、门户接口列表与 404。\n\n## 边界\n\n- 不编写 `frontend/` 下的页面与组件代码（由 T02 负责）；不新增契约外的接口或字段。\n- 业务口径、刷新周期、字段占位符与错误形状以 `technical-contract.md` 为准，不自行调整。\n\n## 验证\n\n- 依据实际项目配置运行类型检查/构建与所写接口测试，并在具备数据源的条件下本地启动服务确认 `/api/health` 与商机接口返回真实筛选结果（数据源缺失时按契约返回 `EXCEL_READ_FAILED` 或警告启动）。\n- 报告中记录实际执行的检查、真实结果与未执行项。",
+          "requirementIds": [
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08",
+            "AC-09",
+            "AC-10"
+          ],
+          "capabilityId": "engineering.implementation",
+          "expertId": "general-app-development-expert",
+          "executionMode": "spawn_task",
+          "taskKind": "implement",
+          "agentName": "general",
+          "expertDisplayName": {
+            "en": "General Application Dev Agent",
+            "zh": "通用应用开发智能体",
+            "zht": "通用應用程式開發智能體"
+          },
+          "inputArtifacts": [
+            {
+              "path": "docs/wi-t1000050/requirements.md",
+              "sha256": "sha256:9fedc4838c49a8c66a1ab64993a5e2ef9d48721e122bf19f2b57c840f97dd617"
+            },
+            {
+              "path": "docs/wi-t1000050/architecture-baseline.md",
+              "sha256": "sha256:28b17308e29a213b345be0b21e1f73acfa2a6deed0b7994947bbc92322c529b0"
+            },
+            {
+              "path": "docs/wi-t1000050/technical-contract.md",
+              "sha256": "sha256:006b8ed11f795e6017dc867604372fce9b810b2ad38254c3f53a6ab9cf91d10e"
+            }
+          ],
+          "writableScopes": [
+            "backend/src/",
+            "backend/src/types.ts",
+            "migrations/",
+            "tests/",
+            "data/portal/",
+            "package.json",
+            "tsconfig.json",
+            "vite.config.ts",
+            "index.html",
+            "README.md"
+          ],
+          "resourceKeys": [],
+          "artifactPaths": [
+            "backend/src/",
+            "backend/src/types.ts",
+            "migrations/",
+            "tests/",
+            "data/portal/"
+          ],
+          "expectedOutput": {
+            "artifactPaths": [
+              "backend/src/",
+              "backend/src/types.ts",
+              "migrations/",
+              "tests/",
+              "data/portal/"
+            ]
+          },
+          "failurePolicy": "block",
+          "blockerCodes": []
+        }
+      },
+      "createdAt": "2026-12-18T11:00:20.418Z"
+    },
+    {
+      "requestId": "cli:submit:T01:3d260808-bf51-4441-bd3e-5904e1f772a9",
+      "actorId": "expert-team-coordinator",
+      "operation": "submit",
+      "taskId": "T01",
+      "result": {
+        "applied": true,
+        "state": "running"
+      },
+      "createdAt": "2026-12-18T11:00:27.414Z"
+    },
+    {
+      "requestId": "cli:complete:T01:94708f4d-6f60-4e04-a1e2-e5c6b00d6603",
+      "actorId": "expert-team-coordinator",
+      "operation": "complete",
+      "taskId": "T01",
+      "result": {
+        "applied": true,
+        "state": "running",
+        "result": {
+          "status": "completed",
+          "artifacts": [
+            {
+              "path": "backend/src/",
+              "bytes": 56394,
+              "sha256": "sha256:691433be4b73be2ad763b999028fae71db59d4ae182e4e4e9543c4ee24034554"
+            },
+            {
+              "path": "backend/src/types.ts",
+              "bytes": 3136,
+              "sha256": "sha256:8e22b694726c59ff03607461a6c62f4e70f49b0610e2aaf29d6a5071927f4b7a"
+            },
+            {
+              "path": "migrations/",
+              "bytes": 279,
+              "sha256": "sha256:6d20e10853d1dfa0ea162a57509a6fa96ed836cc80f5f24a1d42cfface551f92"
+            },
+            {
+              "path": "tests/",
+              "bytes": 16794,
+              "sha256": "sha256:0f45c00c0e3aab83b21a62c2bc4fd68ddf8ccf28e4beb14c1e0fa372e32343f4"
+            },
+            {
+              "path": "data/portal/",
+              "bytes": 5055,
+              "sha256": "sha256:a7baa9e1a4048bc0782b222f91ed454dfc188fd0234cf6f4121ae932be0a0acb"
+            }
+          ],
+          "verification": [
+            {
+              "checkId": "typecheck",
+              "status": "passed",
+              "command": "npx tsc --noEmit",
+              "exitCode": 0,
+              "evidence": "全项目 TypeScript 类型检查通过，无错误输出"
+            },
+            {
+              "checkId": "backend-compile",
+              "status": "passed",
+              "command": "npx tsc --project tsconfig.backend.json --noEmit",
+              "exitCode": 0,
+              "evidence": "后端 TypeScript 编译通过，无错误输出"
+            },
+            {
+              "checkId": "vitest",
+              "status": "passed",
+              "command": "npx vitest run",
+              "exitCode": 0,
+              "evidence": "4 个测试文件全部通过，共 29 个测试用例（健康检查1、商机接口13、门户接口11、周报接口4）"
+            },
+            {
+              "checkId": "server-smoke-health",
+              "status": "passed",
+              "command": "npx tsx backend/src/index.ts + Invoke-RestMethod http://localhost:3999/api/health",
+              "exitCode": 0,
+              "evidence": "服务在端口3999启动成功，/api/health 返回 status=ok, port=3999, uptimeMs>0"
+            },
+            {
+              "checkId": "server-smoke-opportunities",
+              "status": "passed",
+              "command": "Invoke-RestMethod http://localhost:3999/api/opportunities",
+              "exitCode": 0,
+              "evidence": "商机接口返回真实Excel筛选结果，含 orgName(string|null)、batchId、refreshedAt、refreshIntervalMs=300000、stale=false；集合B独有项目 customerName 为空、orgName 为 null、其余字段为空字符串"
+            },
+            {
+              "checkId": "server-smoke-portal",
+              "status": "passed",
+              "command": "Invoke-RestMethod http://localhost:3999/api/announcements + /api/dashboard/stats",
+              "exitCode": 0,
+              "evidence": "门户公告列表返回3条种子数据，看板统计返回 summary(announcement_count=3,document_count=2,kb_entry_count=3,kb_category_count=3) 与4条配置指标"
+            },
+            {
+              "checkId": "server-smoke-weekly-report",
+              "status": "passed",
+              "command": "Invoke-RestMethod http://localhost:3999/api/weekly-report",
+              "exitCode": 0,
+              "evidence": "周报返回12条项目行，weekRange=2026-12-14~2026-12-20（当前周），dataStale=false"
+            },
+            {
+              "checkId": "server-smoke-risk-save",
+              "status": "passed",
+              "command": "Invoke-RestMethod -Method PUT http://localhost:3999/api/opportunities/risk",
+              "exitCode": 0,
+              "evidence": "风险事项保存成功，返回 riskContent 与 updatedAt(ISO 8601)"
+            }
+          ]
+        }
+      },
+      "createdAt": "2026-12-18T11:17:38.459Z"
+    },
+    {
+      "requestId": "cli:prepare:T02:5384ca9a-abdf-483d-b778-f424f1422d1e",
+      "actorId": "expert-team-coordinator",
+      "operation": "prepare",
+      "taskId": "T02",
+      "result": {
+        "applied": true,
+        "envelope": {
+          "schemaVersion": 1,
+          "workItemId": "wi-t1000050",
+          "planId": "plan:6e95e613-ae26-47fe-b938-be151608971e",
+          "taskId": "T02",
+          "attempt": 1,
+          "summary": "构建平台外壳与三菜单前端页面：菜单与页签导航、商机三页签、团队周报、门户五入口",
+          "objective": "## 目标\n\n在 T01 提供的工程骨架与接口之上，实现唯一的 React 单页应用，使浏览器打开 `http://localhost:3999/` 即可在三个菜单间切换并完整使用商机三页签、团队周报与平台门户，全部数据取自契约定义的 `/api` 接口。\n\n## 范围\n\n- 平台外壳：标题栏「原生平台方案组综合管理平台」+ 水平菜单「重点商机跟踪」「团队周报进展与计划」「平台门户」，默认菜单 1 与其第一个页签，菜单/页签切换不整页刷新，切回菜单 1 保留上次页签（需求 §5）。\n- 菜单 1：Tab1 十列商机表格（含「所属机构名称」，缺值 `-`，风险事项行内编辑并保存）、Tab2 状态散点图 + 柱状图、Tab3 Agent 火山图，三页签数据范围一致且共用 5 分钟前端轮询、显示最近刷新时间与刷新失败提示。\n- 菜单 2：周报页面（本周时间范围、9 列、12 行、`dataStale` 提示、5 分钟轮询）。\n- 菜单 3：门户首页、公告管理/详情、文档管理/详情、知识库（分类 + 条目 + 详情）、数据看板，入口用次级 Tabs 承载，详情在内容区内切换并提供返回。\n- 全局状态表现（加载、空数据、数据源错误、刷新失败、保存反馈）按需求 §非功能与架构 §4.4 呈现，不出现白屏或异常堆栈。\n\n## 边界\n\n- 只写 `frontend/` 下的文件；不修改 `backend/`、`migrations/`、`tests/`、`data/portal/` 与根构建配置（如需调整根配置，在报告中说明并交由协调者处理）。\n- 接口字段、列顺序、占位符与轮询周期严格按 `technical-contract.md`；不发明契约外的接口行为。\n\n## 验证\n\n- 依据实际项目配置运行前端类型检查/构建，确认无类型错误与构建失败；如需运行期检查，仅本地启动服务并确认首页可加载（浏览器端 E2E 由验证阶段负责）。\n- 报告中记录实际执行的检查、真实结果与未执行项。",
+          "requirementIds": [
+            "AC-01",
+            "AC-02",
+            "AC-03",
+            "AC-04",
+            "AC-05",
+            "AC-06",
+            "AC-07",
+            "AC-08",
+            "AC-09"
+          ],
+          "capabilityId": "engineering.implementation",
+          "expertId": "general-app-development-expert",
+          "executionMode": "spawn_task",
+          "taskKind": "implement",
+          "agentName": "general",
+          "expertDisplayName": {
+            "en": "General Application Dev Agent",
+            "zh": "通用应用开发智能体",
+            "zht": "通用應用程式開發智能體"
+          },
+          "inputArtifacts": [
+            {
+              "path": "docs/wi-t1000050/requirements.md",
+              "sha256": "sha256:9fedc4838c49a8c66a1ab64993a5e2ef9d48721e122bf19f2b57c840f97dd617"
+            },
+            {
+              "path": "docs/wi-t1000050/technical-contract.md",
+              "sha256": "sha256:006b8ed11f795e6017dc867604372fce9b810b2ad38254c3f53a6ab9cf91d10e"
+            },
+            {
+              "path": "backend/src/types.ts",
+              "producerTaskId": "T01",
+              "sha256": "sha256:8e22b694726c59ff03607461a6c62f4e70f49b0610e2aaf29d6a5071927f4b7a"
+            }
+          ],
+          "writableScopes": [
+            "frontend/"
+          ],
+          "resourceKeys": [],
+          "artifactPaths": [
+            "frontend/"
+          ],
+          "expectedOutput": {
+            "artifactPaths": [
+              "frontend/"
+            ]
+          },
+          "failurePolicy": "block",
+          "blockerCodes": []
+        }
+      },
+      "createdAt": "2026-12-18T11:17:38.681Z"
+    },
+    {
+      "requestId": "cli:submit:T02:e4719000-113f-48b0-93ce-f3dca6d0064d",
+      "actorId": "expert-team-coordinator",
+      "operation": "submit",
+      "taskId": "T02",
+      "result": {
+        "applied": true,
+        "state": "running"
+      },
+      "createdAt": "2026-12-18T11:17:44.684Z"
+    },
+    {
+      "requestId": "cli:complete:T02:a39a96ad-8e93-4427-926e-93e295ff0bec",
+      "actorId": "expert-team-coordinator",
+      "operation": "complete",
+      "taskId": "T02",
+      "result": {
+        "applied": true,
+        "state": "running",
+        "result": {
+          "artifacts": [
+            {
+              "path": "frontend/",
+              "bytes": 65197,
+              "sha256": "sha256:f776a632e382d8dd6db4a4739642d036ae13b3af2a4d69683e5835395063d7c4"
+            }
+          ],
+          "status": "completed",
+          "verification": [
+            {
+              "checkId": "typecheck",
+              "command": "npx tsc --noEmit -p tsconfig.json",
+              "evidence": "TypeScript 类型检查通过，零错误。工作目录：仓库根目录。覆盖 frontend/ 全部 18 个源文件。",
+              "exitCode": 0,
+              "status": "passed"
+            },
+            {
+              "checkId": "build",
+              "command": "npx vite build",
+              "evidence": "Vite 构建成功，3619 模块转换完成，输出 dist/index.html + dist/assets/index-*.js + dist/assets/index-*.css。工作目录：仓库根目录。",
+              "exitCode": 0,
+              "status": "passed"
+            }
+          ]
+        }
+      },
+      "createdAt": "2026-12-18T11:23:16.348Z"
+    }
+  ]
+}

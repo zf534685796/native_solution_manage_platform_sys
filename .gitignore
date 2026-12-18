@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Temporary files
+.temp/
+.test-tmp/
+
+# Platform internal
+.lingeebuild/
+.tracked-submit

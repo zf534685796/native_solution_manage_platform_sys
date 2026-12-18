@@ -1,0 +1,26 @@
+[
+  {
+    "id": "e1f2a3b4-0004-4ddd-eeee-000000000001",
+    "category_id": "c1a2b3d4-0003-4ccc-dddd-000000000001",
+    "title": "如何创建智能体",
+    "content": "# 如何创建智能体\n\n1. 进入灵基Build平台\n2. 点击「创建智能体」\n3. 填写名称与描述\n4. 配置技能与知识库\n5. 发布并测试",
+    "created_at": "2026-12-05T08:00:00.000Z",
+    "updated_at": "2026-12-05T08:00:00.000Z"
+  },
+  {
+    "id": "e1f2a3b4-0004-4ddd-eeee-000000000002",
+    "category_id": "c1a2b3d4-0003-4ccc-dddd-000000000001",
+    "title": "如何配置知识库",
+    "content": "# 如何配置知识库\n\n1. 在智能体编辑页选择「知识库」\n2. 上传文档（支持 PDF、Word、Markdown）\n3. 等待索引完成\n4. 测试问答效果",
+    "created_at": "2026-12-04T08:00:00.000Z",
+    "updated_at": "2026-12-04T08:00:00.000Z"
+  },
+  {
+    "id": "e1f2a3b4-0004-4ddd-eeee-000000000003",
+    "category_id": "c1a2b3d4-0003-4ccc-dddd-000000000003",
+    "title": "端口被占用怎么办",
+    "content": "# 端口被占用\n\n如果3999端口被占用，请先查找并结束占用进程：\n\n```bash\n# Windows\nnetstat -ano | findstr :3999\ntaskkill /PID <进程ID> /F\n```\n\n释放端口后重新启动服务即可。",
+    "created_at": "2026-12-03T08:00:00.000Z",
+    "updated_at": "2026-12-03T08:00:00.000Z"
+  }
+]

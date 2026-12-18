@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "implementation:3",
+  "receiptType": "implementation-report",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "implementation",
+  "inputRevision": 2,
+  "stateVersion": 3,
+  "outcome": "passed",
+  "contentHash": "sha256:d28f34334b5ba2f6051d38b9091223246d4b60c8126035c9ea6ac14629325b57",
+  "createdAt": "2026-12-18T11:35:16.257Z",
+  "timing": {
+    "startedAt": "2026-12-18T10:59:13.311Z",
+    "completedAt": "2026-12-18T11:35:16.256Z",
+    "durationMs": 2162945
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000050/implementation-report.md",
+      "bytes": 8814,
+      "sha256": "sha256:959ca6e0c2375bdd4d69172d3c46b0fc4d82aedb5c919c841e524d9501d51ad7",
+      "title": "开发实现报告"
+    }
+  ],
+  "url": "http://localhost:3999/",
+  "verification": [
+    {
+      "checkId": "typecheck",
+      "status": "passed"
+    },
+    {
+      "checkId": "npm-build",
+      "status": "passed"
+    },
+    {
+      "checkId": "vitest",
+      "status": "passed"
+    },
+    {
+      "checkId": "npm-start-health",
+      "status": "passed"
+    },
+    {
+      "checkId": "npm-start-spa",
+      "status": "passed"
+    },
+    {
+      "checkId": "npm-start-opportunities",
+      "status": "passed"
+    },
+    {
+      "checkId": "npm-start-weekly-report",
+      "status": "passed"
+    },
+    {
+      "checkId": "npm-start-portal",
+      "status": "passed"
+    },
+    {
+      "checkId": "frontend-build",
+      "status": "passed"
+    },
+    {
+      "checkId": "implementation:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "plan",
+        "sha256": "sha256:52147bb6346565f727ef13864c2de4c413232452258ad37fcd484bd9387d70e0",
+        "path": ".expert-team\\work-items\\wi-t1000050\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+/* 平台全局样式 */
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 标题栏 */
+.ant-layout-header {
+  height: 56px;
+  line-height: 56px;
+}
+
+/* 表格行 hover 高亮 */
+.ant-table-row:hover {
+  cursor: pointer;
+}
+
+/* Markdown 视图 */
+.markdown-view {
+  font-size: 14px;
+  color: #333;
+}
+
+.markdown-view h1,
+.markdown-view h2,
+.markdown-view h3 {
+  color: #1a1a1a;
+}
+
+/* Spin 居中 */
+.ant-spin-nested-loading > .ant-spin {
+  max-height: none;
+}
+
+/* 隐藏水平菜单右侧多余空间 */
+.ant-menu-horizontal {
+  border-bottom: none !important;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bfbfbf;
+}
