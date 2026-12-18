@@ -2,18 +2,30 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "implementation_ready",
-  "revision": 3,
+  "state": "completed",
+  "revision": 5,
   "completedActions": [
     "requirements",
     "design",
-    "implementation"
+    "implementation",
+    "verification"
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "blockerId": "semantic:verification:5",
+      "code": "QA_ENVIRONMENT_BLOCKED",
+      "category": "semantic",
+      "message": "本轮后端（端口 3000）与前端（127.0.0.1:5173）均已启动并由 netstat 确认 LISTENING，但当前执行环境禁止对应用进程的本机回环访问：浏览器自动化对 http://127.0.0.1:5173/、http://localhost:5173/ 及对照 https://example.com 一律返回 preview_connection_unavailable（连 tab close 也无法执行，说明预览通道本身不可用）；node fetch、curl.exe、Invoke-WebRequest、webfetch 对 127.0.0.1:3000/api/weekly-report、127.0.0.1:5173/、localhost:3000/api/weekly-report 全部 ETIMEDOUT 或 HTTP 000，而同一时刻宿主进程端口 30001 可正常连通；当前账号非管理员（IsInRole(Administrator)=False），无法新增防火墙或回环例外规则。两次重试（直接打开、新建标签页）结果一致，按阻断处理。补充：进程内直接调用聚合逻辑可得 12 行、周范围 2026-12-14 ~ 2026-12-20，仅证明服务端聚合可运行，不作为验收通过证据。下一步：在允许本机回环访问的环境（或宿主预览面板可用时）重新执行浏览器验收，业务代码无需修改。",
+      "nextAction": "Restore the unavailable environment, then formally reopen QA. 恢复环境后正式重开 QA。",
+      "retryable": false,
+      "sourceReceiptId": "verification:4",
+      "sourceArtifactSha256": "sha256:b3bdde5f7a3367b7e07512f0af2625a5baf766984fb210da9d0ed0affdbbadc3"
+    }
+  ],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T04:33:06.669Z",
+  "updatedAt": "2026-12-18T05:03:29.939Z",
   "applicationProfile": {
     "schemaVersion": 1,
     "applicationType": "fullstack-complex",
