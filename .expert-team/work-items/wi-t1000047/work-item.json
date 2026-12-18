@@ -1,0 +1,16 @@
+{
+  "workItemId": "wi-t1000047",
+  "applicationId": "application",
+  "applicationBaseline": {
+    "revision": 0,
+    "snapshotHash": null
+  },
+  "workItemType": "initial-build",
+  "title": "任务5：启动系统服务，并返回可访问的地址、方式\n\n启动系统服务，并返回可访问的地址、方式\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39270090444664832\",\"issueCode\":\"T1000047\",\"issueTaskId\":\"39270090478219264\",\"roundKey\":\"39270090465636352\",\"issueRevision\":3,\"title\":\"任务5：启动系统服务，并返回可访问的地址、方式\",\"description\":\"启动系统服务，并返回可访问的地址、方式\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "request": "任务5：启动系统服务，并返回可访问的地址、方式\n\n启动系统服务，并返回可访问的地址、方式\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39270090444664832\",\"issueCode\":\"T1000047\",\"issueTaskId\":\"39270090478219264\",\"roundKey\":\"39270090465636352\",\"issueRevision\":3,\"title\":\"任务5：启动系统服务，并返回可访问的地址、方式\",\"description\":\"启动系统服务，并返回可访问的地址、方式\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "issueId": "39270090444664832",
+  "status": "active",
+  "specId": "general-application-development-spec",
+  "revision": 0,
+  "createdAt": "2026-12-18T08:45:52.355Z"
+}

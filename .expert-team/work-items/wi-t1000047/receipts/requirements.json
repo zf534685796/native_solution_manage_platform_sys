@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "requirements-baseline",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:b606a98cb53637c0547eb0ec7332674ac3e22b92e370ae616198a173e8d951f9",
+  "createdAt": "2026-12-18T08:46:41.444Z",
+  "timing": {
+    "startedAt": "2026-12-18T08:45:52.635Z",
+    "completedAt": "2026-12-18T08:46:41.444Z",
+    "durationMs": 48809
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000047/requirements.md",
+      "bytes": 1743,
+      "sha256": "sha256:2569046f632240bdf764016f5f771871ed676506180fb739268578789a225684",
+      "title": "需求：启动系统服务并返回可访问的地址、方式"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "artifact:requirements.md",
+      "status": "passed"
+    },
+    {
+      "checkId": "acceptance:AC-01",
+      "status": "passed"
+    }
+  ]
+}
