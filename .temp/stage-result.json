@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "code": "DESIGN_COMPLETED",
+  "message": "架构基线文档已生成并通过验证器校验",
+  "evidence": [
+    "docs/wi-t1000049/architecture-baseline.md — 完整架构基线，包含整体方案、技术栈、数据归属、UI 全局基线、运行约定、模块边界、接口摘要和整合策略",
+    "系统设计验证器 system-design-artifact-validator.mjs --ensure-markers 返回 valid:true, failures:[]",
+    "分类为 fullstack-complex，routeId=full，applicationProfileHash=sha256:02284c624ba93772f21f8615e71a11a822867f1be8699cad4df0b3ac865d72f9",
+    "已读取批准需求快照 docs/wi-t1000049/requirements.md (sha256:c1c29e9767b7524263cb2c8a9d1fedefda9c24f97d54fee7210a21749f299922)",
+    "已检查已有工作项 wi-t1000040 (key-opportunity-tracker: Hono+React+AntD+ECharts+SQLite) 和 wi-t1000042 (weekly-report-app: Node http+React+AntD) 的实际技术栈和源码结构"
+  ],
+  "verification": [
+    {
+      "checkId": "architecture-baseline:markers",
+      "status": "passed"
+    },
+    {
+      "checkId": "architecture-baseline:content",
+      "status": "passed"
+    },
+    {
+      "checkId": "system-design-validator",
+      "status": "passed"
+    }
+  ]
+}

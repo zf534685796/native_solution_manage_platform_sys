@@ -2,14 +2,39 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "requirements_ready",
-  "revision": 1,
+  "state": "design_ready",
+  "revision": 2,
   "completedActions": [
-    "requirements"
+    "requirements",
+    "design"
   ],
   "blockers": [],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T09:49:13.777Z"
+  "updatedAt": "2026-12-18T09:56:19.356Z",
+  "applicationProfile": {
+    "schemaVersion": 1,
+    "applicationType": "fullstack-complex",
+    "source": {
+      "artifactPath": "docs/wi-t1000049/requirements.md",
+      "sha256": "sha256:c1c29e9767b7524263cb2c8a9d1fedefda9c24f97d54fee7210a21749f299922"
+    },
+    "reason": "本任务将任务1—6已完成的四项功能整合到统一平台 http://localhost:3000/，涉及重点商机跟踪和团队周报等真实业务数据的展示与整合。需求未规定事项中明确列出认证权限和数据共享均未指定，存在服务端权威数据、共享数据和统一服务入口的需要。根据分类契约中模糊项默认 fullstack-complex 的规则，选择完整路线以覆盖统一服务端承载、数据整合和潜在的认证需求。",
+    "evidence": {
+      "supporting": [
+        "需求明确整合4项已有功能（重点商机最新进展、重点商机分阶段跟踪、重点Agent场景应用火山图、团队周报进展与计划），这些功能涉及真实业务数据（商机跟踪、周报内容），需要服务端提供数据",
+        "统一访问地址 http://localhost:3000/ 需要一个服务端统一承载所有功能的路由与数据服务",
+        "需求未规定事项明确列出'平台是否需要登录认证、权限控制未指定'和'各功能模块之间的数据是否共享或联动未指定'，存在服务端权威数据与共享数据的不确定性"
+      ],
+      "excluding": [],
+      "unresolved": [
+        "平台是否需要登录认证与权限控制未指定",
+        "各功能模块之间的数据是否共享或联动未指定",
+        "任务1—6已有功能的具体技术栈与数据来源未在本任务需求中说明"
+      ]
+    },
+    "decidedAt": "2026-12-18T09:52:00.209Z",
+    "sha256": "sha256:02284c624ba93772f21f8615e71a11a822867f1be8699cad4df0b3ac865d72f9"
+  }
 }

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "design:2",
+  "receiptType": "architecture-plan",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "design",
+  "inputRevision": 1,
+  "stateVersion": 2,
+  "outcome": "passed",
+  "contentHash": "sha256:8a52197c29cb5992efc97275fdeb06babedf0f6c1e76b68c2965167d23463f52",
+  "createdAt": "2026-12-18T09:56:19.356Z",
+  "timing": {
+    "startedAt": "2026-12-18T09:51:25.885Z",
+    "completedAt": "2026-12-18T09:56:19.355Z",
+    "durationMs": 293470
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000049/architecture-baseline.md",
+      "bytes": 12278,
+      "sha256": "sha256:465113165984852674ae2ca77f73e84babeedb0ad81f1896b343ad973ec4dce1",
+      "title": "系统设计"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "architecture-baseline:markers",
+      "status": "passed"
+    },
+    {
+      "checkId": "architecture-baseline:content",
+      "status": "passed"
+    },
+    {
+      "checkId": "system-design-validator",
+      "status": "passed"
+    },
+    {
+      "checkId": "design:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "full",
+        "sha256": "sha256:02284c624ba93772f21f8615e71a11a822867f1be8699cad4df0b3ac865d72f9",
+        "path": ".expert-team\\work-items\\wi-t1000049\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}

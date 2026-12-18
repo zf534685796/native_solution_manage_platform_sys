@@ -6,6 +6,12 @@
       "executionStageIds": [
         "requirements"
       ]
+    },
+    "ses_d776fc442ffeKkl5dBM9iGd1t5": {
+      "sessionId": "ses_d776fc442ffeKkl5dBM9iGd1t5",
+      "executionStageIds": [
+        "design"
+      ]
     }
   }
 }
