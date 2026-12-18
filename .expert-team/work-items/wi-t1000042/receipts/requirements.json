@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "requirements-baseline",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:bed88f5922dd8fbe6213f8f8a4688088f2d58c7996c842fad2cf125718345d5b",
+  "createdAt": "2026-12-18T02:51:36.751Z",
+  "timing": {
+    "startedAt": "2026-12-18T02:47:45.791Z",
+    "completedAt": "2026-12-18T02:51:36.751Z",
+    "durationMs": 230960
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000042/requirements.md",
+      "bytes": 15135,
+      "sha256": "sha256:8bdad79d2feb5b6f35f03686efbd4beb867aaef7fff3cfd7a7232ed6542a7bd5",
+      "title": "团队周报进展与计划 · 需求基线"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "artifact:requirements.md",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:source-coverage",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:field-rules",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:acceptance-coverage",
+      "status": "passed"
+    }
+  ]
+}
