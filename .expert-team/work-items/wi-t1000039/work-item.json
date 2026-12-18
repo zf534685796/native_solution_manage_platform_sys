@@ -1,0 +1,16 @@
+{
+  "workItemId": "wi-t1000039",
+  "applicationId": "application",
+  "applicationBaseline": {
+    "revision": 0,
+    "snapshotHash": null
+  },
+  "workItemType": "initial-build",
+  "title": "任务1：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\n\n搭建一个B/S架构的应用系统：原生平台方案组综合管理平台。\n1、系统源代码可放在 D:\native_solution_manage_platform_sys 文件夹下\n2、支持本地localhost访问，也支持url访问，帮忙设计一个可对外访问的https\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39172348183588864\",\"issueCode\":\"T1000039\",\"issueTaskId\":\"39172348271669248\",\"roundKey\":\"39172348242309120\",\"issueRevision\":3,\"title\":\"任务1：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\",\"description\":\"搭建一个B/S架构的应用系统：原生平台方案组综合管理平台。\\n1、系统源代码可放在 D:\\native_solution_manage_platform_sys 文件夹下\\n2、支持本地localhost访问，也支持url访问，帮忙设计一个可对外访问的https\",\"priority\":\"high\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "request": "任务1：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\n\n搭建一个B/S架构的应用系统：原生平台方案组综合管理平台。\n1、系统源代码可放在 D:\native_solution_manage_platform_sys 文件夹下\n2、支持本地localhost访问，也支持url访问，帮忙设计一个可对外访问的https\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39172348183588864\",\"issueCode\":\"T1000039\",\"issueTaskId\":\"39172348271669248\",\"roundKey\":\"39172348242309120\",\"issueRevision\":3,\"title\":\"任务1：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\",\"description\":\"搭建一个B/S架构的应用系统：原生平台方案组综合管理平台。\\n1、系统源代码可放在 D:\\native_solution_manage_platform_sys 文件夹下\\n2、支持本地localhost访问，也支持url访问，帮忙设计一个可对外访问的https\",\"priority\":\"high\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "issueId": "39172348183588864",
+  "status": "active",
+  "specId": "general-application-development-spec",
+  "revision": 0,
+  "createdAt": "2026-12-18T02:17:11.882Z"
+}

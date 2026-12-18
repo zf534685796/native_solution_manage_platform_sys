@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "requirements-baseline",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:ed5bc2bee22f790ff58fd35043f621dad4c325c9c2546370d5347a21d063c920",
+  "createdAt": "2026-12-18T02:20:00.993Z",
+  "timing": {
+    "startedAt": "2026-12-18T02:17:12.201Z",
+    "completedAt": "2026-12-18T02:20:00.992Z",
+    "durationMs": 168791
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000039/requirements.md",
+      "bytes": 5704,
+      "sha256": "sha256:c6d750f832a459ae855d9d78374345679f40cfc949f609cdfc0b3aa36a7147c1",
+      "title": "原生平台方案组综合管理平台 — 需求基线"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "requirements:artifact-written",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:core-goals-covered",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:ac-observable",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:https-scheme-designed",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:no-fabricated-scope",
+      "status": "passed"
+    }
+  ]
+}
