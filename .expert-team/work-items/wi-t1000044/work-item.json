@@ -1,0 +1,16 @@
+{
+  "workItemId": "wi-t1000044",
+  "applicationId": "application",
+  "applicationBaseline": {
+    "revision": 0,
+    "snapshotHash": null
+  },
+  "workItemType": "initial-build",
+  "title": "111\n\n报表开发\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39256338827583488\",\"issueCode\":\"T1000044\",\"issueTaskId\":\"39256338978578432\",\"roundKey\":\"39256338911469568\",\"issueRevision\":3,\"title\":\"111\",\"description\":\"报表开发\",\"priority\":\"high\",\"kind\":\"feature\",\"expertTeamId\":\"cosmic-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "request": "111\n\n报表开发\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39256338827583488\",\"issueCode\":\"T1000044\",\"issueTaskId\":\"39256338978578432\",\"roundKey\":\"39256338911469568\",\"issueRevision\":3,\"title\":\"111\",\"description\":\"报表开发\",\"priority\":\"high\",\"kind\":\"feature\",\"expertTeamId\":\"cosmic-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "issueId": "39256338827583488",
+  "status": "active",
+  "specId": "cosmic-development-spec",
+  "revision": 0,
+  "createdAt": "2026-12-18T07:50:58.111Z"
+}
