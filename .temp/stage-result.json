@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "artifacts": [
+    { "path": "docs/wi-t1000039/architecture-baseline.md", "purpose": "架构基线", "role": "primary" },
+    { "path": "docs/wi-t1000039/technical-contract.md", "purpose": "技术契约", "role": "supporting" }
+  ],
+  "verification": [
+    {
+      "checkId": "architecture-baseline:markers",
+      "status": "passed",
+      "evidence": "文件包含 system-design: scope 和 system-design: architecture-boundaries 标记"
+    },
+    {
+      "checkId": "architecture-baseline:content",
+      "status": "passed",
+      "evidence": "包含整体方案、技术栈、UI 基线、数据模型、运行约定、HTTPS 方案、模块边界、接口摘要"
+    },
+    {
+      "checkId": "technical-contract:content",
+      "status": "passed",
+      "evidence": "包含 ID 类型对照表、8 个 API 接口定义、错误响应格式、幂等性、数据存储约定"
+    },
+    {
+      "checkId": "commonapp:dbkit-evaluation",
+      "status": "passed",
+      "evidence": "dbkit catalog/manifest 核查通过，模块 ready；workspace-init 因环境防火墙阻止 127.0.0.1 连接导致平台测试 ETIMEDOUT，已按降级规则改为项目内 JSON 文件存储"
+    },
+    {
+      "checkId": "workspace-init:approved",
+      "status": "not-run",
+      "reason": "降级设计不含 dbkit，不执行 workspace-init"
+    }
+  ],
+  "evidence": [
+    "docs/wi-t1000039/architecture-baseline.md — 架构基线，包含技术栈、UI 基线、数据模型、HTTPS 方案",
+    "docs/wi-t1000039/technical-contract.md — 技术契约，包含 API 接口定义、ID 对照表、错误格式"
+  ]
+}

@@ -1,0 +1,19 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.16.0
+2 info using node@v26.3.1
+3 silly config load:file:C:\Program Files\nodejs\node_modules\npm\npmrc
+4 info config found workspace root at D:\native_solution_manage_platform_sys\.lingee-multi-repo\tasks\wi-t1000039\repos\repo_6ab1e874b3735342\.temp\sandbox\ses_d790b6e65ffeB6jQmxfzggvJzn\workspace-init-9uei5n
+5 silly config load:file:D:\native_solution_manage_platform_sys\.lingee-multi-repo\tasks\wi-t1000039\repos\repo_6ab1e874b3735342\.temp\sandbox\ses_d790b6e65ffeB6jQmxfzggvJzn\workspace-init-9uei5n\.npmrc
+6 silly config load:file:C:\Users\kingdee\.npmrc
+7 silly config load:file:C:\Users\kingdee\AppData\Roaming\npm\etc\npmrc
+8 verbose title npm run build:client
+9 verbose argv "run" "build:client"
+10 verbose logfile logs-max:10 dir:D:\native_solution_manage_platform_sys\.lingee-multi-repo\tasks\wi-t1000039\repos\repo_6ab1e874b3735342\.temp\npm-cache\_logs\2026-12-18T02_25_59_079Z-
+11 verbose logfile D:\native_solution_manage_platform_sys\.lingee-multi-repo\tasks\wi-t1000039\repos\repo_6ab1e874b3735342\.temp\npm-cache\_logs\2026-12-18T02_25_59_079Z-debug-0.log
+12 silly logfile done cleaning log files
+13 verbose cwd D:\native_solution_manage_platform_sys\.lingee-multi-repo\tasks\wi-t1000039\repos\repo_6ab1e874b3735342\.temp\sandbox\ses_d790b6e65ffeB6jQmxfzggvJzn\workspace-init-9uei5n\app\native-solution-portal
+14 verbose os Windows_NT 10.0.19044
+15 verbose node v26.3.1
+16 verbose npm  v11.16.0
+17 verbose exit 0
+18 info ok
