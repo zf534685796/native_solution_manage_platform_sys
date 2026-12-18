@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000047/architecture-baseline.md",
+      "role": "primary"
+    },
+    {
+      "path": "docs/wi-t1000047/technical-contract.md",
+      "role": "supporting"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "artifact:architecture-baseline",
+      "status": "passed"
+    },
+    {
+      "checkId": "artifact:technical-contract",
+      "status": "passed"
+    }
+  ]
+}

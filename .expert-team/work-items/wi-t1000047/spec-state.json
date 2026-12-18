@@ -2,14 +2,39 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "requirements_ready",
-  "revision": 1,
+  "state": "design_ready",
+  "revision": 2,
   "completedActions": [
-    "requirements"
+    "requirements",
+    "design"
   ],
   "blockers": [],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T08:46:41.444Z"
+  "updatedAt": "2026-12-18T08:51:58.451Z",
+  "applicationProfile": {
+    "schemaVersion": 1,
+    "applicationType": "fullstack-complex",
+    "source": {
+      "artifactPath": "docs/wi-t1000047/requirements.md",
+      "sha256": "sha256:2569046f632240bdf764016f5f771871ed676506180fb739268578789a225684"
+    },
+    "reason": "需求明确要求系统提供启动入口执行后启动后端服务，服务启动成功后通过 HTTP 协议在指定端口对外提供可访问 URL（协议+主机+端口）和访问方式说明。这需要服务端监听网络端口并响应 HTTP 请求，属于明确的服务端能力要求，不能由纯前端 localStorage 方案承载，故走完整系统设计路线。",
+    "evidence": {
+      "supporting": [
+        "需求第10行：系统提供启动入口，执行后启动系统服务（后端服务）",
+        "需求第17行：服务启动成功后输出可访问地址，至少包含服务访问 URL（协议+主机+端口）",
+        "需求第18行：输出访问方式说明，包含协议类型（HTTP）、端口和基础访问路径",
+        "需求AC-01：执行系统启动入口，服务成功运行后用户可据此URL访问到系统"
+      ],
+      "excluding": [
+        "需求未提及仅用浏览器 localStorage 即可满足的单用户本地数据存储",
+        "需求未声明数据仅限当前浏览器/设备可用"
+      ],
+      "unresolved": []
+    },
+    "decidedAt": "2026-12-18T08:50:35.169Z",
+    "sha256": "sha256:c90b33292aa6992463790e64dfc94a2e9b7efce8c8429c7127608e647739c8d8"
+  }
 }
