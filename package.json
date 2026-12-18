@@ -1,0 +1,36 @@
+{
+  "name": "weekly-report-app",
+  "version": "1.0.0",
+  "description": "重点项目进展：本周完成与下周计划 周报系统",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx backend/index.ts",
+    "dev:frontend": "vite",
+    "dev:all": "concurrently \"npm run dev\" \"npm run dev:frontend\"",
+    "start": "tsx backend/index.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "typecheck:backend": "tsc --noEmit -p backend/tsconfig.json",
+    "typecheck:frontend": "tsc --noEmit -p frontend/tsconfig.json"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.5.2",
+    "@hono/node-server": "^1.13.7",
+    "antd": "^5.22.0",
+    "hono": "^4.6.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}

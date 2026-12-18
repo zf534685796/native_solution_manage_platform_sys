@@ -1,0 +1,72 @@
+/* 全局样式：Modern SaaS 风格，柔和中性色、细边界、少阴影 */
+:root {
+  --app-bg: #f5f7fa;
+  --app-content-bg: #ffffff;
+  --app-border: #eef0f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--app-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #1f2329;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--app-bg);
+}
+
+.weekly-report-page {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+}
+
+.weekly-report-header {
+  margin-bottom: 16px;
+}
+
+.weekly-report-meta {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.weekly-report-week-range {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.weekly-report-last-updated {
+  font-size: 13px;
+}
+
+.weekly-report-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+/* 多行单元格截断 */
+.multi-line-cell {
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: default;
+}
+
+/* Ant Design Table 细化 */
+.ant-table-cell {
+  vertical-align: top;
+}

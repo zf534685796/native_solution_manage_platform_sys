@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "implementation:3",
+  "receiptType": "implementation-report",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "implementation",
+  "inputRevision": 2,
+  "stateVersion": 3,
+  "outcome": "passed",
+  "contentHash": "sha256:be705ef04ec37a87b2e7d3782f8a577c85511672a88cd81ec17470aa3cd99814",
+  "createdAt": "2026-12-18T04:33:06.669Z",
+  "timing": {
+    "startedAt": "2026-12-18T03:13:55.842Z",
+    "completedAt": "2026-12-18T04:33:06.668Z",
+    "durationMs": 4750826
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000042/implementation-report.md",
+      "bytes": 6257,
+      "sha256": "sha256:fc9215ded925538929b2e77c7f895fe81af153ea932bee9db8d640868f115a9e",
+      "title": "开发实现报告"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "tsc-typecheck",
+      "status": "passed"
+    },
+    {
+      "checkId": "data-aggregation",
+      "status": "passed"
+    },
+    {
+      "checkId": "customer-matching",
+      "status": "passed"
+    },
+    {
+      "checkId": "ai-detection",
+      "status": "passed"
+    },
+    {
+      "checkId": "risk-identification",
+      "status": "passed"
+    },
+    {
+      "checkId": "refresh-function",
+      "status": "passed"
+    },
+    {
+      "checkId": "server-listen",
+      "status": "passed"
+    },
+    {
+      "checkId": "http-e2e",
+      "status": "not-run"
+    },
+    {
+      "checkId": "frontend-tsc",
+      "status": "passed"
+    },
+    {
+      "checkId": "frontend-vite-build",
+      "status": "passed"
+    },
+    {
+      "checkId": "implementation:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "plan",
+        "sha256": "sha256:40808d77c2b0cb25da7a8478d86c44b254a7b5844d63947d1398fad6ea4db71c",
+        "path": ".expert-team\\work-items\\wi-t1000042\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}
