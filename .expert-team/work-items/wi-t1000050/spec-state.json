@@ -2,14 +2,39 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "requirements_ready",
-  "revision": 1,
+  "state": "design_ready",
+  "revision": 2,
   "completedActions": [
-    "requirements"
+    "requirements",
+    "design"
   ],
   "blockers": [],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T10:42:24.262Z"
+  "updatedAt": "2026-12-18T10:57:02.390Z",
+  "applicationProfile": {
+    "schemaVersion": 1,
+    "applicationType": "fullstack-complex",
+    "source": {
+      "artifactPath": "docs/wi-t1000050/requirements.md",
+      "sha256": "sha256:9fedc4838c49a8c66a1ab64993a5e2ef9d48721e122bf19f2b57c840f97dd617"
+    },
+    "reason": "平台需要自建服务端承载同源 API 与静态托管，使用 SQLite 持久化风险事项，后台按 5 分钟/30 分钟周期刷新，并读取外部 Excel 与文件系统数据源；不属于仅前端页面即可完成的简单应用。",
+    "evidence": {
+      "supporting": [
+        "需求 3.1/10：页面与接口由同一服务同一端口 3999 提供，生产模式需服务端托管前端构建产物",
+        "需求 9：风险事项需服务端持久化，重启服务后仍可读回",
+        "需求 5.4/6.3：商机数据 5 分钟、周报 30 分钟的后端刷新与缓存调度",
+        "需求 8.1/8.2：商机主数据来自外部 Excel（FDE客户名单盘点.xlsx）与项目目录，属外部集成",
+        "需求 7.3：门户能力与其他菜单共用同一服务与 3999 端口，需后端 JSON 集合与只读接口"
+      ],
+      "excluding": [
+        "无纯静态前端即可满足的证据：本任务明确要求服务端 API、数据库持久化与后台刷新"
+      ],
+      "unresolved": []
+    },
+    "decidedAt": "2026-12-18T10:55:33.571Z",
+    "sha256": "sha256:52147bb6346565f727ef13864c2de4c413232452258ad37fcd484bd9387d70e0"
+  }
 }
