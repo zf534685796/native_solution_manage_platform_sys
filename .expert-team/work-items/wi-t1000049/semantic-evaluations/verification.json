@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "actionId": "verification",
+  "status": "unknown",
+  "code": "QA_ENVIRONMENT_BLOCKED",
+  "blockedReason": {
+    "code": "environment-unavailable",
+    "details": "agent_browser 的 DOM 检查功能（snapshot/eval/get text/console/errors/verify）持续返回 preview_connection_unavailable，已尝试 open、tab new、tab switch、snapshot -i、eval、get text、verify site、set viewport、wait --text、read 等多种命令均失败。仅 tab list 和 tab close 可用。tab list 确认页面已加载（标题\"原生平台方案组综合管理平台\"，URL http://localhost:3999/）。服务端运行正常：HTTP 200、/api/health 返回 ok、/api/weekly-report 返回数据。受阻原因为桌面客户端预览浏览器面板的 CDP 连接不可用，非应用缺陷。下一步：在浏览器预览面板可用的环境中重新执行验证。",
+    "checkIds": [
+      "QA-01",
+      "QA-02",
+      "QA-03"
+    ]
+  },
+  "evaluatorId": "quality.verification",
+  "evaluatorVersion": 1,
+  "sourceReceiptId": "verification:4",
+  "sourceArtifactSha256": "sha256:bf294d02584273ee4a7446d48c5ddca8856c4ed6510bac47eae91aabe2c2ec8d",
+  "validator": "tools/quality-report-validator.mjs",
+  "evaluatedAt": "2026-12-18T10:28:38.844Z"
+}

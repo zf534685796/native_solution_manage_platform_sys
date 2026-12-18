@@ -2,18 +2,30 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "implementation_ready",
-  "revision": 3,
+  "state": "completed",
+  "revision": 5,
   "completedActions": [
     "requirements",
     "design",
-    "implementation"
+    "implementation",
+    "verification"
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "blockerId": "semantic:verification:5",
+      "code": "QA_ENVIRONMENT_BLOCKED",
+      "category": "semantic",
+      "message": "agent_browser 的 DOM 检查功能（snapshot/eval/get text/console/errors/verify）持续返回 preview_connection_unavailable，已尝试 open、tab new、tab switch、snapshot -i、eval、get text、verify site、set viewport、wait --text、read 等多种命令均失败。仅 tab list 和 tab close 可用。tab list 确认页面已加载（标题\"原生平台方案组综合管理平台\"，URL http://localhost:3999/）。服务端运行正常：HTTP 200、/api/health 返回 ok、/api/weekly-report 返回数据。受阻原因为桌面客户端预览浏览器面板的 CDP 连接不可用，非应用缺陷。下一步：在浏览器预览面板可用的环境中重新执行验证。",
+      "nextAction": "Restore the unavailable environment, then formally reopen QA. 恢复环境后正式重开 QA。",
+      "retryable": false,
+      "sourceReceiptId": "verification:4",
+      "sourceArtifactSha256": "sha256:bf294d02584273ee4a7446d48c5ddca8856c4ed6510bac47eae91aabe2c2ec8d"
+    }
+  ],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T10:10:57.705Z",
+  "updatedAt": "2026-12-18T10:28:38.850Z",
   "applicationProfile": {
     "schemaVersion": 1,
     "applicationType": "fullstack-complex",
