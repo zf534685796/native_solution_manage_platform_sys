@@ -2,18 +2,30 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "implementation_ready",
-  "revision": 3,
+  "state": "completed",
+  "revision": 5,
   "completedActions": [
     "requirements",
     "design",
-    "implementation"
+    "implementation",
+    "verification"
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "blockerId": "semantic:verification:5",
+      "code": "QA_ENVIRONMENT_BLOCKED",
+      "category": "semantic",
+      "message": "本执行环境同时存在两项环境限制：1) 禁止本机回环 TCP——同进程 node net 连接 127.0.0.1 亦 ETIMEDOUT，curl 访问 127.0.0.1:5173、127.0.0.1:7947 与主机 IP 172.21.236.63 全部超时；2) 浏览器预览通道不可用——agent_browser 打开页面后返回 preview_connection_unavailable，标签标题停留为 URL。后端进程已正常监听并在隔离库生成启动批次（证明应用本身可启动），但无法进行任何界面或 HTTP 运行时验收。下一步：在允许本机回环访问且浏览器预览可用的环境重跑本次验证。",
+      "nextAction": "Restore the unavailable environment, then formally reopen QA. 恢复环境后正式重开 QA。",
+      "retryable": false,
+      "sourceReceiptId": "verification:4",
+      "sourceArtifactSha256": "sha256:029559de90943800e270ea1faff6579320544d1fcd4f0e6d30c9097dcabe2de0"
+    }
+  ],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T03:55:13.623Z",
+  "updatedAt": "2026-12-18T04:07:25.205Z",
   "applicationProfile": {
     "schemaVersion": 1,
     "applicationType": "fullstack-complex",
