@@ -2,18 +2,30 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "implementation_ready",
-  "revision": 3,
+  "state": "completed",
+  "revision": 7,
   "completedActions": [
     "requirements",
     "design",
-    "implementation"
+    "implementation",
+    "verification"
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "blockerId": "semantic:verification:7",
+      "code": "QA_ENVIRONMENT_BLOCKED",
+      "category": "semantic",
+      "message": "本轮环境无可用浏览器通道：预览浏览器对 http://127.0.0.1:4320/、http://localhost:4320/、https://example.com 一律返回 preview_connection_unavailable 且标签页持续 loading，已确认与具体应用无关；沙箱内对自建本地端口亦不可达（同会话 5055 自测 ETIMEDOUT，平台 4096 可访问）。服务已修复并保持运行（node dist/backend/src/index.js，0.0.0.0:4320 LISTENING），但 4 项 UI 验收无法执行。下一步：在具备浏览器预览能力的环境重跑 QA-01 至 QA-04；应用层回归可直接执行 node tests/api-verification.mjs（需设置 EXCEL_PATH、PROJECT_FOLDER_PATH 指向真实数据源）。",
+      "nextAction": "Restore the unavailable environment, then formally reopen QA. 恢复环境后正式重开 QA。",
+      "retryable": false,
+      "sourceReceiptId": "verification:6",
+      "sourceArtifactSha256": "sha256:aa5c64eae1d65c5e2c3174b7fe52390d0664a58c1a1302032a2f77325d490471"
+    }
+  ],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T03:33:30.744Z",
+  "updatedAt": "2026-12-18T04:09:49.522Z",
   "applicationProfile": {
     "schemaVersion": 1,
     "applicationType": "fullstack-complex",

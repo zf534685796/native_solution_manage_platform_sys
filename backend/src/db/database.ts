@@ -1,25 +1,24 @@
-// 数据库管理 — better-sqlite3 连接、迁移执行
+// 数据库管理 — node:sqlite 连接、迁移执行
+// 使用 Node 内置 SQLite（node:sqlite），无需原生模块编译
 
-import Database from 'better-sqlite3';
-import type { Database as DatabaseType } from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ensureDir, MIGRATIONS_DIR } from '../config.js';
-import type { RiskItemRow } from '../types.js';
 
-let dbInstance: DatabaseType | null = null;
+let dbInstance: DatabaseSync | null = null;
 
 /**
  * 初始化数据库连接并执行迁移。
  * - 自动创建 data/ 父目录
  * - 读取 migrations/ 下的 .sql 文件并执行
  */
-export function initDatabase(dbPath: string): DatabaseType {
+export function initDatabase(dbPath: string): DatabaseSync {
   ensureDir(path.dirname(dbPath));
 
-  const db = new Database(dbPath);
-  db.pragma('journal_mode = WAL');
-  db.pragma('foreign_keys = ON');
+  const db = new DatabaseSync(dbPath);
+  db.exec('PRAGMA journal_mode = WAL');
+  db.exec('PRAGMA foreign_keys = ON');
 
   runMigrations(db);
   dbInstance = db;
@@ -27,7 +26,7 @@ export function initDatabase(dbPath: string): DatabaseType {
 }
 
 /** 执行 migrations/ 目录下所有 .sql 文件 */
-function runMigrations(db: DatabaseType): void {
+function runMigrations(db: DatabaseSync): void {
   if (!fs.existsSync(MIGRATIONS_DIR)) {
     return;
   }
@@ -42,7 +41,7 @@ function runMigrations(db: DatabaseType): void {
 }
 
 /** 获取已初始化的数据库实例 */
-export function getDb(): DatabaseType {
+export function getDb(): DatabaseSync {
   if (!dbInstance) {
     throw new Error('Database not initialized. Call initDatabase() first.');
   }

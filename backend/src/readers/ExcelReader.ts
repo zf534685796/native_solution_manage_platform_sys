@@ -1,19 +1,41 @@
-// ExcelReader — 使用 exceljs 解析《FDE客户名单盘点.xlsx》，按中文列名映射
+// ExcelReader — 使用 exceljs 解析《FDE客户名单盘点.xlsx》
+// 按中文列名匹配，兼容真实文件的列名变体与富文本表头
 
 import ExcelJS from 'exceljs';
 import type { ExcelRow } from '../types.js';
 
-/** Excel 列标题到属性的映射 */
-const COLUMN_MAP: Record<string, keyof ExcelRow> = {
-  '客户名称': 'customerName',
-  '项目名称': 'projectName',
-  '预算金额范围': 'budgetRange',
-  '机构销售对接人': 'salesContact',
-  '机构FDE对接人': 'fdeContact',
-  '总部FDE负责人': 'hqFdeOwner',
-  '状态': 'status',
-  '亮点/智能体': 'agentHighlights',
+/**
+ * 列别名表 — 每个业务字段按优先级列出可识别的表头名称。
+ * 真实《FDE客户名单盘点.xlsx》使用「销售 / 机构FDE / 本部FDE / 灵基合同金额」等表头，
+ * 与需求文档中的别名并存，保证两类文件都能正确映射。
+ */
+const COLUMN_ALIASES: Record<keyof ExcelRow, string[]> = {
+  customerName: ['客户名称'],
+  projectName: ['项目名称'],
+  budgetRange: ['预算金额范围', '灵基合同金额', '灵基产品金额'],
+  salesContact: ['机构销售对接人', '销售'],
+  fdeContact: ['机构FDE对接人', '机构FDE'],
+  hqFdeOwner: ['总部FDE负责人', '本部FDE', '组织负责'],
+  status: ['状态', '当前状态'],
+  agentHighlights: ['亮点/智能体', '亮点'],
 };
+
+/** 归一化表头：去除所有空白字符（含换行、全角空格） */
+function normalizeHeader(raw: string): string {
+  return raw.replace(/[\s\u3000]+/g, '');
+}
+
+/** 读取单元格文本，正确处理富文本、公式结果等非标量值 */
+function cellText(cell: ExcelJS.Cell): string {
+  const value = cell.value;
+  if (value == null) return '';
+  if (typeof value === 'object') {
+    // exceljs 的 cell.text 会拼接富文本片段；公式单元格取结果
+    const text = cell.text;
+    return text == null ? '' : String(text).trim();
+  }
+  return String(value).trim();
+}
 
 export class ExcelReader {
   /**
@@ -32,15 +54,39 @@ export class ExcelReader {
     }
 
     // 第一行为标题行，建立列名→列索引映射
+    // 同一字段命中多列时，按别名清单顺序取优先级最高的列（如「灵基合同金额」优先于「灵基产品金额」）
     const headerRow = worksheet.getRow(1);
     const colIndexMap: Record<number, keyof ExcelRow> = {};
-    headerRow.eachCell((cell, colNumber) => {
-      const title = String(cell.value ?? '').trim();
-      const prop = COLUMN_MAP[title];
-      if (prop) {
+    const bestMatch = new Map<keyof ExcelRow, { colNumber: number; rank: number }>();
+
+    headerRow.eachCell({ includeEmpty: false }, (cell, colNumber) => {
+      const title = normalizeHeader(cellText(cell));
+      if (!title) return;
+
+      for (const [prop, aliases] of Object.entries(COLUMN_ALIASES) as [keyof ExcelRow, string[]][]) {
+        const rank = aliases.findIndex(alias => {
+          const normAlias = normalizeHeader(alias);
+          return title === normAlias || title.startsWith(normAlias);
+        });
+        if (rank === -1) continue;
+
+        const current = bestMatch.get(prop);
+        if (current && current.rank <= rank) {
+          continue;
+        }
+        if (current) {
+          delete colIndexMap[current.colNumber];
+        }
+        bestMatch.set(prop, { colNumber, rank });
         colIndexMap[colNumber] = prop;
+        break;
       }
     });
+
+    const matchedProps = new Set<keyof ExcelRow>(bestMatch.keys());
+
+    // 真实数据源无独立「项目名称」列时，以客户名称作为项目标识
+    const hasProjectNameColumn = matchedProps.has('projectName');
 
     const rows: ExcelRow[] = [];
     // 从第二行开始读取数据
@@ -58,19 +104,23 @@ export class ExcelReader {
       };
 
       let hasData = false;
-      row.eachCell({ includeEmpty: true }, (cell, colNumber) => {
+      row.eachCell({ includeEmpty: false }, (cell, colNumber) => {
         const prop = colIndexMap[colNumber];
         if (prop) {
-          const value = cell.value;
-          rowData[prop] = value == null ? '' : String(value).trim();
+          rowData[prop] = cellText(cell);
           if (rowData[prop]) hasData = true;
         }
       });
 
-      // 跳过完全空行
-      if (hasData) {
-        rows.push(rowData);
+      if (!hasData) {
+        continue;
       }
+
+      if (!hasProjectNameColumn && !rowData.projectName) {
+        rowData.projectName = rowData.customerName;
+      }
+
+      rows.push(rowData);
     }
 
     return rows;

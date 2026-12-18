@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "actionId": "verification",
+  "status": "unknown",
+  "code": "QA_ENVIRONMENT_BLOCKED",
+  "blockedReason": {
+    "code": "environment-unavailable",
+    "details": "本轮环境无可用浏览器通道：预览浏览器对 http://127.0.0.1:4320/、http://localhost:4320/、https://example.com 一律返回 preview_connection_unavailable 且标签页持续 loading，已确认与具体应用无关；沙箱内对自建本地端口亦不可达（同会话 5055 自测 ETIMEDOUT，平台 4096 可访问）。服务已修复并保持运行（node dist/backend/src/index.js，0.0.0.0:4320 LISTENING），但 4 项 UI 验收无法执行。下一步：在具备浏览器预览能力的环境重跑 QA-01 至 QA-04；应用层回归可直接执行 node tests/api-verification.mjs（需设置 EXCEL_PATH、PROJECT_FOLDER_PATH 指向真实数据源）。",
+    "checkIds": [
+      "QA-01",
+      "QA-02",
+      "QA-03",
+      "QA-04"
+    ]
+  },
+  "evaluatorId": "quality.verification",
+  "evaluatorVersion": 1,
+  "sourceReceiptId": "verification:6",
+  "sourceArtifactSha256": "sha256:aa5c64eae1d65c5e2c3174b7fe52390d0664a58c1a1302032a2f77325d490471",
+  "validator": "tools/quality-report-validator.mjs",
+  "evaluatedAt": "2026-12-18T04:09:49.517Z"
+}

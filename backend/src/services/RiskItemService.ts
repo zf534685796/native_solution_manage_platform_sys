@@ -1,4 +1,4 @@
-// RiskItemService — 基于 better-sqlite3 的风险事项 CRUD
+// RiskItemService — 基于 node:sqlite 的风险事项 CRUD
 // 以 customer_name + project_name 为唯一键
 
 import { getDb } from '../db/database.js';
