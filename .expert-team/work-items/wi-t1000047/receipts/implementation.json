@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "implementation:3",
+  "receiptType": "implementation-report",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "implementation",
+  "inputRevision": 2,
+  "stateVersion": 3,
+  "outcome": "passed",
+  "contentHash": "sha256:85dda1d1c9e436aac831bdddc58663b95d4b2e3f6238a3058c9603c7bcc9b125",
+  "createdAt": "2026-12-18T09:06:01.010Z",
+  "timing": {
+    "startedAt": "2026-12-18T08:53:35.092Z",
+    "completedAt": "2026-12-18T09:06:01.010Z",
+    "durationMs": 745918
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000047/implementation-report.md",
+      "bytes": 4149,
+      "sha256": "sha256:128c70dcb74af286f3ebfc7d7c343a2f313d7d9bd880ab9ce9c586706629224a",
+      "title": "实现报告"
+    }
+  ],
+  "url": "http://localhost:3000",
+  "verification": [
+    {
+      "checkId": "T01-typecheck",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-build",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-startup-console",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-api-status",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-health",
+      "status": "passed"
+    },
+    {
+      "checkId": "T01-spa-root",
+      "status": "passed"
+    },
+    {
+      "checkId": "T02-typecheck",
+      "status": "passed"
+    },
+    {
+      "checkId": "T02-build",
+      "status": "passed"
+    },
+    {
+      "checkId": "AC-01",
+      "status": "passed"
+    },
+    {
+      "checkId": "implementation:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "plan",
+        "sha256": "sha256:c90b33292aa6992463790e64dfc94a2e9b7efce8c8429c7127608e647739c8d8",
+        "path": ".expert-team\\work-items\\wi-t1000047\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}

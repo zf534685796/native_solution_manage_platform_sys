@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "requirementsSha256": "sha256:2569046f632240bdf764016f5f771871ed676506180fb739268578789a225684",
+    "designSha256": "sha256:0b5596e39eeacb9b6f04986722baa33b036cae00d4c24d3196f41a64750e7dc1"
+  },
+  "tasks": [
+    {
+      "requirementIds": [
+        "AC-01"
+      ],
+      "dependsOn": [],
+      "inputArtifacts": [
+        {
+          "path": "docs/wi-t1000047/technical-contract.md",
+          "sha256": "sha256:8f015c7b0f479fc7100eec96a9c4cbd93447e9d1edfd44b8db64070788b99187"
+        },
+        {
+          "path": "docs/wi-t1000047/architecture-baseline.md",
+          "sha256": "sha256:0b5596e39eeacb9b6f04986722baa33b036cae00d4c24d3196f41a64750e7dc1"
+        },
+        {
+          "path": "docs/wi-t1000047/requirements.md",
+          "sha256": "sha256:2569046f632240bdf764016f5f771871ed676506180fb739268578789a225684"
+        }
+      ],
+      "artifactPaths": [
+        "src/server/"
+      ],
+      "resourceKeys": [],
+      "failurePolicy": "block",
+      "blockerCodes": [],
+      "taskId": "T01",
+      "summary": "Hono HTTP 服务、启动入口与项目脚手架",
+      "objective": "## 目标\n\n实现后端 HTTP 服务与项目脚手架，使 `npm start` 能启动系统服务并在控制台输出可访问地址和访问方式。\n\n## 实现范围\n\n### 项目脚手架（本任务独占共享配置）\n- 初始化 `package.json`：声明依赖（hono、@hono/node-server、react、react-dom、vite、@vitejs/plugin-react、typescript）、脚本（start、dev、build）\n- 初始化 `tsconfig.json`：Node.js + 浏览器双配置\n- 初始化 `vite.config.ts`：React 插件，构建输出到 `dist/public`\n\n### 后端服务（`src/server/`）\n- `src/server/index.ts`：读取端口配置（`PORT` 环境变量，默认 `3000`），启动 Hono HTTP 服务\n- 路由实现：\n  - `GET /` — 返回前端 SPA 入口（托管 `dist/public` 静态资源）\n  - `GET /api/status` — 返回服务状态 JSON（status、url、protocol、port、basePath）\n  - `GET /health` — 返回 `{\"status\":\"ok\"}`\n- 启动控制台输出：按技术契约格式输出启动中、成功/失败、可访问地址和访问方式\n- 启动失败时输出失败原因（如端口占用）\n\n## 验证\n\n- TypeScript 类型检查通过\n- `npm run build` 成功产出 `dist/public`\n- `npm start` 启动后控制台输出符合契约格式的地址信息\n- `GET /api/status` 返回符合技术契约的 JSON",
+      "capabilityId": "engineering.implementation",
+      "taskKind": "implement",
+      "executionMode": "spawn_task",
+      "expertId": "general-app-development-expert",
+      "successors": [],
+      "writableScopes": [
+        "src/server/",
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "README.md"
+      ]
+    },
+    {
+      "requirementIds": [
+        "AC-01"
+      ],
+      "dependsOn": [],
+      "inputArtifacts": [
+        {
+          "path": "docs/wi-t1000047/technical-contract.md",
+          "sha256": "sha256:8f015c7b0f479fc7100eec96a9c4cbd93447e9d1edfd44b8db64070788b99187"
+        },
+        {
+          "path": "docs/wi-t1000047/architecture-baseline.md",
+          "sha256": "sha256:0b5596e39eeacb9b6f04986722baa33b036cae00d4c24d3196f41a64750e7dc1"
+        },
+        {
+          "path": "docs/wi-t1000047/requirements.md",
+          "sha256": "sha256:2569046f632240bdf764016f5f771871ed676506180fb739268578789a225684"
+        }
+      ],
+      "artifactPaths": [
+        "src/client/"
+      ],
+      "resourceKeys": [],
+      "failurePolicy": "block",
+      "blockerCodes": [],
+      "taskId": "T02",
+      "summary": "React SPA 服务状态展示页面",
+      "objective": "## 目标\n\n实现前端 React SPA，展示服务运行状态、可访问 URL、协议类型、端口和基础访问路径。\n\n## 实现范围\n\n### 前端应用（`src/client/`）\n- `src/client/index.html`：SPA 入口 HTML\n- `src/client/main.tsx`：React 应用挂载入口\n- `src/client/App.tsx`：主应用组件，saas-ops-console 风格应用壳\n  - 顶部上下文栏（系统名称 + 服务状态指示）\n  - 主工作区：服务状态总览页面\n- `src/client/components/StatusOverview.tsx`：服务状态总览组件\n  - 调用 `GET /api/status` 获取服务状态\n  - 展示：服务运行状态、可访问 URL、协议类型（HTTP）、端口、基础访问路径\n  - 加载态：启动进度提示\n  - 成功态：展示地址和访问方式\n  - 错误态：展示失败原因\n- `src/client/styles/`：Modern SaaS 视觉风格样式\n- 使用 Lucide 图标\n\n## 数据契约\n\n- 前端调用 `GET /api/status`，响应类型按技术契约定义：`{status, url, protocol, port, basePath}`\n- 前端不自行发明 API 行为，使用契约类型\n\n## 验证\n\n- TypeScript 类型检查通过\n- Vite 构建（`npm run build`）成功\n- 页面正确调用 `/api/status` 并渲染状态信息",
+      "capabilityId": "engineering.implementation",
+      "taskKind": "implement",
+      "executionMode": "spawn_task",
+      "expertId": "general-app-development-expert",
+      "successors": [],
+      "writableScopes": [
+        "src/client/"
+      ]
+    }
+  ],
+  "planId": "plan:eafee524-07df-443a-99d0-5a5e65c0e1be"
+}
