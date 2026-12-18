@@ -1,0 +1,44 @@
+{
+  "tasks": [
+    {
+      "taskId": "T01",
+      "summary": "前端实现：3 个 Tab 页签（商机进展表格、分阶段跟踪图表、Agent 火山图）及风险事项行内编辑",
+      "objective": "## 目标\n\n基于已批准的技术契约实现「重点商机跟踪」前端 SPA（React + Vite + Ant Design + ECharts），包含 3 个 Tab 子页签：\n\n- **Tab 1 重点商机最新进展：** 表格展示 9 列字段（序号、客户名称、项目名称、预算金额范围、机构销售对接人、机构FDE对接人、总部FDE负责人、当前状态、风险事项），其中风险事项支持行内编辑保存（≤200 字符），调用 `PUT /api/opportunities/risk`。\n- **Tab 2 重点商机分阶段跟踪：** 左右分布布局，左侧散点图（横轴=状态维度，纵轴=项目点，同状态多项目垂直排列，标注客户名称），右侧柱状图（横轴=状态维度，纵轴=项目数量）。\n- **Tab 3 重点 Agent 场景应用火山图：** 火山图（横轴=合并后 Agent 名称，纵轴=出现次数）。\n\n## API 对接\n\n严格遵循 `technical-contract.md` 第 1 节定义的 4 个端点：\n- `GET /api/opportunities` — Tab 1 表格数据\n- `PUT /api/opportunities/risk` — 风险事项保存\n- `GET /api/opportunities/stats/status` — Tab 2 状态分布\n- `GET /api/opportunities/stats/agents` — Tab 3 Agent 统计\n\n前端基于契约定义的 TypeScript 类型对接，不自行发明 API 行为。数据流遵循契约第 4 节。\n\n## 验证\n\n- 运行 `npm run build`（Vite 构建）确认前端编译通过\n- 运行前端类型检查确认类型安全\n- 验证 Tab 1/2/3 组件能正确渲染契约示例数据（使用 Mock 数据）\n- 风险事项编辑组件 ≤200 字符限制生效\n\n## 写入范围\n\n- 前端源码目录：`frontend/`、`components/`、`pages/`、`styles/`\n- 前端配置文件：`vite.config.ts`、`index.html`\n- 前端入口与路由：`frontend/` 下的 App、Tab 组件、API client\n\n> 注意：`package.json`、`package-lock.json`、`tsconfig.json`、`README.md` 由后端任务 T02 统一管理（作为运行时宿主），前端依赖通过契约约定声明。",
+      "requirementIds": ["AC-01", "AC-02", "AC-03", "AC-04"],
+      "capabilityId": "engineering.implementation",
+      "taskKind": "implement",
+      "executionMode": "spawn_task",
+      "dependsOn": [],
+      "inputArtifacts": [
+        { "path": "docs/wi-t1000040/technical-contract.md", "sha256": "sha256:b946501710f939957ad78a19112444b0c6721bf4843ef9a1aca6286a125a65e1" },
+        { "path": "docs/wi-t1000040/architecture-baseline.md", "sha256": "sha256:d9764af7e345d5ec2293b5607e4a25068dbe6008a3c5190d970a510e402ba530" },
+        { "path": "docs/wi-t1000040/requirements.md", "sha256": "sha256:5ff720e1c8cb6b7a14d56a08bc138afe1510b191f5c1feafa6c8fb200062f7e9" }
+      ],
+      "artifactPaths": ["frontend/"],
+      "additionalWritePaths": ["vite.config.ts", "index.html"],
+      "additionalWriteScopes": ["frontend/", "components/", "pages/", "styles/"],
+      "failurePolicy": "block",
+      "blockerCodes": []
+    },
+    {
+      "taskId": "T02",
+      "summary": "后端实现：Hono 服务、Excel 解析、文件夹扫描、成员解析、风险事项 CRUD、统计计算及项目配置",
+      "objective": "## 目标\n\n基于已批准的技术契约实现「重点商机跟踪」后端服务（Hono / Node.js + better-sqlite3 + exceljs），作为运行时宿主托管前端静态文件并提供全部 API。\n\n## API 实现\n\n严格遵循 `technical-contract.md` 第 1 节定义的 4 个端点：\n- `GET /api/opportunities` — 执行规则1筛选（集合A ∪ 集合B，去重）+ 规则2字段映射 + 规则3风险事项关联查询\n- `PUT /api/opportunities/risk` — 风险事项保存（≤200 字符校验）\n- `GET /api/opportunities/stats/status` — 状态分布统计\n- `GET /api/opportunities/stats/agents` — Agent 统计（含相似名称合并）\n\n## 模块实现\n\n遵循架构基线第 2.2 节后端模块职责：\n- **OpportunityService：** Excel 读取、文件夹扫描、成员列表获取、规则1筛选并集去重、规则2字段映射、规则3风险事项关联\n- **RiskItemService：** 基于 better-sqlite3 的风险事项 CRUD，以 customer_name + project_name 为唯一键\n- **StatsService：** 状态分布统计、Agent 场景统计含相似名称合并（拆分→清洗→后缀去除→精确匹配合并）\n- **ExcelReader：** 使用 exceljs 解析《FDE客户名单盘点.xlsx》，按中文列名映射\n- **FolderScanner：** 扫描本地项目文件夹子目录提取项目名称\n- **WorkspaceMemberResolver：** 获取工作空间成员列表，失败时降级为仅按固定三人筛选\n\n## 数据库\n\n- SQLite 迁移文件 `migrations/001_create_risk_items.sql`（架构基线第 4.2 节 DDL）\n- 服务启动时自动创建 `data/` 目录并执行迁移\n\n## 项目配置（宿主职责）\n\n- 管理 `package.json`（前端+后端全部依赖）、`tsconfig.json`、`README.md`\n- `npm start` 启动 Hono 后端（含前端静态文件托管）\n- `npm run dev` 同时启动前端 Vite dev server 和后端开发模式\n- 环境变量：PORT(默认3000)、DB_PATH、EXCEL_PATH、PROJECT_FOLDER_PATH、WORKSPACE_MEMBER_SOURCE、WORKSPACE_MEMBER_CONFIG\n\n## 验证\n\n- 运行 `npm run build` 确认整体构建通过（含前端构建产物）\n- 运行后端类型检查或 Node 语法检查\n- API 单元测试：使用测试 Excel 文件和测试数据库验证 4 个端点的正确响应\n- 规则1筛选去重逻辑验证\n- 风险事项 CRUD + 200 字符限制验证\n- Agent 相似名称合并逻辑验证\n\n## 写入范围\n\n- 后端源码目录：`backend/`\n- 数据库迁移：`migrations/`\n- 脚本目录：`scripts/`\n- 项目配置：`package.json`、`tsconfig.json`、`README.md`\n\n## 跨任务协调\n\n- T01（前端）负责前端源码和 vite.config.ts；本任务负责项目级配置和后端代码\n- 整包 `npm run build` 产出合并构建产物\n- 最终 E2E 验证由后续 QA 阶段负责",
+      "requirementIds": ["AC-01", "AC-02", "AC-03", "AC-04"],
+      "capabilityId": "engineering.implementation",
+      "taskKind": "implement",
+      "executionMode": "spawn_task",
+      "dependsOn": [],
+      "inputArtifacts": [
+        { "path": "docs/wi-t1000040/technical-contract.md", "sha256": "sha256:b946501710f939957ad78a19112444b0c6721bf4843ef9a1aca6286a125a65e1" },
+        { "path": "docs/wi-t1000040/architecture-baseline.md", "sha256": "sha256:d9764af7e345d5ec2293b5607e4a25068dbe6008a3c5190d970a510e402ba530" },
+        { "path": "docs/wi-t1000040/requirements.md", "sha256": "sha256:5ff720e1c8cb6b7a14d56a08bc138afe1510b191f5c1feafa6c8fb200062f7e9" }
+      ],
+      "artifactPaths": ["backend/", "migrations/"],
+      "additionalWritePaths": ["package.json", "tsconfig.json", "README.md"],
+      "additionalWriteScopes": ["backend/", "migrations/", "scripts/"],
+      "failurePolicy": "block",
+      "blockerCodes": []
+    }
+  ]
+}

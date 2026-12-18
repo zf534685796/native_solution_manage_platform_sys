@@ -1,0 +1,36 @@
+/**
+ * 前端 TypeScript 配置 — 用于前端类型检查（tsc --noEmit）。
+ *
+ * 根 tsconfig.json 由 T02 管理，仅覆盖 backend/src。
+ * 本文件在前端写入范围内，独立配置前端类型检查。
+ */
+
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": false,
+    "sourceMap": true,
+    "allowJs": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "../frontend/**/*.ts",
+    "../frontend/**/*.tsx",
+    "../components/**/*.tsx",
+    "../pages/**/*.tsx",
+    "../styles/**/*.css",
+    "../vite.config.ts"
+  ],
+  "exclude": ["../node_modules", "../dist"]
+}
