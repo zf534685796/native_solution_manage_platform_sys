@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "cosmic-requirements",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:759e375f091810e05faab61bfd51d2201d292b82f591c36baa926c2d0808c6b6",
+  "createdAt": "2026-12-18T08:22:10.734Z",
+  "timing": {
+    "startedAt": "2026-12-18T08:17:59.291Z",
+    "completedAt": "2026-12-18T08:22:10.733Z",
+    "durationMs": 251442
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000046/requirements.md",
+      "bytes": 9126,
+      "sha256": "sha256:f25f26cb57937a4da754958b4a48edb565cf5f16bc45db6f322a9a317982f08c",
+      "title": "启动系统服务并返回可访问地址与方式 — 需求基线"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "artifact:requirements.md:exists",
+      "status": "passed"
+    },
+    {
+      "checkId": "scope:writable-within-docs-wi-t1000046",
+      "status": "passed"
+    },
+    {
+      "checkId": "coverage:startup-modes-defined",
+      "status": "passed"
+    },
+    {
+      "checkId": "coverage:access-addresses-defined",
+      "status": "passed"
+    },
+    {
+      "checkId": "coverage:api-endpoints-listed",
+      "status": "passed"
+    },
+    {
+      "checkId": "coverage:acceptance-criteria-defined",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:clarification",
+      "status": "passed",
+      "readiness": {
+        "mode": "document",
+        "semanticHash": "sha256:f25f26cb57937a4da754958b4a48edb565cf5f16bc45db6f322a9a317982f08c",
+        "revision": 1
+      }
+    }
+  ]
+}
