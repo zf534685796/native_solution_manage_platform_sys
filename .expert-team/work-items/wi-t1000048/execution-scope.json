@@ -6,6 +6,12 @@
       "executionStageIds": [
         "implementation"
       ]
+    },
+    "ses_d777c28d5ffe83VJdjLhlU0DPa": {
+      "sessionId": "ses_d777c28d5ffe83VJdjLhlU0DPa",
+      "executionStageIds": [
+        "verification"
+      ]
     }
   }
 }

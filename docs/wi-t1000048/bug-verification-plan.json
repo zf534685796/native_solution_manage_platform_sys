@@ -1,0 +1,54 @@
+{
+  "workItemId": "wi-t1000048",
+  "originalRequest": "任务6：不允许将源代码保存在本地 D盘中，统一保存到github中\n\n更新前述任务1、任务2、任务3、任务4、任务5的错误：\n1、不允许将源代码保存在本地 D:\\native_solution_manage_platform_sys中，必须统一保存到github中。\n2、github地址如下：https://github.com/zf534685796/native_solution_manage_platform_sys\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39281383591391232\",\"issueCode\":\"T1000048\",\"issueTaskId\":\"39281383679471616\",\"roundKey\":\"39281383650111488\",\"issueRevision\":3,\"title\":\"任务6：不允许将源代码保存在本地 D盘中，统一保存到github中\",\"description\":\"更新前述任务1、任务2、任务3、任务4、任务5的错误：\\n1、不允许将源代码保存在本地 D:\\\\native_solution_manage_platform_sys中，必须统一保存到github中。\\n2、github地址如下：https://github.com/zf534685796/native_solution_manage_platform_sys\",\"priority\":\"normal\",\"kind\":\"bug_fix\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"implementation\",\"attachments\":[]}",
+  "source": {
+    "handoffWorkItemId": "wi-t1000048"
+  },
+  "stageExecution": {
+    "workItemId": "wi-t1000048",
+    "actionId": "implementation",
+    "receiptId": "implementation:1"
+  },
+  "acceptanceCriteria": [
+    {
+      "id": "gitignore-exists-and-complete",
+      "source": "original-request",
+      "statement": "仓库必须包含完善的 .gitignore 文件，排除 node_modules/、dist/、.temp/、data/*.db 等非源代码产物，确保仅源代码入库",
+      "surface": "internal",
+      "action": "检查 .gitignore 文件是否存在且包含 node_modules/、dist/、.temp/、data/*.db、config/cert.pem 等排除规则",
+      "expected": ".gitignore 文件存在且包含上述全部排除规则"
+    },
+    {
+      "id": "gitignore-rules-effective",
+      "source": "original-request",
+      "statement": ".gitignore 规则必须实际生效，使 node_modules/、dist/、.temp/、data/*.db 等路径被 Git 忽略",
+      "surface": "internal",
+      "action": "执行 git check-ignore 验证 node_modules/、dist/、.temp/、data/test.db、config/cert.pem、config/key.pem、.env、coverage/、.vite/ 均被忽略",
+      "expected": "git check-ignore 输出全部目标路径并返回退出码 0"
+    },
+    {
+      "id": "no-non-source-files-tracked",
+      "source": "original-request",
+      "statement": "Git 已跟踪文件中不得包含 node_modules/、dist/、.temp/、data/*.db、cert.pem 等非源代码文件",
+      "surface": "internal",
+      "action": "执行 git ls-files --cached 检查已跟踪文件列表中是否存在非源代码文件",
+      "expected": "已跟踪文件中无 node_modules/、.temp/、dist/、*.db、cert.pem、key.pem 等非源代码文件"
+    },
+    {
+      "id": "readme-github-url-and-policy",
+      "source": "original-request",
+      "statement": "README.md 必须明确标注 GitHub 仓库地址为唯一源代码保存位置，并禁止仅在本地保存",
+      "surface": "internal",
+      "action": "检查 README.md 内容是否包含 https://github.com/zf534685796/native_solution_manage_platform_sys 地址和禁止本地保存的说明",
+      "expected": "README.md 包含 GitHub 地址、克隆命令和禁止仅在本地保存的规范说明"
+    },
+    {
+      "id": "git-remote-correct",
+      "source": "original-request",
+      "statement": "git remote origin 必须正确指向 https://github.com/zf534685796/native_solution_manage_platform_sys",
+      "surface": "internal",
+      "action": "执行 git remote -v 确认 origin fetch 和 push 均指向目标 GitHub 地址",
+      "expected": "origin 远程地址为 https://github.com/zf534685796/native_solution_manage_platform_sys"
+    }
+  ]
+}

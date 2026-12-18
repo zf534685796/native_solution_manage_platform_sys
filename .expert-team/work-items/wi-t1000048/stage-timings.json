@@ -5,6 +5,11 @@
       "startedAt": "2026-12-18T09:30:26.195Z",
       "completedAt": "2026-12-18T09:36:11.019Z",
       "durationMs": 344824
+    },
+    "verification": {
+      "startedAt": "2026-12-18T09:37:53.344Z",
+      "completedAt": "2026-12-18T09:39:28.377Z",
+      "durationMs": 95033
     }
   }
 }

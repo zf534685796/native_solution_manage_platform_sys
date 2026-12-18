@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "verification:2",
+  "receiptType": "verification-report",
+  "specId": "general-application-development-spec",
+  "graphRevision": 2,
+  "actionId": "verification",
+  "inputRevision": 1,
+  "stateVersion": 2,
+  "outcome": "passed",
+  "contentHash": "sha256:9140f1bde158d4b4fadcf3c9f6fbc17350ece5017171ff127a329aeeb94c7cdb",
+  "createdAt": "2026-12-18T09:39:28.378Z",
+  "timing": {
+    "startedAt": "2026-12-18T09:37:53.344Z",
+    "completedAt": "2026-12-18T09:39:28.377Z",
+    "durationMs": 95033
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000048/verification.md",
+      "bytes": 13298,
+      "sha256": "sha256:a8032894683394df44a23d1fae3b880cc7dc030f20843acdc4ef88a406e05ad1",
+      "title": "验证报告"
+    }
+  ],
+  "internalArtifacts": [
+    {
+      "path": "docs/wi-t1000048/verification.json",
+      "bytes": 10651,
+      "sha256": "sha256:67530c75db6e550b0e532d7424299bd00ec16fb4b5114978902d9125c32be66a"
+    },
+    {
+      "path": "docs/wi-t1000048/bug-verification-plan.json",
+      "bytes": 3956,
+      "sha256": "sha256:b8389e82587100754732ea78b146b5d41477c6a0f10ed2fd7f7f1e9e8441e875"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "verification:completion",
+      "status": "passed"
+    }
+  ]
+}
