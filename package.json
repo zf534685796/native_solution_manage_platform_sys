@@ -1,0 +1,14 @@
+{
+  "name": "key-opportunities-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "app/*"
+  ],
+  "scripts": {
+    "dev": "node ./scripts/dev.mjs",
+    "build": "npm run build -w key-opportunities",
+    "start": "npm run start -w key-opportunities",
+    "test": "npm run test -w key-opportunities --if-present"
+  }
+}

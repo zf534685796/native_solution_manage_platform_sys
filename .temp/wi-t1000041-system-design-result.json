@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "artifacts": [
+    { "path": "docs/wi-t1000041/architecture-baseline.md", "role": "primary" },
+    { "path": "docs/wi-t1000041/technical-contract.md", "role": "supporting" }
+  ],
+  "verification": [
+    {
+      "checkId": "workspace-init:approved",
+      "status": "passed",
+      "path": "docs/wi-t1000041/workspace-bootstrap.json",
+      "sha256": "sha256:faffec991bb8c6bcb8929fcecf8505c89fd9eae4a924c911d6162e45d87f651f",
+      "planDigest": "sha256:c869841664aa7597993883421561e4273181fe2d1be4ba91d233d0690bbed351",
+      "scaffoldDigest": "sha256:1e44e2986912f21bb3c484f6ffac744a2a5088c3148e0a9a0b326ca6651f63e7",
+      "planSha256": "sha256:faffec991bb8c6bcb8929fcecf8505c89fd9eae4a924c911d6162e45d87f651f",
+      "packageRoot": "app/key-opportunities",
+      "modules": ["dbkit"],
+      "decision": "initialized"
+    }
+  ]
+}

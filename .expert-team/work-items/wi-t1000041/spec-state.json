@@ -2,14 +2,39 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "requirements_ready",
-  "revision": 1,
+  "state": "design_ready",
+  "revision": 2,
   "completedActions": [
-    "requirements"
+    "requirements",
+    "design"
   ],
   "blockers": [],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T02:36:31.007Z"
+  "updatedAt": "2026-12-18T02:58:31.582Z",
+  "applicationProfile": {
+    "schemaVersion": 1,
+    "applicationType": "fullstack-complex",
+    "source": {
+      "artifactPath": "docs/wi-t1000041/requirements.md",
+      "sha256": "sha256:d982f01b013bdcdb91ae54561958ae4af82130e5c2d2b7b742b67e8a474c622c"
+    },
+    "reason": "批准需求 AC-03 明确要求三个页签所依赖的数据在后端按每 5 分钟一次刷新，AC-02 要求前端每 5 分钟自动重新获取并展示后端最近一次刷新结果，刷新一致性要求同页面数据来自同一批已完成的后端刷新，因此存在服务端权威数据与后台定时刷新能力要求；同时「所属机构名称」需要与商机属性同源，属于服务端数据关联。本次 prepare 未提供独立的 designChangeRequest，分类仅依据已批准的 requirements.md 快照。",
+    "evidence": {
+      "supporting": [
+        "AC-03：三个页签所展示数据在后端按每 5 分钟一次刷新，页面随后取到最近一次刷新后的数据（后台任务能力）",
+        "AC-02：停留在页签期间每 5 分钟自动重新获取一次数据，依赖服务端接口返回最近一次刷新结果",
+        "刷新一致性（推荐基线）：同一时刻三处数据均来自最近一次已完成的前后端刷新，需要服务端统一批次",
+        "所属机构名称取值口径：取该条进展记录对应商机所属机构名称，与同一商机记录其他属性同源，属服务端数据关联"
+      ],
+      "excluding": [
+        "不属于仅需浏览器 localStorage 的单用户 CRUD 场景：需求显式要求后端数据刷新频率与页面取数一致性",
+        "范围外未涉及认证、跨用户协作与外部服务集成，但这些不在排除项中作为否定依据"
+      ],
+      "unresolved": []
+    },
+    "decidedAt": "2026-12-18T02:38:13.395Z",
+    "sha256": "sha256:b196b53f6c96942d47aa26c98f527a4d10df02f8daf10f03df5e76776d556e09"
+  }
 }

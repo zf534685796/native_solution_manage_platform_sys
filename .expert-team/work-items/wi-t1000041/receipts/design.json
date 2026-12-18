@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "design:2",
+  "receiptType": "architecture-plan",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "design",
+  "inputRevision": 1,
+  "stateVersion": 2,
+  "outcome": "passed",
+  "contentHash": "sha256:c648ab8d5f472404994638b89caf8decdf76f1d1394b27783f777d022013ff9a",
+  "createdAt": "2026-12-18T02:58:31.582Z",
+  "timing": {
+    "startedAt": "2026-12-18T02:38:04.655Z",
+    "completedAt": "2026-12-18T02:58:31.580Z",
+    "durationMs": 1226925
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000041/technical-contract.md",
+      "bytes": 10117,
+      "sha256": "sha256:9dcfaceff0cb92198d337ab0e8d92fa7ba0ea946384282afd056c3be99a4f864",
+      "title": "技术契约"
+    },
+    {
+      "path": "docs/wi-t1000041/architecture-baseline.md",
+      "bytes": 13609,
+      "sha256": "sha256:adc897e7fc14f0cdca101da62c30cf76b1e03230a442a9f1dd830f2b0ec95e7b",
+      "title": "系统设计"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "design:artifact-validator",
+      "status": "passed",
+      "detail": "system-design-artifact-validator.mjs --ensure-markers 返回 valid:true，deliverables 包含 architecture-baseline.md 与 technical-contract.md，failures 为空",
+      "design": "docs/wi-t1000041/architecture-baseline.md"
+    },
+    {
+      "checkId": "design:classification",
+      "status": "passed",
+      "detail": "applicationType=fullstack-complex, routeId=full, applicationProfileHash=sha256:b196b53f6c96942d47aa26c98f527a4d10df02f8daf10f03df5e76776d556e09"
+    },
+    {
+      "checkId": "workspace-init:approved",
+      "status": "passed",
+      "bootstrapPath": "docs/wi-t1000041/workspace-bootstrap.json",
+      "sha256": "sha256:faffec991bb8c6bcb8929fcecf8505c89fd9eae4a924c911d6162e45d87f651f",
+      "planSha256": "sha256:faffec991bb8c6bcb8929fcecf8505c89fd9eae4a924c911d6162e45d87f651f",
+      "planDigest": "sha256:c869841664aa7597993883421561e4273181fe2d1be4ba91d233d0690bbed351",
+      "scaffoldDigest": "sha256:1e44e2986912f21bb3c484f6ffac744a2a5088c3148e0a9a0b326ca6651f63e7",
+      "packageRoot": "app/key-opportunities",
+      "modules": [
+        "dbkit"
+      ],
+      "decision": "initialized",
+      "checks": [
+        "bootstrap-schema",
+        "module-distribution-files",
+        "scaffold-assets",
+        "source-layout-map",
+        "generated-scaffold-contract",
+        "npm install",
+        "npm run build",
+        "npm run test",
+        "workspace-merge",
+        "existing docs unchanged"
+      ],
+      "detail": "初始化器返回 decision=initialized；npm install 成功，npm run build（含 server/client typecheck 与 vite build）成功，npm test 4/4 通过；platform-baseline.json 与 app/key-opportunities/AGENTS.md 已生成；docs/ 未被修改"
+    },
+    {
+      "checkId": "design:ac-01-coverage",
+      "status": "passed",
+      "detail": "technical-contract.md 第 3 节定义 latestProgress[].orgName（可空），第 6 节定义空值显示「-」且不过滤记录；architecture-baseline.md 1.3 节固定列顺序与缺值展示"
+    },
+    {
+      "checkId": "design:ac-02-coverage",
+      "status": "passed",
+      "detail": "technical-contract.md 第 6 节规定挂载即请求、按响应 refreshIntervalMs（固定 300000）轮询并在卸载时取消；architecture-baseline.md 1.2/1.3 节描述三页签自动刷新"
+    },
+    {
+      "checkId": "design:ac-03-coverage",
+      "status": "passed",
+      "detail": "architecture-baseline.md 1.2、3.2、4 节定义后端 5 分钟批次刷新、单事务快照切换与同批次聚合读取；technical-contract.md 第 3 节下发 batchId/refreshedAt/nextRefreshAt；第 5 节提供仅测试环境的确定性刷新控制入口"
+    },
+    {
+      "checkId": "design:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "full",
+        "sha256": "sha256:b196b53f6c96942d47aa26c98f527a4d10df02f8daf10f03df5e76776d556e09",
+        "path": ".expert-team\\work-items\\wi-t1000041\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}
