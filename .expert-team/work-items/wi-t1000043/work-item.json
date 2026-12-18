@@ -1,0 +1,15 @@
+{
+  "workItemId": "wi-t1000043",
+  "applicationId": "application",
+  "applicationBaseline": {
+    "revision": 0,
+    "snapshotHash": null
+  },
+  "workItemType": "initial-build",
+  "title": "默认端口改为 8081 并同步代理与文档\n\n在既有「原生平台方案组综合管理平台」项目上做有界改动，不新建项目、不重写应用。\n\n改动范围：\n1. src/server.js：PORT 默认值由 3000 改为 8081，保留 PORT 环境变量覆盖能力；\n2. vite.config.js：开发代理 /api 的 target 由 http://localhost:3000 改为 http://localhost:8081，保证前后端端口一致；\n3. README.md：快速开始、开发模式、环境变量表中的旧端口说明同步为 8081；\n4. client/src/api/client.ts：文件头注释中的代理端口说明同步为 8081；\n5. 已完成重新构建与启动，确认服务在 8081 上同时托管前端页面与 /api 接口。\n\n预期结果：默认端口为 8081，前端代理与后端一致，文档无残留旧端口，构建与启动正常。\n\n已知环境限制：本机防火墙对 Node 进程存在覆盖所有本地端口的入站拦截，浏览器页面访问可能仍无法完成；此时以服务监听状态与接口响应作为证据，浏览器项需记为受阻而非通过。\n\n工作目录：D:\\native_solution_manage_platform_sys\\.lingee-task-worktrees\\wi-t1000043\n任务类型：bug_fix\n指定执行阶段：implementation",
+  "request": "默认端口改为 8081 并同步代理与文档\n\n在既有「原生平台方案组综合管理平台」项目上做有界改动，不新建项目、不重写应用。\n\n改动范围：\n1. src/server.js：PORT 默认值由 3000 改为 8081，保留 PORT 环境变量覆盖能力；\n2. vite.config.js：开发代理 /api 的 target 由 http://localhost:3000 改为 http://localhost:8081，保证前后端端口一致；\n3. README.md：快速开始、开发模式、环境变量表中的旧端口说明同步为 8081；\n4. client/src/api/client.ts：文件头注释中的代理端口说明同步为 8081；\n5. 已完成重新构建与启动，确认服务在 8081 上同时托管前端页面与 /api 接口。\n\n预期结果：默认端口为 8081，前端代理与后端一致，文档无残留旧端口，构建与启动正常。\n\n已知环境限制：本机防火墙对 Node 进程存在覆盖所有本地端口的入站拦截，浏览器页面访问可能仍无法完成；此时以服务监听状态与接口响应作为证据，浏览器项需记为受阻而非通过。\n\n工作目录：D:\\native_solution_manage_platform_sys\\.lingee-task-worktrees\\wi-t1000043\n任务类型：bug_fix\n指定执行阶段：implementation",
+  "status": "active",
+  "specId": "general-application-development-spec",
+  "revision": 0,
+  "createdAt": "2026-12-18T06:42:53.045Z"
+}

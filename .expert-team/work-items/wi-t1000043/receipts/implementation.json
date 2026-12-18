@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "implementation:1",
+  "receiptType": "implementation-report",
+  "specId": "general-application-development-spec",
+  "graphRevision": 2,
+  "actionId": "implementation",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:6b6bfcb5308f499274ddb310ca9d6c8cf741b1efcd3af376a5555af2a6b93f1e",
+  "createdAt": "2026-12-18T06:52:55.170Z",
+  "timing": {
+    "startedAt": "2026-12-18T06:42:53.400Z",
+    "completedAt": "2026-12-18T06:52:55.169Z",
+    "durationMs": 601769
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000043/implementation-report.md",
+      "bytes": 5078,
+      "sha256": "sha256:c956c757f127473bfb0a21faf6e9e782fa041d065580aaac24281a6feb772d2d",
+      "title": "Bug fix / 缺陷修复"
+    }
+  ],
+  "internalArtifacts": [
+    {
+      "path": "docs/wi-t1000043/bug-fix-handoff.json",
+      "bytes": 12734,
+      "sha256": "sha256:b93ec9d1f3ba1714170ed421b2c0c088d639cf96ce3b7e1e908b4114165a8877"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "implementation:completion",
+      "status": "passed"
+    }
+  ]
+}
