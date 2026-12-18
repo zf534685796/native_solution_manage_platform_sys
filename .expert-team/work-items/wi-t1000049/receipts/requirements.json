@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "requirements-baseline",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:63fccbee70ed336a9e641f28c5cfb1ba8859476957cc61241f1159e7fad6b279",
+  "createdAt": "2026-12-18T09:49:13.777Z",
+  "timing": {
+    "startedAt": "2026-12-18T09:48:20.466Z",
+    "completedAt": "2026-12-18T09:49:13.777Z",
+    "durationMs": 53311
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000049/requirements.md",
+      "bytes": 5213,
+      "sha256": "sha256:c1c29e9767b7524263cb2c8a9d1fedefda9c24f97d54fee7210a21749f299922",
+      "title": "需求文档：任务7 — 整合到统一的页面上"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "requirements:user-stated-coverage",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:acceptance-coverage",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:artifact-written",
+      "status": "passed"
+    }
+  ]
+}

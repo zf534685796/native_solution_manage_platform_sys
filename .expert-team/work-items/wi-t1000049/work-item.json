@@ -1,0 +1,16 @@
+{
+  "workItemId": "wi-t1000049",
+  "applicationId": "application",
+  "applicationBaseline": {
+    "revision": 0,
+    "snapshotHash": null
+  },
+  "workItemType": "initial-build",
+  "title": "任务7：整合到统一的页面上\n\n1、任务1、2、3、4、5、6所完成的功能 是一个整体，是 原生平台方案组综合管理平台的一部分，需要整合起来到一起。\n2、统一都整合到访问地址：http://locahost:3000/  下\n其中，分为2个子菜单：\n（1）菜单1：重点商机跟踪：包括3个切换tab页，即 重点商机最新进展、重点商机分阶段跟踪、重点Agent场景应用火山图\n（2）菜单2：团队周报进展与计划\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39285879759450112\",\"issueCode\":\"T1000049\",\"issueTaskId\":\"39285879847530496\",\"roundKey\":\"39285879818170368\",\"issueRevision\":3,\"title\":\"任务7：整合到统一的页面上\",\"description\":\"1、任务1、2、3、4、5、6所完成的功能 是一个整体，是 原生平台方案组综合管理平台的一部分，需要整合起来到一起。\\n2、统一都整合到访问地址：http://locahost:3000/  下\\n其中，分为2个子菜单：\\n（1）菜单1：重点商机跟踪：包括3个切换tab页，即 重点商机最新进展、重点商机分阶段跟踪、重点Agent场景应用火山图\\n（2）菜单2：团队周报进展与计划\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "request": "任务7：整合到统一的页面上\n\n1、任务1、2、3、4、5、6所完成的功能 是一个整体，是 原生平台方案组综合管理平台的一部分，需要整合起来到一起。\n2、统一都整合到访问地址：http://locahost:3000/  下\n其中，分为2个子菜单：\n（1）菜单1：重点商机跟踪：包括3个切换tab页，即 重点商机最新进展、重点商机分阶段跟踪、重点Agent场景应用火山图\n（2）菜单2：团队周报进展与计划\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"39285879759450112\",\"issueCode\":\"T1000049\",\"issueTaskId\":\"39285879847530496\",\"roundKey\":\"39285879818170368\",\"issueRevision\":3,\"title\":\"任务7：整合到统一的页面上\",\"description\":\"1、任务1、2、3、4、5、6所完成的功能 是一个整体，是 原生平台方案组综合管理平台的一部分，需要整合起来到一起。\\n2、统一都整合到访问地址：http://locahost:3000/  下\\n其中，分为2个子菜单：\\n（1）菜单1：重点商机跟踪：包括3个切换tab页，即 重点商机最新进展、重点商机分阶段跟踪、重点Agent场景应用火山图\\n（2）菜单2：团队周报进展与计划\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"general-application-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "issueId": "39285879759450112",
+  "status": "active",
+  "specId": "general-application-development-spec",
+  "revision": 0,
+  "createdAt": "2026-12-18T09:48:20.159Z"
+}
