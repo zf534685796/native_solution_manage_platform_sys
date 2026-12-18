@@ -1,0 +1,2 @@
+# native_solution_manage_platform_sys
+native_solution_manage_platform_sys
