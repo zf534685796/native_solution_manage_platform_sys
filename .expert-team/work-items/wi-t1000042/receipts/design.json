@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "design:2",
+  "receiptType": "architecture-plan",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "design",
+  "inputRevision": 1,
+  "stateVersion": 2,
+  "outcome": "passed",
+  "contentHash": "sha256:992b0701e0a887d63b5917f81339ad2b2a34babb62f20f0c69c343ec80bcd8f2",
+  "createdAt": "2026-12-18T03:10:13.859Z",
+  "timing": {
+    "startedAt": "2026-12-18T03:06:43.298Z",
+    "completedAt": "2026-12-18T03:10:13.858Z",
+    "durationMs": 210560
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000042/technical-contract.md",
+      "bytes": 6248,
+      "sha256": "sha256:06a70641b2f5ed9d4906262f65d0ee7f025a16b25c3e2c5f2a0461ff8bfb9a58",
+      "title": "技术契约"
+    },
+    {
+      "path": "docs/wi-t1000042/architecture-baseline.md",
+      "bytes": 13986,
+      "sha256": "sha256:d53fadd206cd0fa2f498945ddc63394b1c28617d34e654c86f927341bb1b0a00",
+      "title": "系统设计"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "artifact:architecture-baseline",
+      "status": "passed"
+    },
+    {
+      "checkId": "artifact:technical-contract",
+      "status": "passed"
+    },
+    {
+      "checkId": "system-design:validator",
+      "status": "passed"
+    },
+    {
+      "checkId": "system-design:markers",
+      "status": "passed"
+    },
+    {
+      "checkId": "system-design:no-todo-placeholder",
+      "status": "passed"
+    },
+    {
+      "checkId": "design:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "full",
+        "sha256": "sha256:40808d77c2b0cb25da7a8478d86c44b254a7b5844d63947d1398fad6ea4db71c",
+        "path": ".expert-team\\work-items\\wi-t1000042\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}

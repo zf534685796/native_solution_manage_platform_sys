@@ -5,6 +5,11 @@
       "startedAt": "2026-12-18T02:47:45.791Z",
       "completedAt": "2026-12-18T02:51:36.751Z",
       "durationMs": 230960
+    },
+    "design": {
+      "startedAt": "2026-12-18T03:06:43.298Z",
+      "completedAt": "2026-12-18T03:10:13.858Z",
+      "durationMs": 210560
     }
   }
 }

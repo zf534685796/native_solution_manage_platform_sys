@@ -2,14 +2,41 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "requirements_ready",
-  "revision": 1,
+  "state": "design_ready",
+  "revision": 2,
   "completedActions": [
-    "requirements"
+    "requirements",
+    "design"
   ],
   "blockers": [],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T02:51:36.751Z"
+  "updatedAt": "2026-12-18T03:10:13.859Z",
+  "applicationProfile": {
+    "schemaVersion": 1,
+    "applicationType": "fullstack-complex",
+    "source": {
+      "artifactPath": "docs/wi-t1000042/requirements.md",
+      "sha256": "sha256:8bdad79d2feb5b6f35f03686efbd4beb867aaef7fff3cfd7a7232ed6542a7bd5"
+    },
+    "reason": "需求明确要求服务端能力：(1) AC-06 要求页面数据每 30 分钟自动刷新且无需用户手工操作，属于后台定时任务，浏览器端无法独立完成；(2) 数据源为本机绝对路径 D:\\【04】2027年管理例行事项\\2026年12月重点跟进项目 下的 .txt 文件与 FDE客户名单盘点.xlsx，浏览器无法直接读取本地文件系统，需服务端文件读取与 Excel 解析；(3) AC-07 要求数据源不可访问时保留最近一次成功数据继续展示，需要服务端缓存/持久化状态管理；(4) 进展要点提炼与风险识别涉及文本解析处理，属于服务端数据处理范畴。因此走完整全栈路线。",
+    "evidence": {
+      "supporting": [
+        "AC-06：数据每30分钟自动刷新，无需用户操作——后台定时任务",
+        "数据源为本地绝对路径目录与 .txt/.xlsx 文件——需服务端文件系统访问",
+        "AC-07：数据源不可用时保留最近一次成功数据——需服务端状态缓存",
+        "FDE客户名单盘点.xlsx 解析与合并单元格继承——需服务端数据处理",
+        "进展要点提炼(1-3点/≤100字)与风险识别——需服务端文本处理"
+      ],
+      "excluding": [
+        "无任何证据表明仅需浏览器 localStorage 即可满足",
+        "30分钟自动刷新无法仅靠前端实现（浏览器定时器在页面关闭后不运行）",
+        "本地文件系统访问超出浏览器沙箱能力"
+      ],
+      "unresolved": []
+    },
+    "decidedAt": "2026-12-18T03:07:09.184Z",
+    "sha256": "sha256:40808d77c2b0cb25da7a8478d86c44b254a7b5844d63947d1398fad6ea4db71c"
+  }
 }
