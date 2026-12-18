@@ -1,9 +1,14 @@
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createDb, createDbConfig, runMigrations } from '@commonapp/dbkit'
+import { createDb, createDbConfig, runMigrations, type DbClient } from '@commonapp/dbkit'
 
-export async function initializePlatform() {
+export interface Platform {
+  db: DbClient
+  close: () => Promise<void>
+}
+
+export async function initializePlatform(): Promise<Platform> {
   const sqlitePath = process.env.DB_PATH ?? './data/application.db'
   if (sqlitePath !== ':memory:') await mkdir(path.dirname(path.resolve(sqlitePath)), { recursive: true })
   const db = createDb(createDbConfig({ driver: 'sqlite', sqlitePath }))

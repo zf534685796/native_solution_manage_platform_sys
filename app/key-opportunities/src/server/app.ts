@@ -13,14 +13,21 @@ export function createApp<E extends Env = Env>(options: {
 
   app.onError((error, c) => {
     if (error instanceof HTTPException) {
-      return c.json({ error: { code: 'HTTP_ERROR', message: error.message } }, error.status)
+      const code = error.message ? 'HTTP_ERROR' : 'HTTP_ERROR'
+      return c.json({ error: { code, message: error.message } }, error.status)
     }
     console.error('[server] unhandled request error', error)
     return c.json({ error: { code: 'INTERNAL_ERROR', message: 'Internal server error' } }, 500)
   })
 
   app.use('/api/*', localeMiddleware)
-  app.get('/api/health', (c) => c.json({ ok: true, app: 'key-opportunities', ...(process.env.QA_RUN_ID ? { qaRunId: process.env.QA_RUN_ID } : {}) }))
+  // When registerPublicRoutes is provided, health/dashboard are registered there with DB access.
+  // Without it (e.g. platform tests), /api/health returns degraded (no database available).
+  if (!options.registerPublicRoutes) {
+    app.get('/api/health', (c) =>
+      c.json({ status: 'degraded', batchId: null, refreshedAt: null, refreshIntervalMs: 300000 })
+    )
+  }
   options.registerPublicRoutes?.(app)
   if (options.protect) app.use('/api/*', options.protect)
   options.registerProtectedRoutes?.(app)

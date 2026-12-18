@@ -8,7 +8,11 @@ test('platform serves a real HTTP API and keeps unknown API paths out of the SPA
   await withHttpServer(createApp(), async (url) => {
     const health = await fetch(`${url}/api/health`)
     assert.equal(health.status, 200)
-    assert.deepEqual(await health.json(), { ok: true, app: 'key-opportunities' })
+    const healthBody = await health.json()
+    assert.equal(healthBody.status, 'degraded')
+    assert.equal(healthBody.batchId, null)
+    assert.equal(healthBody.refreshedAt, null)
+    assert.equal(healthBody.refreshIntervalMs, 300000)
 
     const missing = await fetch(`${url}/api/missing`)
     assert.equal(missing.status, 404)

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "implementation:3",
+  "receiptType": "implementation-report",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "implementation",
+  "inputRevision": 2,
+  "stateVersion": 3,
+  "outcome": "passed",
+  "contentHash": "sha256:9f42c3ac28bda3d6645d3740908deac216a2c21404d96838513929b6acaa93b2",
+  "createdAt": "2026-12-18T03:55:13.623Z",
+  "timing": {
+    "startedAt": "2026-12-18T03:38:46.210Z",
+    "completedAt": "2026-12-18T03:55:13.623Z",
+    "durationMs": 987413
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000041/implementation-report.md",
+      "bytes": 8599,
+      "sha256": "sha256:93c2453d13e15cfd8ea3e758e10111e565871797f61fc1a57f2c0e8d061779dd",
+      "title": "开发实现报告"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "typecheck:server",
+      "status": "passed"
+    },
+    {
+      "checkId": "test-dashboard",
+      "status": "passed"
+    },
+    {
+      "checkId": "test-dbkit",
+      "status": "passed"
+    },
+    {
+      "checkId": "test-platform",
+      "status": "environment-blocked"
+    },
+    {
+      "checkId": "typecheck:client",
+      "status": "passed"
+    },
+    {
+      "checkId": "build:client",
+      "status": "passed"
+    },
+    {
+      "checkId": "implementation:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "plan",
+        "sha256": "sha256:b196b53f6c96942d47aa26c98f527a4d10df02f8daf10f03df5e76776d556e09",
+        "path": ".expert-team\\work-items\\wi-t1000041\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}
