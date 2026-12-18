@@ -2,14 +2,44 @@
   "schemaVersion": 2,
   "specId": "general-application-development-spec",
   "specRevision": 16,
-  "state": "requirements_ready",
-  "revision": 1,
+  "state": "design_ready",
+  "revision": 2,
   "completedActions": [
-    "requirements"
+    "requirements",
+    "design"
   ],
   "blockers": [],
   "scenarioId": "feature",
   "graphRevision": 5,
   "graphHash": "sha256:42bd6d37da9094899648e92d79bc2e77cd7eb268c0c1fe51a881c97cce967f3b",
-  "updatedAt": "2026-12-18T02:20:09.714Z"
+  "updatedAt": "2026-12-18T02:29:35.294Z",
+  "applicationProfile": {
+    "schemaVersion": 1,
+    "applicationType": "fullstack-complex",
+    "source": {
+      "artifactPath": "docs/wi-t1000040/requirements.md",
+      "sha256": "sha256:5ff720e1c8cb6b7a14d56a08bc138afe1510b191f5c1feafa6c8fb200062f7e9"
+    },
+    "reason": "任务明确要求后端设计与ER图、数据库表/字段设计；规则1中'本空间所有成员'为动态工作空间成员列表，需外部集成；数据源为本地D:\\路径下的Excel文件与项目文件夹，浏览器前端无法直接读取指定本地路径；风险事项需持久化保存并刷新后读回。需求无明确证据排除服务端能力，存在外部集成与本地文件系统访问需求，属于fullstack-complex。",
+    "evidence": {
+      "supporting": [
+        "任务描述第3点明确要求：后端设计，进行ER图与数据库表、字段、属性值设计",
+        "规则1：筛选包括'本空间所有成员'的项目——'本空间所有成员'指当前工作空间的成员列表，为动态值，需与工作空间系统集成获取",
+        "数据来源DS-1：本地文件夹 D:\\【04】2027年管理例行事项\\2026年12月重点跟进项目，需后端文件系统访问",
+        "数据来源DS-2：《FDE客户名单盘点.xlsx》，需后端解析Excel文件",
+        "AC-02：风险事项编辑保存后刷新或重新加载页面仍可读回，需持久化存储"
+      ],
+      "excluding": [
+        "需求未明确要求用户认证/权限体系",
+        "需求未明确要求跨设备或跨用户数据同步",
+        "需求未明确要求后台定时任务"
+      ],
+      "unresolved": [
+        "本地Excel/文件夹的具体读取机制（文件上传 vs 后端文件系统读取）待设计阶段细化",
+        "工作空间成员列表的获取接口与权限上下文待设计阶段确认"
+      ]
+    },
+    "decidedAt": "2026-12-18T02:25:07.521Z",
+    "sha256": "sha256:df9c286553ddd348d7afa12e2942e1ec5036b140a4fa4446c4f8ca1ca9950653"
+  }
 }

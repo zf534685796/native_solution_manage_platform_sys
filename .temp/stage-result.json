@@ -1,0 +1,27 @@
+{
+  "mode": "design",
+  "decision": "ready",
+  "artifacts": [
+    {"path": "docs/wi-t1000040/architecture-baseline.md", "role": "primary"},
+    {"path": "docs/wi-t1000040/technical-contract.md", "role": "supporting"}
+  ],
+  "status": "completed",
+  "verification": [
+    {"checkId": "architecture-baseline:exists", "status": "passed"},
+    {"checkId": "technical-contract:exists", "status": "passed"},
+    {"checkId": "system-design:markers", "status": "passed"}
+  ],
+  "evidence": [
+    "docs/wi-t1000040/architecture-baseline.md 已生成，包含整体方案、模块边界、UI基线、ER图、数据库表设计",
+    "docs/wi-t1000040/technical-contract.md 已生成，包含4个API端点契约和ID对照表",
+    "CommonApp dbkit 评估完成，因README.md大小写冲突降级为项目内better-sqlite3",
+    "系统设计标记 system-design:scope 和 system-design:architecture-boundaries 已放置"
+  ],
+  "openQuestions": [
+    "工作空间成员列表的具体获取接口与权限上下文待实现阶段确认",
+    "本地Excel/文件夹的具体读取路径配置方式待实现阶段确认"
+  ],
+  "residualRisks": [
+    "CommonApp dbkit 因仓库 README.md 大小写冲突降级为项目内 better-sqlite3，后续工作区冲突解决后可迁移回 dbkit"
+  ]
+}

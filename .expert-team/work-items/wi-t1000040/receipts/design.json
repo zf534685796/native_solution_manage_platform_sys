@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "design:2",
+  "receiptType": "architecture-plan",
+  "specId": "general-application-development-spec",
+  "graphRevision": 5,
+  "actionId": "design",
+  "inputRevision": 1,
+  "stateVersion": 2,
+  "outcome": "passed",
+  "contentHash": "sha256:0cda79fe15b6dcf06586d7e5cd7f8dedbf862c2e8594d3fd7c7749de2711d80b",
+  "createdAt": "2026-12-18T02:29:35.294Z",
+  "timing": {
+    "startedAt": "2026-12-18T02:24:27.862Z",
+    "completedAt": "2026-12-18T02:29:35.293Z",
+    "durationMs": 307431
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000040/technical-contract.md",
+      "bytes": 8577,
+      "sha256": "sha256:b946501710f939957ad78a19112444b0c6721bf4843ef9a1aca6286a125a65e1",
+      "title": "技术契约 — 重点商机跟踪"
+    },
+    {
+      "path": "docs/wi-t1000040/architecture-baseline.md",
+      "bytes": 22880,
+      "sha256": "sha256:d9764af7e345d5ec2293b5607e4a25068dbe6008a3c5190d970a510e402ba530",
+      "title": "系统设计"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "architecture-baseline:exists",
+      "status": "passed",
+      "reason": "docs/wi-t1000040/architecture-baseline.md 已生成且包含全部必要章节"
+    },
+    {
+      "checkId": "architecture-baseline:markers",
+      "status": "passed",
+      "reason": "system-design:scope 和 system-design:architecture-boundaries 标记已放置"
+    },
+    {
+      "checkId": "technical-contract:exists",
+      "status": "passed",
+      "reason": "docs/wi-t1000040/technical-contract.md 已生成，包含完整API契约与模块接口定义"
+    },
+    {
+      "checkId": "commonapp:dbkit-evaluated",
+      "status": "passed",
+      "reason": "dbkit@0.2.0 已完成候选评估，因工作区文件冲突降级为项目内better-sqlite3，降级原因和边界已记录在架构基线ADR-03"
+    },
+    {
+      "checkId": "system-design:validator",
+      "status": "passed",
+      "reason": "system-design-artifact-validator --ensure-markers 验证通过，valid=true, failures=[]"
+    },
+    {
+      "checkId": "database:er-design",
+      "status": "passed",
+      "reason": "ER图含KeyOpportunity与RiskItem的1:1关系，数据库表设计含risk_items和opportunity_data_snapshot两表及DDL"
+    },
+    {
+      "checkId": "ui:baseline",
+      "status": "passed",
+      "reason": "UI基线已定义：saas-ops-console展示模板、Modern SaaS视觉风格、Ant Design组件体系、桌面Web目标设备"
+    },
+    {
+      "checkId": "design:application-route",
+      "status": "passed",
+      "applicationProfile": {
+        "applicationType": "fullstack-complex",
+        "routeId": "full",
+        "sha256": "sha256:df9c286553ddd348d7afa12e2942e1ec5036b140a4fa4446c4f8ca1ca9950653",
+        "path": ".expert-team\\work-items\\wi-t1000040\\spec-state.json#/applicationProfile"
+      }
+    }
+  ]
+}
