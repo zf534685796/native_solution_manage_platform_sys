@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "actionId": "app-build",
+  "status": "passed",
+  "evaluatorId": "artifact.validation",
+  "evaluatorVersion": 1,
+  "sourceReceiptId": "app-build:2",
+  "sourceArtifactSha256": "sha256:60b075cefc5fc7b5054ba5f21f5957ec422a152d2b18c5a209c5a3250e098452",
+  "validator": "tools/development-handoff-validator.mjs",
+  "evaluatedAt": "2026-12-21T12:48:02.620Z"
+}
