@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "cosmic-requirements",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:dca1501332e6c3d0bae4f2cb2dcec1891ade74e96f9f28cae32a73dcde43c76c",
+  "createdAt": "2026-12-21T07:56:31.563Z",
+  "timing": {
+    "startedAt": "2026-12-21T07:49:11.207Z",
+    "completedAt": "2026-12-21T07:56:31.563Z",
+    "durationMs": 440356
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000057/requirements.md",
+      "bytes": 54554,
+      "sha256": "sha256:b767cae466623748e040097a1076c937313ab6f7c10ae93bb7443199eb713118",
+      "title": "需求规格说明书 — 重点商机跟踪"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "requirements:artifact-created",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:field-coverage",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:er-design",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:agent-import-rules",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:chart-definitions",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:refresh-mechanism",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:acceptance-criteria",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:review-issues-resolved",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:clarification",
+      "status": "passed",
+      "readiness": {
+        "mode": "document",
+        "semanticHash": "sha256:b767cae466623748e040097a1076c937313ab6f7c10ae93bb7443199eb713118",
+        "revision": 1
+      }
+    }
+  ]
+}
