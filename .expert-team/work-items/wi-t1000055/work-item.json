@@ -1,0 +1,16 @@
+{
+  "workItemId": "wi-t1000055",
+  "applicationId": "application",
+  "applicationBaseline": {
+    "revision": 0,
+    "snapshotHash": null
+  },
+  "workItemType": "initial-build",
+  "title": "任务1：清空现有https://github.com/zf534685796/native_solution_manage_platform_sys 中的源代码，接下来会重新设计与开发新的代码。\n\n任务1：清空现有https://github.com/zf534685796/native_solution_manage_platform_sys 中的源代码，接下来会重新设计与开发新的代码。\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"40340952597942272\",\"issueCode\":\"T1000055\",\"issueTaskId\":\"40340952627302400\",\"roundKey\":\"40340952614719488\",\"issueRevision\":3,\"title\":\"任务1：清空现有https://github.com/zf534685796/native_solution_manage_platform_sys 中的源代码，接下来会重新设计与开发新的代码。\",\"description\":\"任务1：清空现有https://github.com/zf534685796/native_solution_manage_platform_sys 中的源代码，接下来会重新设计与开发新的代码。\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"cosmic-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "request": "任务1：清空现有https://github.com/zf534685796/native_solution_manage_platform_sys 中的源代码，接下来会重新设计与开发新的代码。\n\n任务1：清空现有https://github.com/zf534685796/native_solution_manage_platform_sys 中的源代码，接下来会重新设计与开发新的代码。\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"40340952597942272\",\"issueCode\":\"T1000055\",\"issueTaskId\":\"40340952627302400\",\"roundKey\":\"40340952614719488\",\"issueRevision\":3,\"title\":\"任务1：清空现有https://github.com/zf534685796/native_solution_manage_platform_sys 中的源代码，接下来会重新设计与开发新的代码。\",\"description\":\"任务1：清空现有https://github.com/zf534685796/native_solution_manage_platform_sys 中的源代码，接下来会重新设计与开发新的代码。\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"cosmic-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "issueId": "40340952597942272",
+  "status": "active",
+  "specId": "cosmic-development-spec",
+  "revision": 0,
+  "createdAt": "2026-12-21T07:41:19.779Z"
+}

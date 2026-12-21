@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "cosmic-requirements",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:0993296dd57f7a95f73a0d16903da683032ae3510ba551a919b785963c5c2bc0",
+  "createdAt": "2026-12-21T07:42:54.572Z",
+  "timing": {
+    "startedAt": "2026-12-21T07:41:20.632Z",
+    "completedAt": "2026-12-21T07:42:54.572Z",
+    "durationMs": 93940
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000055/requirements.md",
+      "bytes": 6974,
+      "sha256": "sha256:817e101ff19d1a3d545febd8ffeb9ae768bc916ec342bdabb673e6770a7d3713",
+      "title": "需求文档：清空现有仓库源代码"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "artifact:requirements.md-exists",
+      "status": "passed"
+    },
+    {
+      "checkId": "artifact:requirements.md-content-complete",
+      "status": "passed"
+    },
+    {
+      "checkId": "repository:state-verified",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:clarification",
+      "status": "passed",
+      "readiness": {
+        "mode": "document",
+        "semanticHash": "sha256:817e101ff19d1a3d545febd8ffeb9ae768bc916ec342bdabb673e6770a7d3713",
+        "revision": 1
+      }
+    }
+  ]
+}
