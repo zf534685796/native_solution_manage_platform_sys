@@ -1,0 +1,16 @@
+{
+  "workItemId": "wi-t1000056",
+  "applicationId": "application",
+  "applicationBaseline": {
+    "revision": 0,
+    "snapshotHash": null
+  },
+  "workItemType": "initial-build",
+  "title": "任务2：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\n\n任务2：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\n（1）系统源代码可放在https://github.com/zf534685796/native_solution_manage_platform_sys下，禁止将源代码保存在本地 D:\\native_solution_manage_platform_sys中，必须统一保存到github中。\n（2）设计成一个前端、后端分离的B/S应用系统，结合苍穹平台的能力进行定制开发。应用模块路径为：“灵基演示云——原生平台方案组综合管理平台“\n（3）支持url访问，应用成功开发后，帮忙设计一个可对外访问的https\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"40342504159084544\",\"issueCode\":\"T1000056\",\"issueTaskId\":\"40342504226193408\",\"roundKey\":\"40342504201027584\",\"issueRevision\":3,\"title\":\"任务2：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\",\"description\":\"任务2：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\\n（1）系统源代码可放在https://github.com/zf534685796/native_solution_manage_platform_sys下，禁止将源代码保存在本地 D:\\\\native_solution_manage_platform_sys中，必须统一保存到github中。\\n（2）设计成一个前端、后端分离的B/S应用系统，结合苍穹平台的能力进行定制开发。应用模块路径为：“灵基演示云——原生平台方案组综合管理平台“\\n（3）支持url访问，应用成功开发后，帮忙设计一个可对外访问的https\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"cosmic-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "request": "任务2：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\n\n任务2：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\n（1）系统源代码可放在https://github.com/zf534685796/native_solution_manage_platform_sys下，禁止将源代码保存在本地 D:\\native_solution_manage_platform_sys中，必须统一保存到github中。\n（2）设计成一个前端、后端分离的B/S应用系统，结合苍穹平台的能力进行定制开发。应用模块路径为：“灵基演示云——原生平台方案组综合管理平台“\n（3）支持url访问，应用成功开发后，帮忙设计一个可对外访问的https\n\n本阶段任务输入已按任务版本 3 冻结；后续任务编辑不改变本阶段依据。\n\n{\"schemaVersion\":1,\"issueId\":\"40342504159084544\",\"issueCode\":\"T1000056\",\"issueTaskId\":\"40342504226193408\",\"roundKey\":\"40342504201027584\",\"issueRevision\":3,\"title\":\"任务2：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\",\"description\":\"任务2：创建一个B/S架构的应用系统：原生平台方案组综合管理平台\\n（1）系统源代码可放在https://github.com/zf534685796/native_solution_manage_platform_sys下，禁止将源代码保存在本地 D:\\\\native_solution_manage_platform_sys中，必须统一保存到github中。\\n（2）设计成一个前端、后端分离的B/S应用系统，结合苍穹平台的能力进行定制开发。应用模块路径为：“灵基演示云——原生平台方案组综合管理平台“\\n（3）支持url访问，应用成功开发后，帮忙设计一个可对外访问的https\",\"priority\":\"normal\",\"kind\":\"feature\",\"expertTeamId\":\"cosmic-development\",\"workDescription\":\"requirements\",\"attachments\":[]}",
+  "issueId": "40342504159084544",
+  "status": "active",
+  "specId": "cosmic-development-spec",
+  "revision": 0,
+  "createdAt": "2026-12-21T07:47:06.297Z"
+}

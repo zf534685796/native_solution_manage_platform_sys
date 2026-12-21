@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "cosmic-requirements",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:73ef73ff0133563e01eb849cccda74752759a1f74915f1fcc67d4336f00fcf02",
+  "createdAt": "2026-12-21T07:50:56.111Z",
+  "timing": {
+    "startedAt": "2026-12-21T07:47:07.520Z",
+    "completedAt": "2026-12-21T07:50:56.111Z",
+    "durationMs": 228591
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000056/requirements.md",
+      "bytes": 19399,
+      "sha256": "sha256:01ddd70ba5f1cdc868618591dc78356ca8f63444990db1523a6a81216770f352",
+      "title": "原生平台方案组综合管理平台 — 需求文档"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "requirements:artifact-created",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:scope-confirmed",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:business-objects-defined",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:acceptance-criteria-defined",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:development-sequence-defined",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:clarification",
+      "status": "passed",
+      "readiness": {
+        "mode": "document",
+        "semanticHash": "sha256:01ddd70ba5f1cdc868618591dc78356ca8f63444990db1523a6a81216770f352",
+        "revision": 1
+      }
+    }
+  ]
+}
