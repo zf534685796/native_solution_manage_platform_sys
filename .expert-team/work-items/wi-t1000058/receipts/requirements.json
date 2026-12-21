@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "cosmic-requirements",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:192bf0f4b870985174002b7a7743c9ebcd9a16d6aecfbdfcade60e691e82c612",
+  "createdAt": "2026-12-21T12:50:43.124Z",
+  "timing": {
+    "startedAt": "2026-12-21T12:26:52.050Z",
+    "completedAt": "2026-12-21T12:50:43.124Z",
+    "durationMs": 1431074
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000058/requirements.md",
+      "bytes": 18803,
+      "sha256": "sha256:36be2bb36c9ca5a6f3a6917ee1bdd960fc602a119c8e1895296d714af9af77c6",
+      "title": "团队周报进展与计划 — 需求规格"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "field-coverage",
+      "status": "passed"
+    },
+    {
+      "checkId": "frontend-sample-alignment",
+      "status": "passed"
+    },
+    {
+      "checkId": "backend-er-design",
+      "status": "passed"
+    },
+    {
+      "checkId": "refresh-mechanism",
+      "status": "passed"
+    },
+    {
+      "checkId": "agent-flow-completeness",
+      "status": "passed"
+    },
+    {
+      "checkId": "acceptance-observable",
+      "status": "passed"
+    },
+    {
+      "checkId": "scope-no-overexpansion",
+      "status": "passed"
+    },
+    {
+      "checkId": "requirements:clarification",
+      "status": "passed",
+      "readiness": {
+        "mode": "document",
+        "semanticHash": "sha256:36be2bb36c9ca5a6f3a6917ee1bdd960fc602a119c8e1895296d714af9af77c6",
+        "revision": 1
+      }
+    }
+  ]
+}
