@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "requirements:1",
+  "receiptType": "cosmic-requirements",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "requirements",
+  "inputRevision": 0,
+  "stateVersion": 1,
+  "outcome": "passed",
+  "contentHash": "sha256:0f3d28a1648373c5f014cf1be0773f90b9b250edd12c0cfdb3bb0db5064426e9",
+  "createdAt": "2026-12-21T12:30:28.645Z",
+  "timing": {
+    "startedAt": "2026-12-21T12:27:48.387Z",
+    "completedAt": "2026-12-21T12:30:28.644Z",
+    "durationMs": 160257
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000059/requirements.md",
+      "bytes": 17730,
+      "sha256": "sha256:7917f61bdceda1555ddbd0fe43f1210acb773e4b8e01bed004a5c421a284d645",
+      "title": "需求规格说明书 — 任务5：整合到统一的页面上"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "requirements:clarification",
+      "status": "passed",
+      "readiness": {
+        "mode": "document",
+        "semanticHash": "sha256:7917f61bdceda1555ddbd0fe43f1210acb773e4b8e01bed004a5c421a284d645",
+        "revision": 1
+      }
+    }
+  ]
+}
