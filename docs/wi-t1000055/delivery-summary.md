@@ -70,7 +70,7 @@
     "appName": "原生解决方案管理平台系统"
   },
   "forms": [],
-  "baseUrl": null,
+  "baseUrl": "http://localhost",
   "accountId": null,
   "previewUrls": [],
   "notes": "本任务为仓库源代码清空操作，不涉及苍穹表单、插件或前端页面的开发与测试，无需测试环境。",

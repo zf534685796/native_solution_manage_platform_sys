@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "acceptanceId": "AC-1",
+      "status": "passed",
+      "expected": "main 分支仅包含 README.md 等基础文件，无业务源代码",
+      "actual": "git ls-tree -r --name-only origin/main 仅返回 README.md，无业务源代码",
+      "evidence": "git ls-tree -r --name-only origin/main → README.md（1 个文件）"
+    },
+    {
+      "acceptanceId": "AC-2",
+      "status": "blocked",
+      "expected": "各分支业务源代码（backend/、frontend/、src/、data/、dist/ 等）已被移除",
+      "actual": "当前工作分支 T1000055 和 main 已干净，仅含 .expert-team/、docs/、README.md；但 9 个历史任务分支仍含大量业务源代码：T1000039（13,842 文件）、T1000040（75 文件）、T1000041（2,667 文件）、T1000042（25,276 文件）、T1000047（47 文件）、T1000049（33,224 文件）、T1000050（含 backend/、frontend/、data/、tests/ 等）、T1000051（4,639 文件）",
+      "action": "历史分支因被其他任务 worktree 占用且 Git 对象库只读，无法在本任务克隆中删除或清空，需在仓库治理层面处理",
+      "evidence": "git ls-tree 抽样：T1000039=13842 文件、T1000040=75 文件、T1000049=33224 文件、T1000051=4639 文件；T1000050 含 backend/src/app.ts、frontend/App.tsx、data/key-opportunity.db 等业务源代码"
+    },
+    {
+      "acceptanceId": "AC-3",
+      "status": "passed",
+      "expected": ".expert-team/ 目录下各工作项台账与回执完整保留",
+      "actual": "当前分支 .expert-team/work-items/wi-t1000055/ 包含 12 个文件（台账、回执、事务记录、语义评估等），完整保留",
+      "evidence": "git ls-tree -r --name-only HEAD | grep .expert-team → 12 个文件（domain-selection.json, execution-scope.json, model-snapshot.json, pack-info.json, receipts/app-build.json, receipts/requirements.json, semantic-evaluations/app-build.json, spec-state.json, stage-timings.json, transactions/app-build-2.committed.json, transactions/requirements-1.committed.json, work-item.json）"
+    },
+    {
+      "acceptanceId": "AC-4",
+      "status": "passed",
+      "expected": ".git 与 README.md 完好，仓库基础设施完好，Git 历史可追溯",
+      "actual": "Git 历史可通过 git log --oneline --all 追溯（含 requirements/app-build/verification/implementation/design 等提交记录）；README.md 已更新为干净基线说明（含项目名称、状态说明、仓库结构、后续计划）",
+      "evidence": "git log --oneline --all 显示完整提交历史；README.md 内容为 23 行干净基线说明文档"
+    },
+    {
+      "acceptanceId": "AC-5",
+      "status": "passed",
+      "expected": "可在干净基线上无冲突地初始化新代码结构",
+      "actual": "当前分支 T1000055 无任何业务源代码，仅含 .expert-team/、docs/、README.md 共 16 个基础设施文件，可直接初始化新代码结构",
+      "evidence": "git ls-files → 16 个文件，全部为 .expert-team/、docs/ 或 README.md，无 backend/、frontend/、src/、data/、dist/ 等业务目录"
+    }
+  ],
+  "environment": {
+    "baseUrl": null,
+    "required": false,
+    "reason": "本任务为仓库源代码清空操作，不涉及苍穹表单、插件或前端页面的开发与测试，无需测试环境。验收通过 Git 命令核实仓库文件状态完成。"
+  },
+  "summary": {
+    "overall": "部分通过：当前工作分支 T1000055 和 main 已处于干净基线状态，仓库基础设施（.expert-team/、README.md、Git 历史）完好，可直接作为新代码开发的起点。但 9 个历史任务分支仍含大量业务源代码，因 worktree 占用和 Git 对象库只读权限无法在本任务中清除，需在仓库治理层面处理。",
+    "passed": ["AC-1", "AC-3", "AC-4", "AC-5"],
+    "blocked": ["AC-2"],
+    "notes": "本任务为仓库源代码清空操作，不涉及苍穹表单、插件或前端页面的开发与测试，无需测试环境。AC-2 受阻原因是历史分支被其他任务 worktree 占用且 Git 对象库为只读配置，属环境限制而非代码缺陷。"
+  }
+}
