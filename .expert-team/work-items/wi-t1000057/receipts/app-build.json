@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "app-build:2",
+  "receiptType": "cosmic-app-build",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "app-build",
+  "inputRevision": 1,
+  "stateVersion": 2,
+  "outcome": "passed",
+  "contentHash": "sha256:e7a3d8d9eed363e8b1941cd49b8671ef59ad1364a989bc09489c9698f9e644b8",
+  "createdAt": "2026-12-22T02:47:01.810Z",
+  "timing": {
+    "startedAt": "2026-12-22T02:13:01.943Z",
+    "completedAt": "2026-12-22T02:47:01.809Z",
+    "durationMs": 2039866
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000057/delivery-summary.md",
+      "bytes": 14736,
+      "sha256": "sha256:5f0f2b73358236cd9ab86469479d6615eba9fef33f1d116818949a0642957645",
+      "title": "原生平台方案组综合管理平台 — 开发摘要"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "app-build:completion",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "schemaVersion": "cosmic-test-environment/v1",
+  "baseUrl": "https://pocshow.kingdee.com/aipaas",
+  "accountId": "2560567111776736256",
+  "source": "app-build verified target",
+  "application": {
+    "appRoot": "D:\\native_solution_manage_platform_sys\\.lingee-multi-repo\\tasks\\wi-t1000057\\repos\\repo_6ab1e874b3735342\\app\\kdtest_dnsgmp",
+    "appCode": "kdtest_dnsgmp",
+    "appName": "原生平台方案组综合管理平台",
+    "appId": "6=9KWF98EGOW"
+  },
+  "forms": [
+    {
+      "formNumber": "kdtest_ai_scenario",
+      "formId": "6=9R0YII7LF/",
+      "formName": "AI应用场景"
+    },
+    {
+      "formNumber": "kdtest_opp_status",
+      "formId": "6=9R1FHY84=7",
+      "formName": "商机状态"
+    }
+  ],
+  "summarySha256": "sha256:5f0f2b73358236cd9ab86469479d6615eba9fef33f1d116818949a0642957645",
+  "environmentFile": "app/kdtest_dnsgmp/_runtime/test-environment.json",
+  "summary": "已完成重点商机跟踪的数据模型创建：在kdtest_dnsgmp应用下创建了3张苍穹表单——AI应用场景基础资料(kdtest_ai_scenario，含场景名称/别名列表/Excel来源列名/排序号，列表已配置)、商机状态基础资料(kdtest_opp_status，含状态名称/Excel原始状态值/排序号，列表已配置)和重点商机记录单据(kdtest_key_opportunity，含11个业务字段和AI场景关联分录)。重点商机记录通过BasedataField引用两张字典表实现状态关联(一对多)和AI场景关联(多对多)，UI含3个分区和1个页签。待完成：主表列表列/搜索/过滤配置(因表单retained状态和Python环境不可用受阻)、字段属性(风险事项长度限制/数据来源默认值/实体表名)、Tab2散点图+柱状图、Tab3火山图、Agent自动录入、5分钟定时刷新。",
+  "notes": [
+    "环境阻塞：Python运行环境不可用(python.exe缺失)，无法执行CLI脚本(configure_list.py/cosmic_api.py)配置列表列和属性",
+    "表单状态阻塞：重点商机记录(kdtest_key_opportunity)因model.create列表验证LIST_REFERENCE_PROPERTY_UNRESOLVED处于retained状态，cosmic_build写入命令返回FORM_TARGET_CONFIRMATION_REQUIRED",
+    "需求待决项P-001已解决：用户选择kdtest_dnsgmp应用",
+    "需求待决项P-002(FDE客户名单盘点.xlsx)仍未解决：Agent自动录入功能依赖此文件"
+  ],
+  "deliveryScope": {
+    "completed": [
+      {
+        "itemId": "F-1be2a0e0caa0"
+      },
+      {
+        "itemId": "F-65cdca104fd4"
+      },
+      {
+        "itemId": "F-4d0606c34fa2"
+      },
+      {
+        "itemId": "F-c0fd4cfc5364"
+      },
+      {
+        "itemId": "F-c60169b338ed"
+      },
+      {
+        "itemId": "F-247b2961e7b1"
+      },
+      {
+        "itemId": "F-e12b9d5310ad"
+      },
+      {
+        "itemId": "F-736b59ffbfa5"
+      },
+      {
+        "itemId": "F-43dc56ab3936"
+      },
+      {
+        "itemId": "F-c8a65247a995"
+      },
+      {
+        "itemId": "F-9852ebdee354"
+      },
+      {
+        "itemId": "F-c5c705a661c8"
+      },
+      {
+        "itemId": "F-0b9dddae3356"
+      },
+      {
+        "itemId": "F-5360be81a8c6"
+      }
+    ],
+    "remaining": [
+      {
+        "itemId": "F-5cf8be28ee37",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-425af90aa946",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-03326ebb7215",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-affe22ec1efe",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-5118e8fa050d",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-b58cf2d231b3",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-ece655928a63",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-8bc30087c061",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-c9b4ed200884",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-73c4813e4d36",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-b42afa9b7a7e",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-0ee20b3b7d68",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-b486a263e317",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-576debc5cfb3",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-acdd6c9d4938",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-90494e67d02a",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-2cff12aeafff",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-3b1ac2926ad5",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-ba9898b8ce6f",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-ac672d2e9092",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-e733b6d5886d",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-79630e367e39",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-400e7ebc23e3",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-528c85597bca",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-d96c5e0397a2",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-aa3451ed6181",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-ec50b85e2a19",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-821c9df2726f",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-53aaa7fd8f97",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-e9d463383bb3",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-7147dde7083e",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-b837dba2cc4d",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-5a46a6c9a8a3",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-96c0dd768232",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-4ec81fb6a395",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-18dd7f16d7e6",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-0d0bbdd01331",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-fd500fc96937",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-516c55adc3bd",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-9c2e2de1b43d",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-44579f09b9b1",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-c5e12f27a258",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-63ff64a7ad1d",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-ac7f45906660",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-ce3bf52e9a44",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-441df2690d69",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-02eb847ab486",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "F-8071224a8154",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "FR-001",
+        "reason": "主表列表列(11列)、快捷搜索和常用过滤未配置。model.create创建时列表验证返回LIST_REFERENCE_PROPERTY_UNRESOLVED(状态列displayProperty无法解析)，表单处于retained状态，cosmic_build写入命令返回FORM_TARGET_CONFIRMATION_REQUIRED。Python环境不可用导致无法通过CLI脚本(configure_list.py)配置列表。",
+        "category": "environment"
+      },
+      {
+        "itemId": "FR-002",
+        "reason": "列表卡片配置和操作按钮(新增/编辑/删除/查询/查看详情/Agent录入/风险事项编辑)未配置。因表单处于retained状态无法执行workspace.configureListCard和property.configure。",
+        "category": "environment"
+      },
+      {
+        "itemId": "FR-003",
+        "reason": "风险事项maxLength=200限制未配置，因表单处于retained状态无法执行property.configure setProperties。",
+        "category": "environment"
+      },
+      {
+        "itemId": "FR-004",
+        "reason": "Agent自动录入功能需要Java插件实现本地Excel文件读取、筛选和导入。依赖待决项P-002(FDE客户名单盘点.xlsx文件不可访问)。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-005",
+        "reason": "Agent筛选规则(指定人员+本空间成员+目录下所有项目取并集去重)需要Java插件实现。依赖P-002和P-004待决项。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-006",
+        "reason": "Agent录入时不覆盖风险事项的保护逻辑需要Java插件实现。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-007",
+        "reason": "AI场景相似名称合并需要Java插件或KingScript规则实现。AI场景字典已含alias_names字段用于存储别名。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-008",
+        "reason": "主表列表查询字段(客户名称/机构名称/项目名称/当前状态/AI应用场景/总部FDE负责人)未配置。两张基础资料的列表过滤已配置完成。",
+        "category": "environment"
+      },
+      {
+        "itemId": "FR-009",
+        "reason": "导出商机列表为Excel功能未配置，依赖列表配置完成。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-010",
+        "reason": "Tab2上半部分散点图未实现，需要动态表单或报表页面。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-011",
+        "reason": "Tab2下半部分柱状图未实现，需要动态表单或报表页面。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-012",
+        "reason": "散点图横轴(状态维度)、纵轴(每个点代表项目)、点标注(客户名称)未实现。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-013",
+        "reason": "柱状图横轴(状态维度)、纵轴(项目数量)未实现。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-014",
+        "reason": "Tab3火山图未实现，需要动态表单或报表页面。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-015",
+        "reason": "火山图横轴(Agent/智能体名称)、纵轴(出现次数)未实现。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-016",
+        "reason": "火山图对不同Agent/智能体分别统计计算未实现。数据模型已支持通过AI场景关联分录动态COUNT。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-017",
+        "reason": "3个Tab页签每5分钟自动刷新未实现，依赖Tab2和Tab3图表页面完成。",
+        "category": "implementation"
+      },
+      {
+        "itemId": "FR-018",
+        "reason": "手动刷新功能未实现，依赖Tab2和Tab3图表页面完成。",
+        "category": "implementation"
+      }
+    ],
+    "evidence": [
+      "kdtest_ai_scenario: AI应用场景基础资料已创建(formId=6=9R0YII7LF/)，含场景名称(必填)/别名列表/Excel来源列名/排序号字段，列表列/快捷搜索/常用过滤已配置并验证通过",
+      "kdtest_opp_status: 商机状态基础资料已创建(formId=6=9R1FHY84=7)，含状态名称(必填)/Excel原始状态值/排序号字段，列表列/快捷搜索/常用过滤已配置并验证通过",
+      "kdtest_key_opportunity: 重点商机记录单据已创建(formId=6=9R1PC6MK=3)，含客户名称(必填)/机构名称(必填)/项目名称(必填)/预算金额范围/机构销售对接人/机构FDE对接人/总部FDE负责人/当前状态(引用商机状态字典)/状态名称(带出)/风险事项/数据来源(下拉:手工录入/Agent录入)共11个业务字段",
+      "kdtest_scenario_link: AI场景关联分录已创建，含AI应用场景(引用AI场景字典)和场景名称(带出)字段，实现商机记录与AI场景的多对多关系",
+      "UI布局: 重点商机记录含3个分区(基本信息/对接人信息/风险与来源)和1个AI应用场景页签，字段已布置到对应分区",
+      "实体关系: 主表通过BasedataField引用商机状态字典(含status_name带出映射)，AI场景关联分录通过BasedataField引用AI应用场景字典(含scenario_name带出映射)"
+    ]
+  },
+  "requirementsBaseline": {
+    "path": "requirements.md",
+    "sha256": "sha256:b767cae466623748e040097a1076c937313ab6f7c10ae93bb7443199eb713118",
+    "revision": 1,
+    "semanticHash": "sha256:8efba1f749c002af1e03cdfc0a852210587d9397dba3553ffc96fa55dba48ad8",
+    "itemHashes": {
+      "1": "sha256:c4a49f7c6c1a5815891c745ffdf49db238da200dbc289acb4c2258f33c004161",
+      "2": "sha256:3302ad0bdd05a4a4cd974fe8ef97ce12554ed98e896ca6843976d61de09a176d",
+      "3": "sha256:dd8dced34553318bb49a5ff59bedbd1f15577a4234a49c0a90ee9b1471fa52e3",
+      "4": "sha256:ccc17178c1e05c78d5bb5fc2c7793d449b17b1e7615af8ccc85e5f4e8c4d0252",
+      "5": "sha256:e5480bf4da42eba5fd53b91963511fff4408435ff19f30e76a12c1336e41f678",
+      "6": "sha256:d248c30fe42259510c6cb6944ef2d840bec26654e6eed6133f3e7fa8cb688c3c",
+      "7": "sha256:1de12c65bc9be21b5bf00e087558ef22290b42ffe4a2a977168bc742ae58673a",
+      "F-5cf8be28ee37": "sha256:ea1fb809489b0f0496756ad13172855fc1368bf06cf7a49803ea830a51f083e1",
+      "F-1be2a0e0caa0": "sha256:1bb2b61691c70444ae5af00c4300174573e91cf06d03346f0129940168f8072d",
+      "F-65cdca104fd4": "sha256:826c657934d4d94fbff451593431d78b5a610d7791a77c95c48e76d17e10149d",
+      "F-4d0606c34fa2": "sha256:5ad0a833ab3c0cca6505a6c343208a0f91d4e76f5b34d32dd9750f4ae56e3a86",
+      "F-c0fd4cfc5364": "sha256:c556d9ab7e19a9c8e15e9a5e34f595ac4ed7efb4a3a411a21681a9a70fcb62fc",
+      "F-425af90aa946": "sha256:dee5c399aa993eacd50bcfe599bbff4ae423fd75abca7e785efef72165f93166",
+      "F-03326ebb7215": "sha256:1254a72eea42000732f09093b54a60509d680df6fcc7be4f795146fc4658a9f8",
+      "F-affe22ec1efe": "sha256:9d786b12b931eb04e9a30c2f41514b9f4326413b32afdd71f5cd6070f559fd6a",
+      "F-5118e8fa050d": "sha256:1e5610cdba098826b2d51bec1ceab45085ee269521cd3563dd13c224147ccac8",
+      "F-b58cf2d231b3": "sha256:f38be0707eb571905ed685097eab4dd39742b28da13a3c7b61f6ecf59cd7583e",
+      "F-ece655928a63": "sha256:e9683347a84d40dd5b4555a4c3bf9eb1ba4270efa112ebb8a84e1d5ac0e1cbec",
+      "F-8bc30087c061": "sha256:31672b579cae3b70ea2164c14ebe2b3ef6e4c174cbcb62fe76e0bc67f2a3e381",
+      "F-c60169b338ed": "sha256:a9f27a744a53eb8e8891960c43a23036f822c098be677ac3d472379ea1c73893",
+      "F-247b2961e7b1": "sha256:953a944f5a3c616ea41b07f59fafc1db34a8fd0a46c47f6bcb628dc5aea35151",
+      "F-c9b4ed200884": "sha256:960a03b405fd48851fd4793b4850a7aa97d0c5b12cd8cd0295b227f41a8bc068",
+      "F-73c4813e4d36": "sha256:9991ca0832148da95cc01fd58b15883fa5d83cced85c9de212eb59df2b9611c2",
+      "F-b42afa9b7a7e": "sha256:cf65375312b46df4b23f491f7fa95d27f9fac7eff9229d957a28c28b853b8bf4",
+      "F-0ee20b3b7d68": "sha256:6a47f9201ab55b15675dd1a20b30815fc771b6a3912659b2ee75922328c3c52d",
+      "F-b486a263e317": "sha256:98ca1fa53ea43b05a9d6e4f2fd5d9604751c1341111592996708f61c85bcaead",
+      "F-576debc5cfb3": "sha256:ede8ac850efdd46a4ba9631857d766964b489547cf271181befb7cd97924c7f6",
+      "F-acdd6c9d4938": "sha256:8d9ba324ea9d18420324af8d4a716be71a540ff88ad5d52e4e4d67ffbed2ea1f",
+      "F-e12b9d5310ad": "sha256:7171397cf2c86268930ed46edc03cd1c7727fb18fdbaafc0f26ec8148d9d530d",
+      "F-736b59ffbfa5": "sha256:9352f8826369f1f4e5a2e8456289fa85257c600a08941d522faf400fa8de86da",
+      "F-43dc56ab3936": "sha256:b9243db279d6fd02fe7e74faaf4a7fca85ecf82d43386fb1f988d48801756f26",
+      "F-c8a65247a995": "sha256:263ead1b1f23b252fb7c06997db7ec3596b1a74efd00cd3a142da27c58bed84a",
+      "F-90494e67d02a": "sha256:3fb508a8a3b4c18c66eb930a949afd434574b6c9922b831bfab62a32abefad4b",
+      "F-9852ebdee354": "sha256:f848ab28d8550348c4cf08f9a1b2ca06ef3e46e6b6af9825dad498691786eca9",
+      "F-c5c705a661c8": "sha256:ebdefb715c5b234585b1103332dffb603a880d3d88d4f69658b88a94e754115e",
+      "F-0b9dddae3356": "sha256:6e8de96848917f95626ec20adb1b9ee7643f474d170b98ab4f9641837c8810c9",
+      "F-5360be81a8c6": "sha256:1449094fcd899c0334ae235ab735e21b834995b8d4e24752dd4b06850764d658",
+      "F-2cff12aeafff": "sha256:9f83f0ede27acc241b79e531767ab94dd14733a690cdcb36f017c939190977c9",
+      "F-3b1ac2926ad5": "sha256:3c5fccb8155e6e548e78611859a715736d2f6d5a5cefeae0d2dccfb149acd2e3",
+      "F-ba9898b8ce6f": "sha256:2ad8fe88d9c0a1fe2b2f92354b3caeffa29b3615afcb904caa4d25c1f7b3383e",
+      "F-ac672d2e9092": "sha256:48bf93c55c1755f258a1bf64ca8101397f81ebc78c98742311ab392bf2d99a4d",
+      "F-e733b6d5886d": "sha256:abba619dc0593716a0c500ade21e5180704354bfbfde1c0a00ab9b5f0e577366",
+      "F-79630e367e39": "sha256:4282fc922e4826b94ba073fb3dd4aec090e74decc7da937a0c406b7df3d1f3ce",
+      "F-400e7ebc23e3": "sha256:dd712a07e14e7e13e9254a24da65780828afb62bc38877c873c0fc618a2794ba",
+      "F-528c85597bca": "sha256:a9ee87c7c1459d903d3b8955bdf16d861e290085873da47bb80843a43f93e109",
+      "F-d96c5e0397a2": "sha256:dfa7e37f552e881891d40114acc58269fc0625a693a0c5de43a3f6b25f3753c7",
+      "F-aa3451ed6181": "sha256:280bf85a4bb9924c0e4cf8064dded1eb3cdf272d8da7e88cd300b2ffc12a977b",
+      "F-ec50b85e2a19": "sha256:8cba0545a7060ee77788f8dc5521fe200a391b51844fe35c26594f9723514546",
+      "F-821c9df2726f": "sha256:ccb3fd9aa77b225e9832682145d3d02b22c73f0d307a72d424dbf20a4274840e",
+      "F-53aaa7fd8f97": "sha256:86e83978f8400d6613c91f5d6243ce78dcb01ba57e651961d0627eb417c54867",
+      "F-e9d463383bb3": "sha256:b915da96d8d05dfd59333700239f1fa81c962813ff19353abc0e09bae28253bc",
+      "F-7147dde7083e": "sha256:aa002dd82c893f732dd83ae40622863f06a391fabfb9c6ac548b14b519db9611",
+      "F-b837dba2cc4d": "sha256:f4a311bee9988d4c764981e637fa45c33ee4e59a79413e8fa4ece90f685a7a41",
+      "F-5a46a6c9a8a3": "sha256:a44593b0c4d8dcc2a4c0ec5c3bc4c898adbf9d190a03ecdc4da7f73fb939853d",
+      "F-96c0dd768232": "sha256:c7c78b106fe2a58a0651202536262335468a4f27d90c1edd03dc027a0340d94f",
+      "F-4ec81fb6a395": "sha256:d027092e59351b4fe1e8c22a73ce3d30ac5d415565097dd74ad68c36f5636011",
+      "F-18dd7f16d7e6": "sha256:924a5c06fd1cec232472c0a3c368e69272b87168b574a1cf496037f45f2b285a",
+      "F-0d0bbdd01331": "sha256:a98850282142011d53b05b5e24cb01d2e884b17994cf11c7ca779bfb33fcd9ce",
+      "F-fd500fc96937": "sha256:f013e49f4777cf5d9ef8c360ed1028cd8dbe32f047a7af3c6c912623311a360d",
+      "F-516c55adc3bd": "sha256:23d21dcb4b353d8e0def9666805d70161f4c14e3ebf5bf9844a813ccbcad8427",
+      "F-9c2e2de1b43d": "sha256:bbe0bbf8312ff512a5ae1c87b148d8bc6334ebfd1e47e14cc4019bc38a2d91d3",
+      "F-44579f09b9b1": "sha256:1f8ea1b682e844825381a6df6b688bb598b8fbe7c9a066459f5f9bd045c2d45d",
+      "F-c5e12f27a258": "sha256:abc31bdcb5309d38231ae9b8e30b0fe4e573ffd66c9de58984614ff03222eca4",
+      "F-63ff64a7ad1d": "sha256:19469bc0dd661716bab5c8b0dee0bdab504aae27e9e4d1b02db472b4eda11b09",
+      "F-ac7f45906660": "sha256:141e5bed4e0b3a61b3f50215e22f92475231dcb7f25c67309feccd822a020655",
+      "F-ce3bf52e9a44": "sha256:6b2fd7679c3bf98128b751b32272af46a92f6e6e2d39bb009ff4e4dc9b534d98",
+      "F-441df2690d69": "sha256:935a3c05a140d74578e3e0c9a72314b290a537f5ec2b6f8b4f2b3627d82fd1dd",
+      "F-02eb847ab486": "sha256:ed9b7c49083e2fe71730aeb999ef09a67fd1c15574b1158e3378bc5d30bfaf59",
+      "F-8071224a8154": "sha256:53fd4ad17024b1c79f536fffd0dd88029a15d5c0083ee6d53ab91337872d74cb",
+      "FR-001": "sha256:831d2e2279926e6de4b1f033405c91c0676e7e9ce310eb69104e5c0a40c9e83b",
+      "FR-002": "sha256:6656549537d818ec488a057510d66eeccbb7381581c63b0ce634544766aafe15",
+      "FR-003": "sha256:05b4c8407e676efe34823d5e1fa41b8e3bf0d1b903b4694d22f774cf28460290",
+      "FR-004": "sha256:cba95a088b1cbaa6f9eeacad92f768aea2351b38c8b44a8bd485d8973c706cc4",
+      "FR-005": "sha256:7d5493a1f77117abbdf60c3e6c34e5b0a7c9766e6ab96b570b81b7bc28bf4c78",
+      "FR-006": "sha256:0545ceddb7288ac338f6be734e43c66095e4241e782025d9c8632a2592e1eb5c",
+      "FR-007": "sha256:0b800cb217fe9b81a8c42517cea159e358b8046237759cca62cb53b574231010",
+      "FR-008": "sha256:2accd5ee32fad8eba8f1074b7d8b07a50f318d14c7d5fc8ccd994755e16411d9",
+      "FR-009": "sha256:d0cb0241e72470b49206a73ec1261d7863e82bb64411959cadcc3a8cd193b44d",
+      "FR-010": "sha256:061dd6007f1f447d05d996f1b35d9e54cde8cd268ead90037da9a166b0693a6e",
+      "FR-011": "sha256:9e32f68eb4db1a480e71fd5e55bb6de5eefeb0f0d31c31e120a6279f2c5eb3f6",
+      "FR-012": "sha256:7bcc1aba76f5068a9478f1517b560b1045204d5eddc1b4adbbc8d4095c8fd10e",
+      "FR-013": "sha256:0e0a3df46253f5ac4b04d0c1315cc62dffff765b87c109f332f61b0fa003ca32",
+      "FR-014": "sha256:17bc644e3c4e80d4040bf40a453cbae1aa685d677b6fc97e462013d6bf3e74b7",
+      "FR-015": "sha256:a73031a67e55fdeebd19797b05b0d92aaca24048825875d16582cb6671c5a1a7",
+      "FR-016": "sha256:6f2b88cc374eb62e3dc4c154b2adbc5460c01a11c9de511aed6ccb4c4d1cf826",
+      "FR-017": "sha256:8c89e2f7cb5a144a9c42126a54638aa75f29472d6ae44f2d6cb32f6d5291464b",
+      "FR-018": "sha256:82f8d575955996601800d4f4ed5696e94cd7cd59ff1f193a5d7f6240cdb5f8ca",
+      "AC-US001-01": "sha256:e9461597b2c5e0ce616e3f044d980cc7ffef479835a1619b279667693184ff85",
+      "AC-US001-02": "sha256:e1a72a33150b65708008a62b9fbae8e9b52db541f0d86ce27b595bcb3d89e9b5",
+      "AC-US001-03": "sha256:aa1639d361e266793be0ba601037c9182b552efb17ccc2f0fc5255fec460ac8b",
+      "AC-US001-04": "sha256:6150792a205413c1747f5abe630f828a039da2cc151358c4d1f582f0f5ca5437",
+      "AC-US001-05": "sha256:a097c1eb13a7cc372a16b93451b8bb5f687cae826cdc48eb91cfd1f494fac8c7",
+      "AC-US001-06": "sha256:d7091e8fc74e0add57f8acf765a992879ab9d05661b3d03dfa43bfa8de9fa4ba",
+      "AC-US001-07": "sha256:15e66bec7fcbe7ab66cd3835d3e35db8757fcba820597a1c5408a939d97a12c7",
+      "AC-US001-08": "sha256:8c4b82c9e43631e5833470e14969b7feead2f42610e04afb41f6f5f507e3430d",
+      "AC-US001-09": "sha256:adfb12dfe2a1273c7c4e107ccc02afd8ddd4acf0d1d1548c260004797d8b4cc0",
+      "AC-US001-10": "sha256:a0bfebe37bdd160e5d8673ece894cfb32e1502692fd2b255a164440726206774",
+      "AC-US001-11": "sha256:1fc5faea91fb2a59c5e731e863071bf288f7bc72b70da6d1f314fe5ff7f84b38",
+      "AC-US001-12": "sha256:0ebf4d3f6e4011a1623ffd05f5812538e8cf6d408133d2037648e212e704144e",
+      "AC-US001-13": "sha256:f7c15124a4d57ab28bf33d5740d79fbf281acb4936fc3addb628e0a07a455e7b",
+      "AC-US001-14": "sha256:4341304f6a5436ba0b4f1ed4e6167ffd1fb481e8acfa870de42168abb48777bb",
+      "AC-US001-15": "sha256:04b24f59d1285600982a46055202e39e62cc7c38d15ea8a3aaffe97d23bb2aaa",
+      "AC-US002-01": "sha256:18209008428258ff8cc73454bc7000c551ca2379e5d538e4c2a058572a2e1947",
+      "AC-US002-02": "sha256:835dffb8543a5e69d4082c1ee7132ce229c4aba1fc077174e31d9ac475f7b844",
+      "AC-US002-03": "sha256:7afa9e72e092da9885f866bba85c63eb16f43bf00641346f1ae11323297dc20f",
+      "AC-US002-04": "sha256:9e6fceff60b3179586c45ac4697a95dac4afd9d2115ef41cf2559b9759a7305d",
+      "AC-US002-05": "sha256:e8eec796c01f4718484f35e68e220d322e0ea214d86163e17e128e0d6683f317",
+      "AC-US002-06": "sha256:d25b6f5a8335b642f39cb0f827caea82cc042133c9ab1f57986f9efc0d403c8f",
+      "AC-US002-07": "sha256:7e9bece8c89cd658afd175f32f44e87faa45c80a13c1c9c59fd253c464a5d30a",
+      "AC-US003-01": "sha256:f51ea85b42480360dad4a93e4061dd73a2bd628192da6f162d045c260f6b218d",
+      "AC-US003-02": "sha256:4523e207cd4d3a9feef04034d738fa274fa12f871bdeb6cac754a6bcf0f59077",
+      "AC-US003-03": "sha256:d0a3ff374e8235af2c02299b271baff9f84aa0574e577b386d0754e54a40087a",
+      "AC-US003-04": "sha256:75d14fcd8585ea6617e0556b0fbf455199097e561af291c74b69424cd90a53f5",
+      "AC-US003-05": "sha256:252d02b45c752e22ae57843380ef43cff2187dc68e61616337408bdfbc9be9f9",
+      "AC-US003-06": "sha256:140911ecfa91b20ac2a85c83d64f1695eb736749933c2fc1fc766fd421c4da83",
+      "AC-US003-07": "sha256:2d84d62c71e88d7c0342b2eb8a525e3996ca98015ec24065bf91f559b4203cfa"
+    },
+    "sourceContentHash": "sha256:b767cae466623748e040097a1076c937313ab6f7c10ae93bb7443199eb713118"
+  }
+}
