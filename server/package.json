@@ -1,0 +1,16 @@
+{
+  "name": "native-solution-manage-platform-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "后端服务：SQLite 存储、本地数据采集、定时刷新与 REST API",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "xlsx": "^0.18.5"
+  }
+}

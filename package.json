@@ -1,0 +1,23 @@
+{
+  "name": "native-solution-manage-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "原生平台方案组综合管理平台 —— 重点商机跟踪与团队周报进展",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build -w web",
+    "start": "node server/src/index.js",
+    "dev:server": "node --watch server/src/index.js",
+    "dev:web": "npm run dev -w web",
+    "sync": "node server/src/cli/sync.js",
+    "start:public": "node server/src/cli/public-tunnel.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
