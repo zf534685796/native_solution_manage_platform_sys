@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "cosmic-test-environment/v1",
+  "baseUrl": "https://pocshow.kingdee.com/aipaas",
+  "accountId": "2560567111776736256",
+  "source": "app-build verified target",
+  "application": {
+    "appRoot": "D:\\native_solution_manage_platform_sys\\.lingee-multi-repo\\tasks\\wi-t1000058\\repos\\repo_6ab1e874b3735342\\app\\kdtest_dnsgmp",
+    "appCode": "kdtest_dnsgmp",
+    "appId": "6=9KWF98EGOW",
+    "appName": "原生平台方案组综合管理平台"
+  },
+  "forms": [
+    {
+      "formNumber": "kdtest_pm_project",
+      "formName": "项目主数据",
+      "previewUrl": "https://pocshow.kingdee.com/aipaas/?formId=kdtest_pm_project&aiv=87a7cfc6",
+      "listUrl": "https://pocshow.kingdee.com/aipaas/?formId=bos_list&type=list&billFormId=kdtest_pm_project&aiv=0f273e79"
+    },
+    {
+      "formNumber": "kdtest_pm_weekl_report",
+      "formName": "周报批次",
+      "previewUrl": "https://pocshow.kingdee.com/aipaas/?formId=kdtest_pm_weekl_report&aiv=b42e7cc7",
+      "listUrl": "https://pocshow.kingdee.com/aipaas/?formId=bos_list&type=list&billFormId=kdtest_pm_weekl_report&aiv=89029b8f"
+    }
+  ],
+  "summarySha256": "sha256:86351d86503acd939be5d50f84bdf2e4243f542f4c81ee13041aded61a064659",
+  "environmentFile": "D:\\native_solution_manage_platform_sys\\.lingee-multi-repo\\tasks\\wi-t1000058\\repos\\repo_6ab1e874b3735342\\app\\kdtest_dnsgmp\\_runtime\\test-environment.json",
+  "summary": "已完成团队周报进展与计划功能的核心数据模型建设。创建了项目主数据（基础资料）和周报批次（单据）两张表单：项目主数据维护项目编号、名称、阶段、机构、是否含灵基AI、销售人员、FDE对接顾问等信息；周报批次包含周报时间范围、统计指标和刷新时间等表头字段，下设两个分录——周报项目进展记录（关联项目并带出项目编号、名称、机构、AI、销售、FDE六个属性，同时记录本周进展要点、风险关注点、下周推进计划、数据来源和源文件路径）和补充跟进事项（记录标题、描述、高亮标注和来源）。表单列表视图已配置，DYM源码已同步。",
+  "notes": [
+    "30分钟定时刷新机制和本地文件取数Agent需要Java插件实现，尚未开发，属于剩余后端实现工作",
+    "前端展现页面（统计卡片、9列表格交互、补充事项卡片布局、数据说明区块）需要动态表单或自定义页面实现，当前仅完成数据底座",
+    "功能分组使用了已有的'首页'分组，需求中期望的'项目周报'分组因环境Python限制未能通过CLI创建，可在苍穹开发平台控制台手动创建后移动表单",
+    "数据源目录D:\\【04】2027年管理例行事项\\2026年12月重点跟进项目在当前环境不存在（TD-03），Agent取数逻辑需在数据源可用后验证",
+    "「进展情况.txt」实际格式未确认（TD-03），当前按需求推断的格式设计",
+    "《FDE客户名单盘点.xlsx》路径与格式未确认（TD-04），项目主数据中机构/销售/FDE字段暂需手工录入"
+  ],
+  "deliveryScope": {
+    "completed": [
+      {
+        "itemId": "F-0e93b3752a25"
+      },
+      {
+        "itemId": "F-e4ea9eba7f31"
+      },
+      {
+        "itemId": "F-4df0ef9dff2f"
+      },
+      {
+        "itemId": "F-9c0af40ed537"
+      },
+      {
+        "itemId": "F-de9c7590c811"
+      },
+      {
+        "itemId": "F-a08647743014"
+      },
+      {
+        "itemId": "F-24b145618404"
+      },
+      {
+        "itemId": "F-2cda083fa356"
+      },
+      {
+        "itemId": "F-7743bb4d6465"
+      },
+      {
+        "itemId": "F-a0d831aedf51"
+      },
+      {
+        "itemId": "F-b3597ab8a865"
+      },
+      {
+        "itemId": "F-1f8b558cd319"
+      },
+      {
+        "itemId": "F-f89deb418410"
+      },
+      {
+        "itemId": "F-c07ca1e11a49"
+      },
+      {
+        "itemId": "F-646894146b08"
+      },
+      {
+        "itemId": "F-b3dee872ed26"
+      },
+      {
+        "itemId": "F-7337fab7564b"
+      },
+      {
+        "itemId": "F-aa03a6ae27e6"
+      },
+      {
+        "itemId": "F-3814fb4e5fa4"
+      },
+      {
+        "itemId": "F-f437207dec52"
+      },
+      {
+        "itemId": "F-caed8d6df847"
+      },
+      {
+        "itemId": "F-21839a8661e0"
+      },
+      {
+        "itemId": "F-66f30ac00ab7"
+      },
+      {
+        "itemId": "F-0aaa6b48b55f"
+      },
+      {
+        "itemId": "F-513c6911cd45"
+      },
+      {
+        "itemId": "F-b51c71958f4f"
+      },
+      {
+        "itemId": "F-7892c42ded34"
+      },
+      {
+        "itemId": "F-a4fdf6fe66f7"
+      },
+      {
+        "itemId": "F-a6787683502d"
+      },
+      {
+        "itemId": "F-1a27aa1679a9"
+      },
+      {
+        "itemId": "F-ce8f90efb8ad"
+      },
+      {
+        "itemId": "F-5d904005ba0c"
+      },
+      {
+        "itemId": "F-82bc6b952d31"
+      },
+      {
+        "itemId": "F-a54dddddf8f6"
+      },
+      {
+        "itemId": "F-151f4c968c2d"
+      },
+      {
+        "itemId": "F-eb932c592410"
+      },
+      {
+        "itemId": "F-cc854ba39cbd"
+      },
+      {
+        "itemId": "F-a0f368f356ae"
+      },
+      {
+        "itemId": "F-274dca905544"
+      }
+    ],
+    "remaining": [
+      {
+        "itemId": "TD-01",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "TD-02",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "TD-03",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "TD-04",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "TD-05",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      },
+      {
+        "itemId": "TD-06",
+        "reason": "Business decision remains unresolved",
+        "category": "decision"
+      }
+    ],
+    "evidence": [
+      "kdtest_pm_project 基础资料表单已创建并验证，含项目阶段、机构、是否含灵基AI、销售人员、灵基FDE对接顾问、机构FDE、AI场景描述、本地项目文件夹名称等字段",
+      "kdtest_pm_weekl_report 单据表单已创建并验证，含周报时间范围（本周/下周开始结束日期）、统计字段（项目总数、有进展数、无进展数、含灵基AI数）、数据来源标注、最后刷新时间、单据状态",
+      "kdtest_weekly_progress 分录已创建并验证，含关联项目（BasedataField引用pm_project）、本周进展要点、风险关注点、下周推进计划、数据来源（agent_auto/manual）、源文件路径、排序序号",
+      "kdtest_supplement_item 分录已创建并验证，含事项标题、事项描述、高亮标注、来源标注、排序序号",
+      "项目关联字段kdtest_project_ref的RefProps已设置并验证，声明了number/name/org/has_lingee_ai/sales_person/fde_contact六个带出属性",
+      "6个BasedataPropField属性字段已创建并验证：项目编号、项目名称、机构、是否含灵基AI、销售人员、灵基FDE对接顾问，均绑定到kdtest_project_ref并验证引用关系",
+      "PC列表视图已配置：项目主数据显示名称/机构/AI/销售/FDE列，周报批次显示状态/日期/统计/刷新时间列",
+      "DYM源码同步成功：kdtest_pm_project.dym和kdtest_pm_weekl_report.dym已生成"
+    ]
+  },
+  "requirementsBaseline": {
+    "path": "requirements.md",
+    "sha256": "sha256:36be2bb36c9ca5a6f3a6917ee1bdd960fc602a119c8e1895296d714af9af77c6",
+    "revision": 1,
+    "semanticHash": "sha256:e6ad27e8f288a87c3c564046b541219150e7d87643a58d7efec72c420de3dc04",
+    "itemHashes": {
+      "F-0e93b3752a25": "sha256:3850b78253800796ee72e72957f167fea7c035d0956d377d739b3818e23a092f",
+      "F-e4ea9eba7f31": "sha256:3bea50a5bfef9bfe80ae517d76d49d4abd4724505174904eee49365778d6a381",
+      "F-4df0ef9dff2f": "sha256:e3a778553f34003584cf66af81b82e951ee963677272e078935380a8d1ea2dae",
+      "F-9c0af40ed537": "sha256:824001ae09a9154a70b65e32ced8b47d859a017d294212610d85376267205284",
+      "F-de9c7590c811": "sha256:fda04a676bba70b36fcae8bc1f592a30dab169a1bfd6266b311ff7ae4d8028e9",
+      "F-a08647743014": "sha256:173a59381d9170f6730e8d175491ea5910fa785ecba60e65be8377814d34c20e",
+      "F-24b145618404": "sha256:e3a41f2a4442e7394b124b8ed38552c0bcae2e1f44a35ebe4afe61cc89ba66dd",
+      "F-2cda083fa356": "sha256:03236858fd8ed8bdafbac5738608d53569cf1a73c1fca8aac89e5e9fb7c14501",
+      "F-7743bb4d6465": "sha256:9e5efe98bc960fc7fa87d6e131ea9befef011c88f3a736a5e55649f79e1b88cc",
+      "F-a0d831aedf51": "sha256:d40573985b499ea42f46c7256412a80bb2612734b3d293b645fbfc349cfd5c6e",
+      "F-b3597ab8a865": "sha256:55f179bd8f2e4fa95113ce4567f9fbdc4cadf85d1a949ec184f4bff4425674cf",
+      "F-1f8b558cd319": "sha256:4857b5e0e220e4615d24c7ffd45e83968c0ab2c7b6b17ef7fd98f74e06ac6ec9",
+      "F-f89deb418410": "sha256:a2a1cd065f2ba3752d8d72edfb472fe61519d66b2c6656bd5762897954b8c1be",
+      "F-c07ca1e11a49": "sha256:a5f333d5d1af2975881e9c2bd6c0ff0b21962f8f80afa2402f3063b23d369c89",
+      "F-646894146b08": "sha256:4cfc2437237c62af58a825a9692a8f69e77d51a97555c06fa7b12e17fa29aba5",
+      "F-b3dee872ed26": "sha256:1feff8eff32a7d83ed41a51fbbce6f52dc8b3dc9f967d81132bf2f35f6fc8e4b",
+      "F-7337fab7564b": "sha256:4b0d00c7c972c734a5989dca59c7c9d632ade2cbb97df58bf219ade3e7ea2f4c",
+      "F-aa03a6ae27e6": "sha256:240487c8131a1e1e5e2ed7c6032bfafac1184dfc3f8507b20636490a4668e419",
+      "F-3814fb4e5fa4": "sha256:22b28c88f241e979bb3343c2e0c383939c0e79db4e878d2cd942cad2a11c5e96",
+      "F-f437207dec52": "sha256:ad1f168fd3717e08887696dc16b02825402a5e276ccd66313b7fd0ce9236d120",
+      "F-caed8d6df847": "sha256:8579174eb78caa80d5c138af62861f5059cdce9c519ffb5f5d65ea1858b2c37c",
+      "F-21839a8661e0": "sha256:74d5abc55086f70c9f9172ff24a483f97839d4971ce70911e09717df9bd3de74",
+      "F-66f30ac00ab7": "sha256:67426af692bf7df32331f08dbe63a59576adaedcaee0214139c60432485204e7",
+      "F-0aaa6b48b55f": "sha256:bbad3b013a5dbc4c047ccd25f02b77f4c8d48f2e38a60afae2a3ac29d839baa7",
+      "F-513c6911cd45": "sha256:accb9e5925593a39569e8fa010e7ba0796b226eb04561f0cec1bc9e0934fb847",
+      "F-b51c71958f4f": "sha256:a314ae7a34de237c86ec11336cc77378c17351a5125842a052d36ef81dcf77b6",
+      "F-7892c42ded34": "sha256:92d86b107ed281210e13e593f070e5a939a427e22fe954ef22b95a52a8480f18",
+      "F-a4fdf6fe66f7": "sha256:8c6e5bf2e8b2ecda24321976d3d3561fba4acd22745a61131a60d686aeb9292b",
+      "F-a6787683502d": "sha256:b02ec70a1c10ecacbe7f3fe08c09841ee72f10ab9f74a73289c062e80ae67eba",
+      "F-1a27aa1679a9": "sha256:4c331580ea6c40907efaeda303de65892cb8edcc77650ab650cb1ecc1a4a2d31",
+      "F-ce8f90efb8ad": "sha256:40bb0b6c4592a4827ea9bead3d3818d4ba449af8ab2cfe30f4e551bddd73e24c",
+      "F-5d904005ba0c": "sha256:96b0245a7c1bbb1edfb8278e2e0695d46baec55094c11ecf7d412859fa42e9e3",
+      "F-82bc6b952d31": "sha256:ad7e8d2f43e3e98a50c6e7399cbbfc0a4b2da259f1cfb1a2d2c3f5e023726875",
+      "F-a54dddddf8f6": "sha256:ded34782aa98256bc958b2bc51bb378438b5af484aa2cad972fe399140acc4f2",
+      "F-151f4c968c2d": "sha256:0c47af68ca11c2c44d54c981293b79347bb5bcd04837b68024e3cf0bf6b89baf",
+      "F-eb932c592410": "sha256:53274c5b1b2ee2f21c9a72ed034bf99462f2efa3879549c0fe21b5d5777a10bc",
+      "F-cc854ba39cbd": "sha256:f6e46e110461f004e67e1d28986a512309284516e9d4d6e28fc95f1d7c5d8c5c",
+      "F-a0f368f356ae": "sha256:e9d1982b3f78f67695c77b5d7dda406585bb0de8a9bc3cce3bd3671a17e07f1f",
+      "F-274dca905544": "sha256:bcfe8b333442b7bbde0b7dbe75eae6d5e47f0e7095b4c530998a32c1bbac7729",
+      "TD-01": "sha256:a9369b0e83f7bf8ba307eed56eabc9563c30ec4fbfbecd743c0362160ddbd11c",
+      "TD-02": "sha256:61a1b9dfdb1c8b988af1f7ac966b983c249540ad34ae125305834b9f2ec8df65",
+      "TD-03": "sha256:54b2526fe2048ed06dbc4e5d826eccca7e8f99d0c4d9904c8c377e557ca5e4e6",
+      "TD-04": "sha256:0f906e1298bede2eb6d2c15e603a8bbc6738e401db61004f7c069aeb33d01fa3",
+      "TD-05": "sha256:92318158e94cc830c21476d569217dc10d6f13dafa61effd4eca8da71374fdab",
+      "TD-06": "sha256:4aca95ae9ede16abf1ff770e2f24956aeb01e6c384fd9afdb360d20b56a7fb82",
+      "AC-FE-01": "sha256:fc4b3b1e24b61f999e5a3a3d1095e384ef5a300fa33b2cd8a7f24c1556114bc1",
+      "AC-FE-02": "sha256:637a97f0935725ea07a86f90928f33724d0f6d07c0f6a29dd77acdbb0e7fa5ef",
+      "AC-FE-03": "sha256:be956b4cba69760bed23056a3c43002c7d709823afe31ed19e39a62306d4e925",
+      "AC-FE-04": "sha256:8d154b7973927505706aaaabcef4b39e23288d7970b4d46ac27e5cbe5c6b6712",
+      "AC-FE-05": "sha256:06510fa225a51e57875b853bcefc14ac99c46efcfb104f9bf6d4d23226bf2ef3",
+      "AC-FE-06": "sha256:8049a2c665dbbe61fc684741af0843c05b6cbe481a160926834a600fb8a506da",
+      "AC-BE-01": "sha256:74401b5885724924900165117715b8548c60e11fa67c3f1821469c77047ab4d7",
+      "AC-BE-02": "sha256:f4eac7ca78aa2ab22a13b4a38bed34c5a3bdd520f70ca26b4e454feec1eee613",
+      "AC-BE-03": "sha256:f9f47bd6170ab5fa1e1800033606cdf09a4b307ffbee1e8accc78859b1d3288d",
+      "AC-BE-04": "sha256:52032045813c172adc39a137756820e692d58b520ddd35bb07556d174351dfe3",
+      "AC-AG-01": "sha256:b0873b93b38129c3d47bf165ff01d42705f80be3a656bd0869213df306e92458",
+      "AC-AG-02": "sha256:68c25b10739bc1081b09ebbf330399151fbb971a4abc16841e637a1f1514c98b",
+      "AC-AG-03": "sha256:e1ae3ccbd5ef7678282d1f9a6d4f70166c26f66f67131acc45233d47a7c1ea0f",
+      "AC-AG-04": "sha256:b7a4cbfa89056fccf0359ef0c6f95981b47173fab1b0bd5393319831aa0c32e5",
+      "AC-AG-05": "sha256:d5b6682ed06cedbfab7abf7dac55cb8408494340980b5f8d2ba574aec7319ee4",
+      "AC-AG-06": "sha256:49cb819ca07c325ca8320225e60574078787dbc6d985fa624d76eaa7f2ae1f76"
+    },
+    "sourceContentHash": "sha256:36be2bb36c9ca5a6f3a6917ee1bdd960fc602a119c8e1895296d714af9af77c6"
+  }
+}

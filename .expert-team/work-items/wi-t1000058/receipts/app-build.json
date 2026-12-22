@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "app-build:2",
+  "receiptType": "cosmic-app-build",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "app-build",
+  "inputRevision": 1,
+  "stateVersion": 2,
+  "outcome": "passed",
+  "contentHash": "sha256:e540909de5008b81fccbb9ef60b4be962ef9e7c053059dc0055207e0904f5ff8",
+  "createdAt": "2026-12-22T03:30:17.232Z",
+  "timing": {
+    "startedAt": "2026-12-22T03:05:27.343Z",
+    "completedAt": "2026-12-22T03:30:17.232Z",
+    "durationMs": 1489889
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000058/delivery-summary.md",
+      "bytes": 4296,
+      "sha256": "sha256:86351d86503acd939be5d50f84bdf2e4243f542f4c81ee13041aded61a064659",
+      "title": "原生平台方案组综合管理平台 — 开发摘要"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "form-creation:kdtest_pm_project",
+      "status": "passed"
+    },
+    {
+      "checkId": "form-creation:kdtest_pm_weekl_report",
+      "status": "passed"
+    },
+    {
+      "checkId": "entry-creation:kdtest_weekly_progress",
+      "status": "passed"
+    },
+    {
+      "checkId": "entry-creation:kdtest_supplement_item",
+      "status": "passed"
+    },
+    {
+      "checkId": "refprops:kdtest_project_ref",
+      "status": "passed"
+    },
+    {
+      "checkId": "addfield:project-property-fields",
+      "status": "passed"
+    },
+    {
+      "checkId": "dym-sync:kdtest_pm_project",
+      "status": "passed"
+    },
+    {
+      "checkId": "dym-sync:kdtest_pm_weekl_report",
+      "status": "passed"
+    }
+  ]
+}

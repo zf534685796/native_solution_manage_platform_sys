@@ -1,0 +1,8 @@
+[
+  {"name":"项目编号","bizWord":"project_no_prop","fieldType":"BasedataPropField","refBaseField":"kdtest_project_ref","refDisplayProp":"number"},
+  {"name":"项目名称","bizWord":"project_name_prop","fieldType":"BasedataPropField","refBaseField":"kdtest_project_ref","refDisplayProp":"name"},
+  {"name":"机构","bizWord":"project_org_prop","fieldType":"BasedataPropField","refBaseField":"kdtest_project_ref","refDisplayProp":"kdtest_org"},
+  {"name":"是否含灵基AI","bizWord":"project_has_ai_prop","fieldType":"BasedataPropField","refBaseField":"kdtest_project_ref","refDisplayProp":"kdtest_has_lingee_ai"},
+  {"name":"销售人员","bizWord":"project_sales_prop","fieldType":"BasedataPropField","refBaseField":"kdtest_project_ref","refDisplayProp":"kdtest_sales_person"},
+  {"name":"灵基FDE对接顾问","bizWord":"project_fde_prop","fieldType":"BasedataPropField","refBaseField":"kdtest_project_ref","refDisplayProp":"kdtest_fde_contact"}
+]

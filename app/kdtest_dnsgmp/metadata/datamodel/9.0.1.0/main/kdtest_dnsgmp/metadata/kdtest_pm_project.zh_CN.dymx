@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<DeployMetadata>
+  <MasterId>6=9W5E53U8H5</MasterId>
+  <Id>6=9W5E53U8H5</Id>
+  <DesignMetas>
+    <DesignFormMetaL>
+      <Number>kdtest_pm_project</Number>
+      <PkId>6=9W65G58LR/</PkId>
+      <DataXml>
+        <FormMetadata/>
+      </DataXml>
+      <Name>项目主数据</Name>
+      <Id>6=9W5E53U8H5</Id>
+      <LocaleId>zh_CN</LocaleId>
+    </DesignFormMetaL>
+    <DesignEntityMetaL>
+      <Number>kdtest_pm_project</Number>
+      <PkId>6=9W65JAJ332</PkId>
+      <DataXml>
+        <EntityMetadata/>
+      </DataXml>
+      <Name>项目主数据</Name>
+      <Id>6=9W5E53U8H5</Id>
+      <LocaleId>zh_CN</LocaleId>
+    </DesignEntityMetaL>
+  </DesignMetas>
+  <Version>1797909666713</Version>
+  <BOSVersion>1.0</BOSVersion>
+</DeployMetadata>

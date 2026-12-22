@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<DeployMetadata>
+  <MasterId>6=9W69CJAH=5</MasterId>
+  <Id>6=9W69CJAH=5</Id>
+  <DesignMetas>
+    <DesignFormMetaL>
+      <Number>kdtest_pm_weekl_report</Number>
+      <PkId>6=9WQSPZA/AU</PkId>
+      <DataXml>
+        <FormMetadata/>
+      </DataXml>
+      <Name>周报批次</Name>
+      <Id>6=9W69CJAH=5</Id>
+      <LocaleId>zh_CN</LocaleId>
+    </DesignFormMetaL>
+    <DesignEntityMetaL>
+      <Number>kdtest_pm_weekl_report</Number>
+      <PkId>6=9WQSTDGR9F</PkId>
+      <DataXml>
+        <EntityMetadata/>
+      </DataXml>
+      <Name>周报批次</Name>
+      <Id>6=9W69CJAH=5</Id>
+      <LocaleId>zh_CN</LocaleId>
+    </DesignEntityMetaL>
+  </DesignMetas>
+  <Version>1797910020423</Version>
+  <BOSVersion>1.0</BOSVersion>
+</DeployMetadata>
