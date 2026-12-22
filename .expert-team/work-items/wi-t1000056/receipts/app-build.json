@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "app-build:2",
+  "receiptType": "cosmic-app-build",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "app-build",
+  "inputRevision": 1,
+  "stateVersion": 2,
+  "outcome": "passed",
+  "contentHash": "sha256:f8456b97811c0c20e213023674773cd44af93b9be8a7d5e2639606d86f15d163",
+  "createdAt": "2026-12-22T01:46:33.049Z",
+  "timing": {
+    "startedAt": "2026-12-22T01:19:19.015Z",
+    "completedAt": "2026-12-22T01:46:33.048Z",
+    "durationMs": 1634033
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000056/delivery-summary.md",
+      "bytes": 3672,
+      "sha256": "sha256:e17d0da7d6ed98df05d81bfd35faa7a2524e0da10402523df9782d473a82974d",
+      "role": "primary",
+      "purpose": "开发摘要",
+      "title": "原生平台方案组综合管理平台 — 开发摘要"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "model-create",
+      "status": "passed"
+    },
+    {
+      "checkId": "status-items",
+      "status": "passed"
+    },
+    {
+      "checkId": "default-values",
+      "status": "passed"
+    },
+    {
+      "checkId": "date-validation",
+      "status": "passed"
+    },
+    {
+      "checkId": "dym-sync",
+      "status": "passed"
+    },
+    {
+      "checkId": "delivery-cards",
+      "status": "passed"
+    }
+  ]
+}

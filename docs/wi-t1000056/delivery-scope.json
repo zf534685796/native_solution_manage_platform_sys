@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "cosmic-test-environment/v1",
+  "baseUrl": "https://pocshow.kingdee.com/aipaas",
+  "accountId": "2560567111776736256",
+  "source": "app-build verified target",
+  "application": {
+    "appCode": "kdtest_dnsgmp",
+    "appId": "6=9KWF98EGOW",
+    "appName": "原生平台方案组综合管理平台",
+    "appRoot": "D:\\native_solution_manage_platform_sys\\.lingee-multi-repo\\tasks\\wi-t1000056\\repos\\repo_6ab1e874b3735342\\app\\kdtest_dnsgmp"
+  },
+  "forms": [
+    {
+      "formNumber": "kdtest_team_member",
+      "formName": "团队成员",
+      "previewUrl": "https://pocshow.kingdee.com/aipaas/?formId=kdtest_team_member&aiv=4d0a90d0",
+      "listUrl": "https://pocshow.kingdee.com/aipaas/?formId=bos_list&type=list&billFormId=kdtest_team_member&aiv=3436cdfb"
+    },
+    {
+      "formNumber": "kdtest_projec_category",
+      "formName": "项目分类",
+      "previewUrl": "https://pocshow.kingdee.com/aipaas/?formId=kdtest_projec_category&aiv=fc946829",
+      "listUrl": "https://pocshow.kingdee.com/aipaas/?formId=bos_list&type=list&billFormId=kdtest_projec_category&aiv=23b50bf3"
+    },
+    {
+      "formNumber": "kdtest_task_type",
+      "formName": "任务类型",
+      "previewUrl": "https://pocshow.kingdee.com/aipaas/?formId=kdtest_task_type&aiv=6c025a6e",
+      "listUrl": "https://pocshow.kingdee.com/aipaas/?formId=bos_list&type=list&billFormId=kdtest_task_type&aiv=a8d99b00"
+    },
+    {
+      "formNumber": "kdtest_solutio_project",
+      "formName": "方案项目",
+      "previewUrl": "https://pocshow.kingdee.com/aipaas/?formId=kdtest_solutio_project&aiv=7909edaf",
+      "listUrl": "https://pocshow.kingdee.com/aipaas/?formId=bos_list&type=list&billFormId=kdtest_solutio_project&aiv=ff100360"
+    },
+    {
+      "formNumber": "kdtest_task",
+      "formName": "任务",
+      "previewUrl": "https://pocshow.kingdee.com/aipaas/?formId=kdtest_task&aiv=ea507be7",
+      "listUrl": "https://pocshow.kingdee.com/aipaas/?formId=bos_list&type=list&billFormId=kdtest_task&aiv=2aa08674"
+    }
+  ],
+  "summarySha256": "sha256:e17d0da7d6ed98df05d81bfd35faa7a2524e0da10402523df9782d473a82974d",
+  "environmentFile": "D:\\native_solution_manage_platform_sys\\.lingee-multi-repo\\tasks\\wi-t1000056\\repos\\repo_6ab1e874b3735342\\app\\kdtest_dnsgmp\\_runtime\\test-environment.json",
+  "summary": "已创建原生平台方案组综合管理平台的5个苍穹业务对象：团队成员（基础资料）、项目分类（基础资料）、任务类型（基础资料）、方案项目（单据）、任务（单据）。方案项目含项目名称、项目分类、负责人、参与人、日期、描述和项目状态字段，配置了立项中/进行中/已搁置/已完成/已取消五种状态项。任务含任务名称、所属方案、任务类型、执行人、日期、优先级、任务状态和进度百分比字段，配置了待处理/进行中/已搁置/已完成/已取消五种状态项。团队成员含工号、角色、联系方式、状态、入组日期字段，角色默认成员、状态默认在职。任务优先级默认中。两张单据均配置了保存时日期范围校验（结束日期不得早于开始日期）。全部表单已配置列表视图和表单布局，DYM源码已同步。",
+  "notes": [
+    "方案项目和任务的自定义操作按钮（启动/暂停/恢复/完成/取消）及对应状态流转逻辑需要Java插件实现，尚未开发",
+    "任务完成时自动记录实际完成日期和设置进度为100%需要Java插件实现，尚未开发",
+    "进度看板/统计报表页面尚未创建，需要动态表单或报表开发",
+    "苍穹OpenAPI尚未发布，需要后续通过OpenAPI入口发布",
+    "前端SPA尚未开发，需要独立前端工程",
+    "HTTPS部署方案尚未配置"
+  ],
+  "deliveryScope": {
+    "completed": [
+      {
+        "itemId": "F-afbf2d9ebfd9"
+      },
+      {
+        "itemId": "F-9dbe8048602a"
+      },
+      {
+        "itemId": "F-5df0efca48d9"
+      },
+      {
+        "itemId": "F-a6a3d25b0000"
+      },
+      {
+        "itemId": "F-30f878534be2"
+      },
+      {
+        "itemId": "F-708191cf3d9c"
+      },
+      {
+        "itemId": "F-b06200af18e8"
+      },
+      {
+        "itemId": "F-eab0f79b0b08"
+      },
+      {
+        "itemId": "F-a5dd2f0e79b4"
+      },
+      {
+        "itemId": "F-2dab9542f5f2"
+      },
+      {
+        "itemId": "F-2cef118472e0"
+      },
+      {
+        "itemId": "F-dd2ce228f105"
+      },
+      {
+        "itemId": "F-511069036fe7"
+      },
+      {
+        "itemId": "F-c6f6ab2cc0dd"
+      },
+      {
+        "itemId": "F-8902e4319529"
+      },
+      {
+        "itemId": "F-3c0cc4d8756d"
+      },
+      {
+        "itemId": "F-a87b6b00eb12"
+      },
+      {
+        "itemId": "F-3007a88795f3"
+      },
+      {
+        "itemId": "F-f3fdb26d6ebe"
+      },
+      {
+        "itemId": "F-152d5666d4ff"
+      },
+      {
+        "itemId": "F-2eb01825b7c2"
+      },
+      {
+        "itemId": "F-d1e4468c53bb"
+      },
+      {
+        "itemId": "F-ba26853c42ea"
+      },
+      {
+        "itemId": "F-582d57821a3c"
+      },
+      {
+        "itemId": "F-fe4beb1e5fe8"
+      },
+      {
+        "itemId": "F-1e5cebcc0b38"
+      },
+      {
+        "itemId": "F-8f24d73fa3e4"
+      },
+      {
+        "itemId": "F-085e25c06944"
+      },
+      {
+        "itemId": "F-e2c9b5f9c691"
+      },
+      {
+        "itemId": "F-6523659fedee"
+      },
+      {
+        "itemId": "F-3d0c12dc3502"
+      },
+      {
+        "itemId": "F-d75035a23e0c"
+      },
+      {
+        "itemId": "F-7fffb9536acd"
+      }
+    ],
+    "remaining": [],
+    "evidence": [
+      "model.create verified: kdtest_team_member, kdtest_projec_category, kdtest_task_type, kdtest_solutio_project, kdtest_task",
+      "setComplexProperty statusItems verified: kdtest_solutio_project billstatus (drafting/in_progress/suspended/completed/cancelled)",
+      "setComplexProperty statusItems verified: kdtest_task billstatus (pending/in_progress/suspended/completed/cancelled)",
+      "setProperties verified: kdtest_team_member.kdtest_role DefValue=member",
+      "setProperties verified: kdtest_team_member.kdtest_member_status DefValue=active",
+      "setProperties verified: kdtest_task.kdtest_priority DefValue=medium",
+      "ensureOperationValidation verified: kdtest_solutio_project save date range check",
+      "ensureOperationValidation verified: kdtest_task save date range check",
+      "DYM sync succeeded: 5 forms synced to metadata/datamodel"
+    ]
+  },
+  "requirementsBaseline": {
+    "path": "requirements.md",
+    "sha256": "sha256:01ddd70ba5f1cdc868618591dc78356ca8f63444990db1523a6a81216770f352",
+    "revision": 1,
+    "semanticHash": "sha256:fa007c6bff345f04a788d88ec08553b81e453e9f340ebafb30a96eb0b642104d",
+    "itemHashes": {
+      "F-afbf2d9ebfd9": "sha256:2e5b09037508878fc03c34a2451f54e384f341dedf93558c956f3373bacf3222",
+      "F-9dbe8048602a": "sha256:ac8c240e8f66e3134fa491687b4d3cac94d33b9ff7caa5255d6033a61a4e36be",
+      "F-5df0efca48d9": "sha256:22ce1601c6fc5f0d06eb1191b3198da84ac8ae26372faa76843403007d4e983b",
+      "F-a6a3d25b0000": "sha256:39fba99387d86ba49f4f7b8f259a753cd2cef6376695e961211b046a9c2201a9",
+      "F-30f878534be2": "sha256:6fd1156282f93422a4d801c74fe67d306134288caf1717bae28aeebe22cf5eb1",
+      "F-708191cf3d9c": "sha256:5fd18dec1357cb752920cbdb129b2c00db0886ca2cc93cb874346116043c5325",
+      "F-b06200af18e8": "sha256:4291451503c817e9a8d5fe70c87e98d8fb908cc767eb8f4680cdc5a958def5e7",
+      "F-eab0f79b0b08": "sha256:85821bc95b8c48f0ff2a3828bfc0ba19b93c04f000a3cb4278786b846b512a98",
+      "F-a5dd2f0e79b4": "sha256:4ad796e3d17d5ae1f12f07f78b945e8246ce8365fbc712a22a468b472af3dae4",
+      "F-2dab9542f5f2": "sha256:2ced8164187ad0c3cdcd88bd4d52384ca941450a9a5abd5beaed451e9fcd3f83",
+      "F-2cef118472e0": "sha256:b7b5df10238507e6225c0b5789c3700e1970d313811a1b85e8a70e6bd7eb324d",
+      "F-dd2ce228f105": "sha256:c3c615357466423be53574e3746460efa0d620c7c1dded65833e33d67499a725",
+      "F-511069036fe7": "sha256:0fe75642984d050bf8389226b4b13721685f63d06b7822b76b216603efa6a54a",
+      "F-c6f6ab2cc0dd": "sha256:aec711bc40c96021c3c0baabaad1680d03321b57e3bb0bb63ccbb5b571a4bb96",
+      "F-8902e4319529": "sha256:9e23f923c97fd175d6075593fb5d4dec0c781af3dd9d3402ba65dd940c75794f",
+      "F-3c0cc4d8756d": "sha256:730800f5ddbc723841c52c5485c3f3ab35d02df128413bf46110424e4536b488",
+      "F-a87b6b00eb12": "sha256:ec5679e6c01d14ba2bb197e134d54838fa2c8bc56d764b2cabf6f56b130dc6e7",
+      "F-3007a88795f3": "sha256:2e17e6d254a0dee3347635af221f3bbc05b9378952be284c155e424fa0afedb5",
+      "F-f3fdb26d6ebe": "sha256:c52cdda81eb74bc312fdec1cc1c9b13f08d8a4cf9b950f932d4a1b55c45a6b45",
+      "F-152d5666d4ff": "sha256:056212ee2f4a9cc1214e42f2f1d9afdff2fbfc541576235e05b6e121a65d4270",
+      "F-2eb01825b7c2": "sha256:6856feae6226f36370f5d780b0c47ab85903bf0710a697f458a65d121199c0b0",
+      "F-d1e4468c53bb": "sha256:224ca27a0dc67bf75c39a8105dc18197a266fae770c1b2d7270b9ab23ae7360e",
+      "F-ba26853c42ea": "sha256:650ccd30ff25b435a6b2520a83cb7cf5b1dfda3ae6781222fb851be1a6a68645",
+      "F-582d57821a3c": "sha256:28ee3976fe2b65625111965784b6f38c7a328a60826bc8f8d2008ac60b70fed2",
+      "F-fe4beb1e5fe8": "sha256:29c7191513c7750c49434faa6301aee82e6f91b8096bf81ee953548831035d0a",
+      "F-1e5cebcc0b38": "sha256:c7a54ee670054fb3a3a98bc6d490e205c7481393adbedf180e0c74e54b3138ac",
+      "F-8f24d73fa3e4": "sha256:0efc8e2e2f49e7cb8a5f92edc024fd8a05aceb9bff4df0284e0587afc978465b",
+      "F-085e25c06944": "sha256:e4819a9a3c3be88a4e90baf66701a97020aae539c387bcb3b92f569381066fff",
+      "F-e2c9b5f9c691": "sha256:ef5c0314a960ad04a58bc5a05f38a2a3f732f033a3ca6d5adc48e64f9c512257",
+      "F-6523659fedee": "sha256:fc6b3211b3a1bdcee59eca95ca8977ae15264a7bdfe510725816ec38c130af46",
+      "F-3d0c12dc3502": "sha256:83bf6ec2e4a3412731c3742297e64b0cb773d593721d1347409f49ec5675eb4e",
+      "F-d75035a23e0c": "sha256:cddd8e25d0c08e33b6424477f3ec38b27f6f336816d9310d3f889ca8f7253f9f",
+      "F-7fffb9536acd": "sha256:8fc44a0b2ba914e2ea68c868eb817109c12ae936f5d4a0112d863d07e42502bc",
+      "AC-P-01": "sha256:0d299eacf3532dcb533ac0236d0e06686c2c1048cf0d4b42e661cba86d93d314",
+      "AC-P-02": "sha256:8153fd6c01a882b50274fe5b0866a3a8cd0342c7d590301521dc577c045e9a10",
+      "AC-P-03": "sha256:9599abd853d006195b2add7df197b135c0f2fb773d765523ab705d338679ee72",
+      "AC-P-04": "sha256:56912f44b8c89947a3cce812ac071aee46cb586dacccd79c9d004fcb411a6678",
+      "AC-P-05": "sha256:3483621aaed3a65610b5186246f3ddf5ee5c2ef9fe7f99301c7b1f4545a77f24",
+      "AC-P-06": "sha256:5fd75de5eca6468b9d48d091e7255ee8c3ba3d095d4217c9ff1b482eed2247db",
+      "AC-P-07": "sha256:e38f9a64eae1510ee6e4a5ca8b6ddac4275c14b1ad600076b6c7644a890b2f6c",
+      "AC-T-01": "sha256:d03204a2800590bac0bc1310a69961089d5bddba768b71136b53eb437102c42f",
+      "AC-T-02": "sha256:c195df63adac812540b0fb1f473f1a6bf88702cf53e83c36f05d3cc5a5bd8651",
+      "AC-T-03": "sha256:a7106e6055010be0c27fd2d86352dd3d3e738450a969fbe50d69ccbb6882730e",
+      "AC-T-04": "sha256:71d85cf3506303e3e994c1d394a61475b48561b327b4436d8a3b0ed47cc62018",
+      "AC-T-05": "sha256:ee2fe4bf9f5bc8cdacd37e1f03ee8aa6948025824fa91ce1c442a3115cea960d",
+      "AC-T-06": "sha256:f49fbb529855678cb3ab5ebf8c4114814a8b7210c1828e5e672197793db6e62d",
+      "AC-T-07": "sha256:e0d73a0e3816c32648941c9f6f9c8dc3b3026a1c8553a3253d506bc551d597ec",
+      "AC-T-08": "sha256:4b2f1facac4a54070bde7d6728d74f3d459bc1d106390c22fc767aaefd3351be",
+      "AC-M-01": "sha256:ef78d1de91eb2578a28f836a5de4cee71b54ddd5e3c5b3665a60dd04b338dba1",
+      "AC-M-02": "sha256:fad25a1121a7f5e516b6713d33b6e7768775c6e456db6666a9470ea5e9836b77",
+      "AC-M-03": "sha256:81fb369f1ba0a86118f4d4c5cb68290dec8f060ae390106b755651268393cbc5",
+      "AC-M-04": "sha256:391f3b562e32a5862f2c8718e9bdaa222116dcc2d59189f763a72e33d7f398f9",
+      "AC-D-01": "sha256:357a0df86c3936feb2f8d47ec4320644eb0fdd35ac7429c00c03080f44865ab0",
+      "AC-D-02": "sha256:ab7b0cb566cdf2512e78ee1441d768c7beb64c93eb5c7d8147785314a4dc7549",
+      "AC-D-03": "sha256:5c19dde6dbfc31771e90f07d3b3c621c11bf2bebced043790e6eb7748426bbed",
+      "AC-D-04": "sha256:c97b214325f903c24397a6ade9fada674f25777c7ecea6c1dfd80a71b514feaf",
+      "AC-D-05": "sha256:26ed22610d1890de867f4b9eb99931c134fd26668f9b5b017d5064fb069d44df",
+      "AC-S-01": "sha256:a6ea24c78fe62992696d890126a19520369e7bcaf39bd0338dba63f1f56ca525",
+      "AC-S-02": "sha256:9f19cd8b9863ea3344022710eae3f9f9f2c04aa5dc354cd5a55c3ca13a051971",
+      "AC-S-03": "sha256:4f0644a43d26e4aa3761db434ac4e37ccb7a6b15a42be6dc1f5dcae5af5d461e"
+    },
+    "sourceContentHash": "sha256:01ddd70ba5f1cdc868618591dc78356ca8f63444990db1523a6a81216770f352"
+  }
+}
