@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 2,
+  "receiptId": "acceptance:3",
+  "receiptType": "cosmic-verification",
+  "specId": "cosmic-development-spec",
+  "graphRevision": 16,
+  "actionId": "acceptance",
+  "inputRevision": 2,
+  "stateVersion": 3,
+  "outcome": "passed",
+  "contentHash": "sha256:21177f351447bc5861feecc9833ab2752347e1716b64cd6052cf148bd8cac8c4",
+  "createdAt": "2026-12-22T02:33:11.776Z",
+  "timing": {
+    "startedAt": "2026-12-22T02:12:33.678Z",
+    "completedAt": "2026-12-22T02:33:11.775Z",
+    "durationMs": 1238097
+  },
+  "artifacts": [
+    {
+      "path": "docs/wi-t1000056/verification.md",
+      "bytes": 26250,
+      "sha256": "sha256:01126e2c3224053e2afcc3d3dda88eaaf5021201396894b077f80fa6dfc90590",
+      "title": "测试验证报告"
+    }
+  ],
+  "verification": [
+    {
+      "checkId": "acceptance:completion",
+      "status": "passed"
+    }
+  ]
+}
